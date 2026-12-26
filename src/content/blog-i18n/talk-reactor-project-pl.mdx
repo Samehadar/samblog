@@ -15,7 +15,7 @@ Znalazłem swoją starą, utrzymaną w stylu anime i naprawdę świetnie zaproje
 
 ![Reactive Streams JVM](/images/projectreactoranime.gif)
 
-Reactor Core to implementacja specyfikacji Reactive Streams JVM oraz części operatorów ReactiveX. Sam jar nie ma nic wspólnego ze Springiem — to atomowa biblioteka oparta na dwóch klasach: Mono i Flux.
+Reactor Core to implementacja specyfikacji Reactive Streams JVM oraz części operatorów ReactiveX. Sam jar nie ma nic wspólnego ze Springiem — to samodzielna biblioteka oparta na dwóch klasach: Mono i Flux.
 
 ![Java 9 Flow API](/images/blog/talk-reactor-project/slide5.png)
 
@@ -23,7 +23,7 @@ Programowanie reaktywne to programowanie z asynchronicznymi strumieniami danych.
 
 ## Po co Reactor, skoro jest RxJava
 
-![Why users want Reactor?](/images/blog/talk-reactor-project/callback-hell.png)
+![Po co programistom Reactor?](/images/blog/talk-reactor-project/callback-hell.png)
 
 RxJava należy do komercyjnej firmy Netflix. Są związani wsteczną kompatybilnością i muszą wspierać API Javy 6, bo 70% użytkowników to programiści Androida.
 
@@ -44,11 +44,11 @@ Przykład: pokazać użytkownikowi 5 najlepszych memów, a jeśli ich nie ma —
 
 **Flux** — implementacja Publishera, sekwencja 0..N elementów. Trzy sygnały: onNext, onComplete, onError — wszystkie opcjonalne. `Flux.interval()` — nieskończona sekwencja tyknięć.
 
-![Flux diagram](/images/blog/talk-reactor-project/flux.png)
+![Schemat Flux](/images/blog/talk-reactor-project/flux.png)
 
 **Mono** — implementacja Publishera, najwyżej 1 element. Może być pusty (`Mono.empty()`) albo służyć jako zadanie typu fire-and-forget (`Mono<Void>`). Jeśli znacie RxJava, to koktajl z Single + Maybe.
 
-![Mono diagram](/images/blog/talk-reactor-project/mono.png)
+![Schemat Mono](/images/blog/talk-reactor-project/mono.png)
 
 ## Linki
 

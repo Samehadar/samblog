@@ -5,10 +5,9 @@ locale: "ru"
 tags: ["talks", "java", "reactor", "reactive", "spring"]
 description: "Доклад о Project Reactor — имплементации Reactive Streams для JVM. Зачем нужен Reactor, чем отличается от RxJava, как работают Flux и Mono, и почему callback hell остался в прошлом."
 toc: true
-video: true
 ---
 
-Нашел свою старую, анимешную, очень классную по дизайну, презу со времен работы в Райфе. Она мне так нравится, что я решил выложить сюда, не смотря на содержание доклада :^)
+Нашёл свою старую анимешную презу со времён работы в Райфе. Очень классная по дизайну. Она мне так нравится, что я решил выложить сюда, несмотря на содержание доклада :^)
 
 [Презентация (OneDrive)](https://1drv.ms/p/c/d67353f9c21d3521/IQA8iDUtTyvcQ4sonIWg3U1JAfOi8Il5haRzmnMKG5oWCk0?e=2U7NeJ)
 
@@ -26,7 +25,7 @@ Reactor Core — это имплементация спецификации Reac
 
 ## Зачем нужен Reactor, если есть RxJava
 
-![Why users want Reactor?](/images/blog/talk-reactor-project/callback-hell.png)
+![Зачем разработчикам Reactor?](/images/blog/talk-reactor-project/callback-hell.png)
 
 RxJava принадлежит коммерческой компании Netflix. Они завязаны на backward compatibility и вынуждены поддерживать Java 6 API, потому что 70% пользователей — Android-разработчики.
 
@@ -47,11 +46,11 @@ Reactor разработан Pivotal совместно с Java-сообщест
 
 **Flux** — имплементация Publisher, последовательность из 0..N элементов. Три сигнала: onNext, onComplete, onError — все опциональны. `Flux.interval()` — бесконечная последовательность тиков.
 
-![Flux diagram](/images/blog/talk-reactor-project/flux.png)
+![Схема Flux](/images/blog/talk-reactor-project/flux.png)
 
 **Mono** — имплементация Publisher, не более 1 элемента. Может быть пустым (`Mono.empty()`), использоваться как fire-and-forget задача (`Mono<Void>`). Если знакомы с RxJava — это коктейль из Single + Maybe.
 
-![Mono diagram](/images/blog/talk-reactor-project/mono.png)
+![Схема Mono](/images/blog/talk-reactor-project/mono.png)
 
 ## Ссылки
 
