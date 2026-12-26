@@ -14,6 +14,9 @@ export const SITE = {
   },
 } as const;
 
+// Talk recordings that are on the media host; TalkVideo renders nothing for any other slug.
+export const publishedTalkVideos: string[] = ["talk-cop-aeilus"];
+
 export type Locale = "ru" | "en" | "pl";
 export const locales: Locale[] = ["en", "ru", "pl"];
 export const defaultLocale: Locale = "en";

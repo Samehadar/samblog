@@ -1,5 +1,5 @@
 ---
-import { SITE } from "../consts";
+import { SITE, publishedTalkVideos } from "../consts";
 
 interface Props {
   slug: string;
@@ -14,10 +14,12 @@ const src = start ? `${file}#t=${start}` : file;
 const poster = `/images/blog/${slug}/poster.jpg`;
 ---
 
-<video class="talk-video" controls playsinline preload={preload} poster={poster} aria-label={title}>
-  <source src={src} type="video/mp4" />
-  <a href={file}>{title}</a>
-</video>
+{publishedTalkVideos.includes(slug) && (
+  <video class="talk-video" controls playsinline preload={preload} poster={poster} aria-label={title}>
+    <source src={src} type="video/mp4" />
+    <a href={file}>{title}</a>
+  </video>
+)}
 
 <style>
   .talk-video {

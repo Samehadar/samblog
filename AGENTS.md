@@ -62,7 +62,7 @@ Fields: `title`, `locale`, optional `updated`.
 - Dark mode is the default. Theme toggle persists to localStorage.
 - Font: Fira Sans for all text, self-hosted in `public/fonts/fira/` with Latin, Latin Extended and Cyrillic subsets (`--font-serif` is the historical variable name); Fira Mono for code. Body line-height 1.6. Preloaded in `Base.astro`.
 - Blog post locale and site UI locale are decoupled — articles stay in original language regardless of UI language, unless the post has a `blogI18n` version for that locale.
-- Talk recordings are not in the repo: `<TalkVideo slug="…" title="…" />` (`src/components/TalkVideo.astro`) plays `{SITE.media}/talks/{slug}.mp4` (H.264 + AAC, `faststart`) with the poster `public/images/blog/{slug}/poster.jpg`. Optional `start` (seconds) and `preload="none"` for pages with several players.
+- Talk recordings are not in the repo: `<TalkVideo slug="…" title="…" />` (`src/components/TalkVideo.astro`) plays `{SITE.media}/talks/{slug}.mp4` (H.264 + AAC, `faststart`) with the poster `public/images/blog/{slug}/poster.jpg`. Optional `start` (seconds) and `preload="none"` for pages with several players. The player is rendered only for slugs listed in `publishedTalkVideos` (`src/consts.ts`): add a slug there when its recording is on the media host.
 - MDX files use `{/* */}` for comments, not `<!-- -->`.
 - No code comments unless explaining non-obvious intent.
 - Do not rename existing methods/fields or do major refactoring without explicit request.
