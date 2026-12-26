@@ -26,6 +26,18 @@ export const publishedTalkVideos: string[] = [
   "talk-english-through-music",
 ];
 
+// Seconds, rounded down. The player does not preload metadata, so it takes the length from here.
+export const talkVideoDurations: Record<string, number> = {
+  "merge-2025-observability": 2060,
+  "first-datstalk": 4991,
+  "talk-cop-aeilus": 3864,
+  "talk-testing-tbd": 2589,
+  "talk-teamlead-responsibility": 5945,
+  "talk-java-guild-interview": 766,
+  "talk-jvm-guild-meetup": 3890,
+  "talk-english-through-music": 2146,
+};
+
 export type Locale = "ru" | "en" | "pl";
 export const locales: Locale[] = ["en", "ru", "pl"];
 export const defaultLocale: Locale = "en";

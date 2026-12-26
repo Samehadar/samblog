@@ -1,5 +1,5 @@
 ---
-import { SITE, publishedTalkVideos } from "../consts";
+import { SITE, defaultLocale, locales, publishedTalkVideos, talkVideoDurations, type Locale } from "../consts";
 
 interface Props {
   slug: string;
@@ -9,32 +9,117 @@ interface Props {
   preload?: "none" | "metadata";
 }
 
-const { slug, title, start, subtitles, preload = "metadata" } = Astro.props;
+const { slug, title, start, subtitles, preload = "none" } = Astro.props;
 const file = `${SITE.media}/talks/${slug}.mp4`;
 const src = start ? `${file}#t=${start}` : file;
 const poster = `/images/blog/${slug}/poster.jpg`;
+const subtitlesEn = `/subtitles/${slug}/en.vtt`;
+const subtitlesRu = `/subtitles/${slug}/ru.vtt`;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const pageLocale = Astro.url.pathname.slice(base.length).split("/")[1] as Locale;
+const playerLocale = locales.includes(pageLocale) ? pageLocale : defaultLocale;
+
+const options = {
+  file,
+  poster,
+  start,
+  duration: talkVideoDurations[slug],
+  ...(subtitles && {
+    subtitle: `[English]${subtitlesEn},[Русский]${subtitlesRu}`,
+    ...(subtitles === "en" ? { default_subtitle: "English", subtitle_start: 1 } : { subtitle_start: 0 }),
+  }),
+};
 ---
 
 {publishedTalkVideos.includes(slug) && (
-  <video class="talk-video" controls playsinline preload={preload} poster={poster} aria-label={title}>
-    <source src={src} type="video/mp4" />
-    {subtitles && (
-      <>
-        <track kind="subtitles" srclang="en" label="English" src={`/subtitles/${slug}/en.vtt`} default={subtitles === "en"} />
-        <track kind="subtitles" srclang="ru" label="Русский" src={`/subtitles/${slug}/ru.vtt`} />
-      </>
-    )}
-    <a href={file}>{title}</a>
-  </video>
+  <div
+    class="talk-video"
+    role="region"
+    aria-label={title}
+    data-player={`/playerjs/playerjs-${playerLocale}.js`}
+    data-options={JSON.stringify(options)}
+  >
+    <video controls playsinline preload={preload} poster={poster} aria-label={title}>
+      <source src={src} type="video/mp4" />
+      {subtitles && (
+        <>
+          <track kind="subtitles" srclang="en" label="English" src={subtitlesEn} default={subtitles === "en"} />
+          <track kind="subtitles" srclang="ru" label="Русский" src={subtitlesRu} />
+        </>
+      )}
+      <a href={file}>{title}</a>
+    </video>
+  </div>
 )}
+
+<script>
+  type PlayerjsConstructor = new (options: Record<string, unknown>) => unknown;
+
+  const getPlayerjs = () => (window as Window & { Playerjs?: PlayerjsConstructor }).Playerjs;
+
+  let loading: Promise<void> | undefined;
+
+  function loadPlayer(src: string): Promise<void> {
+    loading ??= new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error(`Failed to load ${src}`));
+      document.head.append(script);
+    });
+    return loading;
+  }
+
+  async function upgrade(root: HTMLElement, id: string) {
+    const video = root.querySelector("video");
+    if (!video || !root.dataset.player || !root.dataset.options) return;
+
+    const mount = document.createElement("div");
+    mount.id = id;
+    mount.className = "talk-video-player";
+
+    try {
+      await loadPlayer(root.dataset.player);
+      const Playerjs = getPlayerjs();
+      // Someone may have started the native player while the script was loading.
+      if (!Playerjs || !video.paused) return;
+      video.replaceWith(mount);
+      new Playerjs({ id, ...JSON.parse(root.dataset.options) });
+    } catch (error) {
+      if (mount.isConnected) mount.replaceWith(video);
+      console.warn("TalkVideo: the native player is used", error);
+    }
+  }
+
+  const roots = [...document.querySelectorAll<HTMLElement>(".talk-video[data-player]")];
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        const root = entry.target as HTMLElement;
+        upgrade(root, `talk-video-${roots.indexOf(root) + 1}`);
+      }
+    },
+    { rootMargin: "600px 0px" }
+  );
+  roots.forEach((root) => observer.observe(root));
+</script>
 
 <style>
   .talk-video {
-    display: block;
-    width: 100%;
     aspect-ratio: 16 / 9;
     margin: 1.5em 0;
     border-radius: 8px;
+    overflow: hidden;
     background-color: #000;
+  }
+
+  .talk-video video,
+  .talk-video :global(.talk-video-player) {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 </style>
