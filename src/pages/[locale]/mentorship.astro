@@ -27,7 +27,7 @@ const Content = mentorshipPage ? (await renderEntry(mentorshipPage)).Content : n
         <Content />
       </div>
     ) : (
-      <p>Content not found.</p>
+      <p>{t("page.missing")}</p>
     )}
   </div>
 

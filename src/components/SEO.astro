@@ -1,6 +1,6 @@
 ---
 import { SITE, type Locale, locales } from "../consts";
-import { switchLocalePath } from "../i18n/utils";
+import { switchLocalePath, useTranslations } from "../i18n/utils";
 
 interface Props {
   title: string;
@@ -16,9 +16,10 @@ interface Props {
 }
 
 const { title, description, locale, ogImage, canonicalPath, post, localeLinks } = Astro.props;
+const t = useTranslations(locale);
 const siteName = SITE.author[locale];
 const fullTitle = `${title} — ${siteName}`;
-const desc = description ?? `${siteName} — CTO, engineer and mentor writing about engineering leadership, scaling teams, architecture decisions and lessons learned along the way.`;
+const desc = description ?? `${siteName} — ${t("site.description")}`;
 const withSlash = (p: string) => (p.endsWith("/") ? p : `${p}/`);
 const canonical = canonicalPath
   ? new URL(withSlash(canonicalPath), SITE.domain).href

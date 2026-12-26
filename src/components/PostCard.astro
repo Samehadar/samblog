@@ -29,7 +29,7 @@ const localesToShow = availableLocales && availableLocales.length > 0 ? availabl
       <span class:list={["lang-badge", `lang-${l}`]}>{l.toUpperCase()}</span>
     ))}
     {video && (
-      <span class="video-badge">&#9654; Video</span>
+      <span class="video-badge">&#9654; {t("blog.video")}</span>
     )}
     {habr && (
       <span class="habr-badge">

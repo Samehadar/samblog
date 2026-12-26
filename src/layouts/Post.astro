@@ -86,7 +86,7 @@ for (const l of sameSlugLocales) {
   {toc && headings.length > 0 ? (
     <div class="post-layout has-toc article">
       <aside class="toc-sidebar">
-        <nav aria-label="Table of Contents">
+        <nav aria-label={t("post.toc")}>
           <p class="toc-sidebar-title">{t("post.toc")}</p>
           <ul>
             {headings.filter((h) => h.depth >= 2 && h.depth <= 3).map((h) => (

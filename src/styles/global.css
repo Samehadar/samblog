@@ -456,6 +456,13 @@ html.dark .astro-code span {
   width: 50%;
 }
 
+@media (max-width: 1023px) {
+  .prose > table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
 .prose table {
   border-collapse: collapse;
   width: 100%;

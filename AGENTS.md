@@ -22,6 +22,8 @@ Domain: `https://lyutarevich.com`. Deployed to GitHub Pages via GitHub Actions o
 | Collection schemas | `src/content.config.ts` |
 | i18n strings | `src/i18n/ui.ts` |
 | i18n helpers | `src/i18n/utils.ts` |
+| Timer strings | `src/i18n/timer.ts` |
+| RSS items for one or all locales | `src/i18n/feed.ts` |
 | Site constants | `src/consts.ts` |
 | SEO meta + JSON-LD | `src/components/SEO.astro` |
 | Global styles | `src/styles/global.css` |

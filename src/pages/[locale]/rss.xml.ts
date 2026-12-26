@@ -1,6 +1,7 @@
 import rss from "@astrojs/rss";
-import { getCollection } from "astro:content";
+import { feedItems } from "../../i18n/feed";
 import { SITE, locales, type Locale } from "../../consts";
+import { useTranslations } from "../../i18n/utils";
 import type { APIContext } from "astro";
 
 export function getStaticPaths() {
@@ -9,20 +10,12 @@ export function getStaticPaths() {
 
 export async function GET(context: APIContext) {
   const locale = context.params.locale as Locale;
-  const posts = await getCollection("blog");
-  const filtered = posts
-    .filter((p) => p.data.locale === locale)
-    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+  const t = useTranslations(locale);
 
   return rss({
-    title: `${SITE.author[locale]} — Blog`,
-    description: `${SITE.author[locale]} — personal blog (${locale.toUpperCase()})`,
-    site: context.site,
-    items: filtered.map((post) => ({
-      title: post.data.title,
-      pubDate: post.data.date,
-      description: post.data.description,
-      link: `/${locale}/blog/${post.id}`,
-    })),
+    title: `${SITE.author[locale]} — ${t("blog.title")}`,
+    description: `${SITE.author[locale]} — ${t("rss.description")} (${locale.toUpperCase()})`,
+    site: context.site!,
+    items: await feedItems(locale),
   });
 }

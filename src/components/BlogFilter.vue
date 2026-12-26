@@ -1,17 +1,17 @@
 <template>
   <div class="filter-bar">
-    <select v-model="selectedLang" class="filter-select">
+    <select v-model="selectedLang" :aria-label="allLanguagesLabel" class="filter-select">
       <option value="">{{ allLanguagesLabel }}</option>
       <option v-for="l in languages" :key="l" :value="l">{{ l.toUpperCase() }}</option>
     </select>
 
-    <select v-model="selectedTag" class="filter-select">
+    <select v-model="selectedTag" :aria-label="allTagsLabel" class="filter-select">
       <option value="">{{ allTagsLabel }}</option>
       <option v-for="tag in allTags" :key="tag" :value="tag">#{{ tag }}</option>
     </select>
 
     <span v-if="selectedLang || selectedTag" class="filter-count">
-      {{ filtered.length }} {{ filtered.length === 1 ? 'post' : 'posts' }}
+      {{ resultsLabel }} · {{ filtered.length }}
     </span>
   </div>
 
@@ -28,7 +28,7 @@
             :key="loc"
             :class="['lang-pill', `lang-${loc}`]"
           >{{ loc.toUpperCase() }}</span>
-          <span v-if="post.video" class="video-badge">&#9654; Video</span>
+          <span v-if="post.video" class="video-badge">&#9654; {{ videoLabel }}</span>
           <a v-if="post.habr" :href="post.habr" target="_blank" rel="noopener noreferrer" class="habr-badge" @click.stop>
             <img src="/images/habr.svg" alt="Habr" width="14" height="14" class="habr-icon" />
             Habr
@@ -67,6 +67,8 @@ const props = defineProps<{
   posts: Post[];
   languages: string[];
   allLanguagesLabel: string;
+  videoLabel: string;
+  resultsLabel: string;
   allTagsLabel: string;
   noResultsLabel: string;
   readingTimeLabel: string;
