@@ -8,6 +8,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "node scripts/check-confidential-names.mjs",
+    "check:names": "node scripts/check-confidential-names.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

@@ -31,6 +31,7 @@ Domain: `https://lyutarevich.com`. Deployed to GitHub Pages via GitHub Actions o
 | Static assets | `public/` (images, papers, robots.txt, _headers, CNAME, favicons) |
 | RSS feeds | `src/pages/rss.xml.ts`, `src/pages/[locale]/rss.xml.ts` |
 | Remark plugins | `src/plugins/remark-reading-time.mjs` |
+| Confidential names check | `scripts/check-confidential-names.mjs` (see "Confidential names") |
 
 ## Content collections
 
@@ -68,6 +69,17 @@ Fields: `title`, `locale`, optional `updated`.
 - MDX files use `{/* */}` for comments, not `<!-- -->`.
 - No code comments unless explaining non-obvious intent.
 - Do not rename existing methods/fields or do major refactoring without explicit request.
+
+## Confidential names
+
+The site, the media server and this repository are public. Names of the employer's internal products, teams, partner programmes, clients and partners must not appear in anything published from here: article text in any locale, titles, descriptions, tags, slugs and file names, alt text, SVG labels, images and diagrams, PDFs, RSS, audio and video, link targets, commit messages and pull request descriptions. The company's own public name and public tools are fine.
+
+- The list of names is deliberately not in this repository. It is a local file on the owner's machine, `~/.config/samblog/confidential-names.txt` (another path: `SAMBLOG_CONFIDENTIAL_NAMES`). Never copy the list or a name from it into the repository, a commit message, a pull request, an issue or a CI log.
+- `npm run check:names` (`scripts/check-confidential-names.mjs`) checks every text file and file name in the working tree, the built `dist/` included, against the list. It also runs after every `npm run build` and fails the build on a match. Run it before each commit.
+- Without the list file (CI, a fresh machine) the check prints `SKIPPED` and passes. That is not a clean result: get the list from the owner before publishing new content.
+- The check reads text and file names only. Screenshots, slides, diagrams, PDFs, audio and video are checked by eye and ear. A recording goes public only in the version the owner has cleared.
+- When source material (a transcript, a recording, slides, an internal page) uses such a name, write a generic description instead ("a product team", "a partner programme"). Do not transliterate, abbreviate or hint at the name, and do not link to copies that still show it (unedited recordings, old OneDrive, Wayback or YouTube links).
+- A name that looks internal but is not on the list: stop and ask the owner.
 
 ## Analytics
 
