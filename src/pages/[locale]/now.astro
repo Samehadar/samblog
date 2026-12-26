@@ -26,7 +26,7 @@ const updated = nowPage?.data.updated;
     {updated && (
       <p class="updated-date">
         {t("now.updated")}: <time datetime={updated.toISOString()}>
-          {updated.toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" })}
+          {updated.toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
         </time>
       </p>
     )}

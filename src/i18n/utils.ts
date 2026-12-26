@@ -2,14 +2,6 @@ import type { CollectionEntry } from "astro:content";
 import { ui, type UIKey } from "./ui";
 import { defaultLocale, type Locale, locales } from "../consts";
 
-export function getLocaleFromUrl(url: URL): Locale {
-  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-  const path = url.pathname.startsWith(base) ? url.pathname.slice(base.length) : url.pathname;
-  const [, lang] = path.split("/");
-  if (locales.includes(lang as Locale)) return lang as Locale;
-  return defaultLocale;
-}
-
 export function useTranslations(locale: Locale) {
   return function t(key: UIKey): string {
     return ui[locale][key] ?? ui[defaultLocale][key] ?? key;
@@ -19,7 +11,14 @@ export function useTranslations(locale: Locale) {
 export function getLocalePath(locale: Locale, path: string = ""): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   const clean = path.startsWith("/") ? path.slice(1) : path;
-  return `${base}/${locale}/${clean}`;
+  return withTrailingSlash(`${base}/${locale}/${clean}`);
+}
+
+// Pages are built as directories: without the slash GitHub Pages answers an internal link with a redirect.
+function withTrailingSlash(path: string): string {
+  if (path.endsWith("/")) return path;
+  const last = path.slice(path.lastIndexOf("/") + 1);
+  return last.includes(".") ? path : `${path}/`;
 }
 
 export function switchLocalePath(
@@ -35,7 +34,7 @@ export function switchLocalePath(
   } else {
     pathSegments.unshift(targetLocale);
   }
-  return base + "/" + pathSegments.join("/");
+  return withTrailingSlash(base + "/" + pathSegments.join("/"));
 }
 
 export interface PostGroup {
@@ -99,7 +98,12 @@ export function localizeCard(
   group: PostGroup,
   versions: CollectionEntry<"blogI18n">[],
   locale: Locale,
-): { title: string; description: string; availableLocales: Locale[] } {
+): {
+  title: string;
+  description: string;
+  availableLocales: Locale[];
+  entry: CollectionEntry<"blog"> | CollectionEntry<"blogI18n">;
+} {
   const own = versions.filter((v) => v.data.postId === group.canonical.id);
   const match = own.find((v) => v.data.locale === locale);
   return {
@@ -108,5 +112,6 @@ export function localizeCard(
     availableLocales: locales.filter(
       (l) => group.availableLocales.includes(l) || own.some((v) => v.data.locale === l),
     ),
+    entry: match ?? group.canonical,
   };
 }

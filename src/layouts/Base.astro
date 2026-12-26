@@ -4,6 +4,7 @@ import SEO from "../components/SEO.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { SITE, type Locale } from "../consts";
+import { useTranslations, getLocalePath } from "../i18n/utils";
 
 interface Props {
   title: string;
@@ -20,6 +21,7 @@ interface Props {
 }
 
 const { title, description, locale, contentLocale, ogImage, canonicalPath, post, localeLinks } = Astro.props;
+const t = useTranslations(locale);
 const umamiId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
 const umamiDomain = new URL(SITE.domain).hostname;
 ---
@@ -33,6 +35,8 @@ const umamiDomain = new URL(SITE.domain).hostname;
     <link rel="preload" href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/fonts/fira/fira-sans-400-normal-latin.woff2`} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/fonts/fira/fira-sans-400-normal-cyrillic.woff2`} as="font" type="font/woff2" crossorigin />
     <SEO title={title} description={description} locale={contentLocale || locale} ogImage={ogImage} canonicalPath={canonicalPath} post={post} localeLinks={localeLinks} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.author[locale]} — ${t("blog.title")}`} href={getLocalePath(locale, "rss.xml")} />
+    <slot name="head" />
     <script is:inline>
       (function() {
         var t = localStorage.getItem("theme");
@@ -57,7 +61,7 @@ const umamiDomain = new URL(SITE.domain).hostname;
     <Footer locale={locale} />
 
     <script>
-      document.querySelectorAll('a[href^="http"]').forEach((a) => {
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((a) => {
         if (!a.href.startsWith(window.location.origin)) {
           a.classList.add("external");
           a.setAttribute("target", "_blank");

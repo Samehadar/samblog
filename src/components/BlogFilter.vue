@@ -21,7 +21,7 @@
 
   <div v-else class="post-list">
     <article v-for="post in filtered" :key="post.slug" class="post-item">
-      <a :href="post.href" class="post-item-link">
+      <div class="post-item-link">
         <div class="post-item-meta">
           <span
             v-for="loc in localesOf(post)"
@@ -29,19 +29,23 @@
             :class="['lang-pill', `lang-${loc}`]"
           >{{ loc.toUpperCase() }}</span>
           <span v-if="post.video" class="video-badge">&#9654; {{ videoLabel }}</span>
-          <a v-if="post.habr" :href="post.habr" target="_blank" rel="noopener noreferrer" class="habr-badge" @click.stop>
+          <a v-if="post.habr" :href="post.habr" target="_blank" rel="noopener noreferrer" class="habr-badge">
             <img src="/images/habr.svg" alt="Habr" width="14" height="14" class="habr-icon" />
             Habr
           </a>
-          <time :datetime="post.date">{{ formatDate(post.date) }}</time>
-          <span v-if="post.readingTime">&middot; {{ post.readingTime }} {{ readingTimeLabel }}</span>
+          <span class="post-item-date">
+            <time :datetime="post.date">{{ formatDate(post.date) }}</time>
+            <span v-if="post.readingTime">&middot; {{ post.readingTime }} {{ readingTimeLabel }}</span>
+          </span>
         </div>
-        <h2 class="post-item-title">{{ post.title }}</h2>
+        <h2 class="post-item-title">
+          <a :href="post.href" class="post-item-title-link">{{ post.title }}</a>
+        </h2>
         <p class="post-item-desc">{{ post.description }}</p>
         <div v-if="post.tags.length" class="post-item-tags">
           <span v-for="tag in post.tags" :key="tag" class="post-tag">#{{ tag }}</span>
         </div>
-      </a>
+      </div>
     </article>
   </div>
 </template>
@@ -105,6 +109,7 @@ function formatDate(iso: string) {
     year: "numeric",
     month: "short",
     day: "numeric",
+    timeZone: "UTC",
   });
 }
 </script>
@@ -157,19 +162,38 @@ function formatDate(iso: string) {
 
 .post-item-link {
   display: block;
+  position: relative;
   padding: 1.25rem 0;
-  text-decoration: none;
 }
 .post-item-link:hover .post-item-title { color: var(--color-accent); }
 
+/* The title link is stretched over the whole card, so the card stays clickable without wrapping the Habr link in another link. */
+.post-item-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+.post-item-title-link:hover { text-decoration: none; }
+.post-item-title-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 .post-item-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.25rem 0.5rem;
   font-family: var(--font-serif);
   font-size: 1.087rem;
   color: var(--color-text-muted);
   margin-bottom: 0.375rem;
+}
+
+.post-item-date {
+  display: inline-flex;
+  gap: 0.5rem;
+  white-space: nowrap;
 }
 
 .lang-pill {
@@ -195,6 +219,8 @@ function formatDate(iso: string) {
 }
 
 .habr-badge {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;

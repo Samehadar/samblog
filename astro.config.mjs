@@ -4,7 +4,9 @@ import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import vue from "@astrojs/vue";
+import { unified } from "@astrojs/markdown-remark";
 import remarkReadingTime from "./src/plugins/remark-reading-time.mjs";
+import sitemapCanonicalOnly from "./src/plugins/sitemap-canonical-only.mjs";
 
 export default defineConfig({
   site: "https://lyutarevich.com",
@@ -14,7 +16,7 @@ export default defineConfig({
     routing: "manual",
   },
   markdown: {
-    remarkPlugins: [remarkReadingTime],
+    processor: unified({ remarkPlugins: [remarkReadingTime] }),
     shikiConfig: {
       themes: {
         light: "github-light",
@@ -25,5 +27,5 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  integrations: [mdx(), sitemap(), vue({ appEntrypoint: "/src/pages/_app" })],
+  integrations: [mdx(), sitemap(), vue(), sitemapCanonicalOnly()],
 });

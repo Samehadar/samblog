@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import NotFound from "../../components/NotFound.astro";
+import { locales, type Locale } from "../../consts";
+import { useTranslations } from "../../i18n/utils";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const t = useTranslations(locale);
+
+// 404.html redirects here with the missing address in ?from=; the script puts that address back in the address bar.
+---
+
+<Base title={t("404.title")} locale={locale}>
+  <Fragment slot="head">
+    <meta name="robots" content="noindex" />
+    <script is:inline>
+      (function () {
+        var from = new URLSearchParams(location.search).get("from");
+        if (!from || from.charAt(0) !== "/" || from.charAt(1) === "/") return;
+        try { history.replaceState(null, "", from); } catch (e) {}
+      })();
+    </script>
+  </Fragment>
+  <NotFound locale={locale} />
+</Base>

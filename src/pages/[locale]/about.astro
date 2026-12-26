@@ -23,7 +23,8 @@ const Content = aboutPage ? (await render(aboutPage)).Content : null;
   <div class="about-page">
     <div class="about-photo-wrap">
       <img
-        src={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/images/photo.png`}
+        src={`${base}/images/photo-200.webp`}
+        srcset={`${base}/images/photo-200.webp 1x, ${base}/images/photo-400.webp 2x`}
         alt={SITE.author[locale]}
         class="about-photo"
         width="160"

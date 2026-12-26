@@ -75,7 +75,7 @@ src/
 ├── plugins/        # Remark plugins (reading time)
 └── styles/         # Global CSS with design tokens
 public/
-├── fonts/          # Cambria font files
+├── fonts/          # Fira Sans and Fira Mono, self-hosted
 ├── images/         # Static images
 └── papers/         # Scientific publication PDFs
 ```

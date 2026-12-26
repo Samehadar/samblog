@@ -27,8 +27,8 @@ Domain: `https://lyutarevich.com`. Deployed to GitHub Pages via GitHub Actions o
 | Site constants | `src/consts.ts` |
 | SEO meta + JSON-LD | `src/components/SEO.astro` |
 | Global styles | `src/styles/global.css` |
-| Fonts | `public/fonts/fira/` (Cambria in `public/fonts/cambria/` is no longer used) |
-| Static assets | `public/` (images, papers, robots.txt, _headers, CNAME, favicons) |
+| Fonts | `public/fonts/fira/` |
+| Static assets | `public/` (images, papers, robots.txt, CNAME, favicons) |
 | RSS feeds | `src/pages/rss.xml.ts`, `src/pages/[locale]/rss.xml.ts` |
 | Remark plugins | `src/plugins/remark-reading-time.mjs` |
 | Confidential names check | `scripts/check-confidential-names.mjs` (see "Confidential names") |

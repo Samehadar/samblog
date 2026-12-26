@@ -17,5 +17,6 @@ export async function GET(context: APIContext) {
     description: `${SITE.author[locale]} — ${t("rss.description")} (${locale.toUpperCase()})`,
     site: context.site!,
     items: await feedItems(locale),
+    customData: `<language>${locale}</language>`,
   });
 }

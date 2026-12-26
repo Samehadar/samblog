@@ -25,7 +25,7 @@ export async function getStaticPaths() {
 }
 
 const { post, siteLocale, version, sameSlugLocales } = Astro.props;
-const { Content, headings } = await render(version ?? post);
+const { Content, headings, remarkPluginFrontmatter } = await render(version ?? post);
 const text = version?.data ?? post.data;
 ---
 
@@ -37,7 +37,7 @@ const text = version?.data ?? post.data;
   siteLocale={siteLocale as Locale}
   postId={post.id}
   tags={post.data.tags}
-  readingTime={post.data.readingTime as number}
+  readingTime={remarkPluginFrontmatter.readingTime}
   habr={post.data.habr}
   ogImage={post.data.ogImage}
   lead={text.lead}

@@ -68,7 +68,7 @@ function localeHref(l: Locale) {
         </svg>
       </button>
 
-      <button id="mobile-menu-toggle" type="button" aria-label={t("nav.menu")} class="mobile-menu-btn">
+      <button id="mobile-menu-toggle" type="button" aria-label={t("nav.menu")} aria-expanded="false" aria-controls="mobile-nav" class="mobile-menu-btn">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
         </svg>
@@ -293,7 +293,10 @@ function localeHref(l: Locale) {
   const toggle = document.getElementById("mobile-menu-toggle");
   const nav = document.getElementById("mobile-nav");
   if (toggle && nav) {
-    toggle.addEventListener("click", () => nav.classList.toggle("open"));
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
   }
 
   const themeBtn = document.getElementById("theme-toggle");

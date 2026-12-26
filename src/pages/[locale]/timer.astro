@@ -68,9 +68,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     <!-- FAQ Modal -->
     <div class="modal-overlay" id="faqModal">
-      <div class="modal-box">
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="faqModalTitle">
         <button class="modal-close" aria-label={labels.close} id="closeFaq">&times;</button>
-        <h2>{labels.faq}</h2>
+        <h2 id="faqModalTitle">{labels.faq}</h2>
         <h3>{labels.what}</h3>
         <p>{labels.intro} <a href="https://www.pomodorotechnique.com/" target="_blank" rel="noopener noreferrer">{labels.more}</a>.</p>
         <h3>{labels.how}</h3>
@@ -95,9 +95,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     <!-- Log Modal -->
     <div class="modal-overlay" id="logModal">
-      <div class="modal-box modal-box-wide">
+      <div class="modal-box modal-box-wide" role="dialog" aria-modal="true" aria-labelledby="logModalTitle">
         <button class="modal-close" aria-label={labels.close} id="closeLog">&times;</button>
-        <h2>{labels.timeLog}</h2>
+        <h2 id="logModalTitle">{labels.timeLog}</h2>
         <div class="goal-row">
           <span>{labels.tracker}</span>
           <span class="goal-circles" id="goalCircles"></span>
@@ -110,9 +110,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     <!-- Settings Modal -->
     <div class="modal-overlay" id="settingsModal">
-      <div class="modal-box">
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
         <button class="modal-close" aria-label={labels.close} id="closeSettings">&times;</button>
-        <h2>{labels.options}</h2>
+        <h2 id="settingsModalTitle">{labels.options}</h2>
 
         <h3>{labels.preferences}</h3>
         <label class="checkbox-row">
@@ -325,12 +325,24 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     desktopNotify();
     logTimerEntry();
     if (state.mode === "pomodoro") {
-      var done = parseInt(ls("pomodoros_done_today") || "0", 10);
-      ls("pomodoros_done_today", done + 1);
+      ls("pomodoros_done_today", pomodorosDoneToday() + 1);
     }
     renderGoal();
     renderLog();
     autoStartNext();
+  }
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  }
+
+  function pomodorosDoneToday() {
+    if (ls("pomodoros_done_date") !== today()) {
+      ls("pomodoros_done_date", today());
+      ls("pomodoros_done_today", 0);
+    }
+    return parseInt(ls("pomodoros_done_today") || "0", 10);
   }
 
   var currentHowl = null;
@@ -372,16 +384,20 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     lsObj("timerLog", log);
   }
 
+  function selectMode(mode) {
+    seqIndex = sequence.indexOf(mode);
+    setMode(mode);
+  }
+
   function autoStartNext() {
     if (!lsBool("autoStartSequence")) return;
-    var next = sequence[seqIndex];
     seqIndex = (seqIndex + 1) % sequence.length;
-    setMode(next, true);
+    setMode(sequence[seqIndex], true);
   }
 
   function renderGoal() {
     var goal = parseInt(ls("pomodoro_goal") || "1", 10);
-    var done = parseInt(ls("pomodoros_done_today") || "0", 10);
+    var done = pomodorosDoneToday();
     if (!goal || goal < 1) { $goalCircles.textContent = labels.noGoal; return; }
     var html = "";
     for (var i = 1; i <= goal; i++) {
@@ -448,7 +464,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     ls("browserNotifications", document.getElementById("chkNotifications").checked);
     ls("autoStartSequence", document.getElementById("chkAutoStart").checked);
     resetTimer();
-    document.getElementById("settingsModal").classList.remove("open");
+    closeModal("settingsModal");
     renderGoal();
   }
 
@@ -460,13 +476,39 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     document.getElementById("inputLong").value = "10";
   }
 
-  function openModal(id) { document.getElementById(id).classList.add("open"); }
-  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+  var modalOpener = null;
+
+  function openModal(id) {
+    var modal = document.getElementById(id);
+    modalOpener = document.activeElement;
+    modal.classList.add("open");
+    modal.querySelector(".modal-close").focus();
+  }
+
+  function closeModal(id) {
+    var modal = document.getElementById(id);
+    if (!modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    if (modalOpener && modalOpener.focus) modalOpener.focus();
+    modalOpener = null;
+  }
+
+  function keepFocusInside(modal, e) {
+    var items = Array.prototype.filter.call(
+      modal.querySelectorAll("a[href], button, input, select, textarea"),
+      function(el) { return !el.disabled && el.offsetParent !== null; }
+    );
+    if (!items.length) return;
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
 
   $start.addEventListener("click", startTimer);
   $stop.addEventListener("click", stopTimer);
   $reset.addEventListener("click", resetTimer);
-  $modeBtns.forEach(function(btn) { btn.addEventListener("click", function() { setMode(btn.dataset.mode); }); });
+  $modeBtns.forEach(function(btn) { btn.addEventListener("click", function() { selectMode(btn.dataset.mode); }); });
 
   document.getElementById("linkLog").addEventListener("click", function(e) { e.preventDefault(); renderGoal(); renderLog(); openModal("logModal"); });
   document.getElementById("linkFaq").addEventListener("click", function(e) { e.preventDefault(); openModal("faqModal"); });
@@ -477,7 +519,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   document.getElementById("closeSettings").addEventListener("click", function() { closeModal("settingsModal"); });
 
   document.querySelectorAll(".modal-overlay").forEach(function(el) {
-    el.addEventListener("click", function(e) { if (e.target === el) el.classList.remove("open"); });
+    el.addEventListener("click", function(e) { if (e.target === el) closeModal(el.id); });
   });
 
   document.getElementById("btnSaveSettings").addEventListener("click", saveSettings);
@@ -490,11 +532,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   document.getElementById("btnClearLog").addEventListener("click", function() { lsObj("timerLog", []); renderLog(); });
 
   document.addEventListener("keydown", function(e) {
+    var openDialog = document.querySelector(".modal-overlay.open");
+    if (openDialog) {
+      if (e.key === "Escape") { e.preventDefault(); closeModal(openDialog.id); }
+      else if (e.key === "Tab") keepFocusInside(openDialog, e);
+      return;
+    }
     if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
     if (e.code === "Space") { e.preventDefault(); state.running ? stopTimer() : startTimer(); }
-    if (e.altKey && e.code === "KeyP") { e.preventDefault(); setMode("pomodoro"); }
-    if (e.altKey && e.code === "KeyS") { e.preventDefault(); setMode("short_break"); }
-    if (e.altKey && e.code === "KeyL") { e.preventDefault(); setMode("long_break"); }
+    if (e.altKey && e.code === "KeyP") { e.preventDefault(); selectMode("pomodoro"); }
+    if (e.altKey && e.code === "KeyS") { e.preventDefault(); selectMode("short_break"); }
+    if (e.altKey && e.code === "KeyL") { e.preventDefault(); selectMode("long_break"); }
     if (e.altKey && e.code === "KeyR") { e.preventDefault(); resetTimer(); }
   });
 
@@ -544,7 +592,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     padding: 0.4rem 1rem;
     border-radius: 6px;
     background: var(--color-accent);
-    color: #fff;
+    color: var(--color-on-accent);
     text-decoration: none;
     transition: opacity 0.15s;
     letter-spacing: 0.01em;
@@ -574,7 +622,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   .mode-btn:hover { background: var(--color-accent-light); }
   .mode-btn.active {
     background: var(--color-accent);
-    color: #fff;
+    color: var(--color-on-accent);
   }
 
   /* Timer display */
@@ -660,7 +708,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     border: none;
     border-radius: 5px;
     background: var(--color-accent);
-    color: #fff;
+    color: var(--color-on-accent);
     cursor: pointer;
     transition: opacity 0.15s;
   }

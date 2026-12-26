@@ -4,6 +4,7 @@ import Base from "../../layouts/Base.astro";
 import PostCard from "../../components/PostCard.astro";
 import { SITE, locales, type Locale } from "../../consts";
 import { useTranslations, getLocalePath, groupPostsByTranslation, localizeCard } from "../../i18n/utils";
+import { readingTimeOf } from "../../i18n/reading-time";
 
 export function getStaticPaths() {
   return locales.map((l) => ({ params: { locale: l } }));
@@ -15,10 +16,15 @@ const author = SITE.author[locale];
 
 const allPosts = await getCollection("blog");
 const versions = await getCollection("blogI18n");
-const recentGroups = groupPostsByTranslation(allPosts, locale)
-  .sort((a, b) => b.canonical.data.date.valueOf() - a.canonical.data.date.valueOf())
-  .slice(0, 5)
-  .map((group) => ({ canonical: group.canonical, ...localizeCard(group, versions, locale) }));
+const recentGroups = await Promise.all(
+  groupPostsByTranslation(allPosts, locale)
+    .sort((a, b) => b.canonical.data.date.valueOf() - a.canonical.data.date.valueOf())
+    .slice(0, 5)
+    .map(async (group) => {
+      const card = localizeCard(group, versions, locale);
+      return { canonical: group.canonical, ...card, readingTime: await readingTimeOf(card.entry) };
+    }),
+);
 ---
 
 <Base title={t("nav.home")} locale={locale}>
@@ -39,7 +45,7 @@ const recentGroups = groupPostsByTranslation(allPosts, locale)
   <section class="recent-posts">
     <h2 class="section-title">{t("home.recentPosts")}</h2>
     <div class="posts-list">
-      {recentGroups.map(({ canonical, title, description, availableLocales }) => (
+      {recentGroups.map(({ canonical, title, description, availableLocales, readingTime }) => (
         <PostCard
           title={title}
           slug={canonical.id}
@@ -49,7 +55,7 @@ const recentGroups = groupPostsByTranslation(allPosts, locale)
           pageLocale={locale}
           description={description}
           tags={canonical.data.tags}
-          readingTime={canonical.data.readingTime as number}
+          readingTime={readingTime}
           habr={canonical.data.habr}
           video={canonical.data.video}
         />
