@@ -1,0 +1,2583 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.890
+Welcome back!
+
+00:00:04.940 --> 00:00:11.790
+We’re live from Bishkek,
+
+00:00:13.294 --> 00:00:17.350
+at the ololo coworking space.
+How was the coffee break?
+
+00:00:17.400 --> 00:00:19.525
+Did you get a chance to relax?
+
+00:00:19.575 --> 00:00:25.810
+Are there enough resources
+to continue? Great!
+
+00:00:25.860 --> 00:00:32.170
+It seems like everyone came here today to
+find out what a test automation tool is.
+
+00:00:32.240 --> 00:00:35.090
+Are they a developer or a tester?
+
+00:00:36.060 --> 00:00:37.790
+Why did we choose this topic?
+
+00:00:37.840 --> 00:00:43.930
+I wanted to do something special,
+interesting, and unexpected.
+
+00:00:44.480 --> 00:00:47.250
+And thought about what
+a controversial topic it is,
+
+00:00:47.300 --> 00:00:50.451
+what topic keeps popping
+up in various discussions.
+
+00:00:50.501 --> 00:00:53.590
+I remember discussing this topic,
+and it's probably
+
+00:00:53.640 --> 00:00:57.691
+time to clarify things
+and make a decision.
+
+00:00:57.741 --> 00:01:01.090
+What role does he actually have,
+
+00:01:01.140 --> 00:01:04.990
+developer or tester?
+
+00:01:05.240 --> 00:01:09.430
+And today, in the left corner of our ring,
+
+00:01:09.480 --> 00:01:14.150
+we have a team that will
+be performing testing
+
+00:01:14.200 --> 00:01:18.685
+– it's Konstantin Pirygov, the test lead.
+
+00:01:18.735 --> 00:01:24.090
+right-hand man of the general
+director of our office in Bishkek.
+
+00:01:24.160 --> 00:01:27.953
+When he’s around, bugs
+surface all by themselves
+
+00:01:28.003 --> 00:01:28.923
+in production!
+
+00:01:32.240 --> 00:01:35.790
+And he will be assisted by Mikhail Barsev,
+
+00:01:35.840 --> 00:01:40.830
+the youngest and most modest
+software tester in our company.
+
+00:01:41.288 --> 00:01:44.066
+He has been involved in testing
+since birth, literally.
+
+00:01:44.720 --> 00:01:49.230
+But he can tell you more
+about himself during the debate.
+
+00:01:49.700 --> 00:01:56.330
+Applause! And in the right corner
+of our ring, the following team members
+
+00:01:56.380 --> 00:02:01.950
+are presenting their work: Ivan
+Samoylov, a Java backend developer.
+
+00:02:02.000 --> 00:02:08.090
+This is a former tester, former business
+analyst, and former systems analyst.
+
+00:02:09.000 --> 00:02:14.990
+A person who knows both testing and
+development will now explain everything.
+
+00:02:15.083 --> 00:02:16.002
+Applause.
+
+00:02:18.060 --> 00:02:20.850
+Arsen Sipikanov, senior Java developer.
+
+00:02:20.900 --> 00:02:23.410
+A person who has been
+writing in Java for 5
+
+00:02:23.460 --> 00:02:26.150
+years but is also a Kotlin evangelist.
+
+00:02:26.472 --> 00:02:27.392
+Applause.
+
+00:02:29.780 --> 00:02:34.410
+And today it won't just be a battle
+
+00:02:34.460 --> 00:02:38.530
+and a conference with a presentation;
+
+00:02:38.580 --> 00:02:43.430
+it will also be a battle
+where you can participate.
+
+00:02:43.480 --> 00:02:46.410
+You are the audience. And now our operator
+
+00:02:46.460 --> 00:02:49.490
+will display our presentation
+on the screen.
+
+00:02:49.761 --> 00:02:53.650
+On which you will see a QR code, which
+you will scan with your mobile phones;
+
+00:02:53.700 --> 00:02:57.190
+those in the hall will scan
+it onto the screen,
+
+00:02:57.240 --> 00:03:01.412
+and those watching
+the broadcast will scan it.
+
+00:03:01.462 --> 00:03:05.330
+They do this in a live broadcast,
+
+00:03:05.380 --> 00:03:08.950
+and you should see the same
+image on your phones.
+
+00:03:09.000 --> 00:03:12.090
+If you see a QR code on phones,
+then everything is okay.
+
+00:03:12.920 --> 00:03:14.350
+Let's test it.
+
+00:03:14.840 --> 00:03:19.030
+I'm just switching slides
+now, and if you can see
+
+00:03:19.080 --> 00:03:23.090
+that they're changing,
+then you're following along.
+
+00:03:25.000 --> 00:03:28.090
+Yes, it works? Great.
+
+00:03:29.000 --> 00:03:33.090
+Well then, let's get acquainted.
+
+00:03:33.156 --> 00:03:35.883
+Oh, you've already started
+getting to know each other.
+
+00:03:35.933 --> 00:03:40.930
+Okay, great. Let's find out
+who is present in this room.
+
+00:03:40.980 --> 00:03:47.090
+Do you work in development,
+testing, or are you someone else?
+
+00:03:48.433 --> 00:03:49.352
+Voting.
+
+00:03:50.900 --> 00:03:56.470
+Can you re-vote if you accidentally
+clicked on a button?
+
+00:03:56.967 --> 00:03:59.189
+Or did you remember
+that you were actually…?
+
+00:04:02.620 --> 00:04:06.710
+Another example could
+be a Team Lead, for instance.
+
+00:04:07.020 --> 00:04:12.470
+We also have people here who
+work in IT recruitment.
+
+00:04:13.580 --> 00:04:15.930
+It's roughly 50/50.
+
+00:04:16.260 --> 00:04:20.090
+This will be a fair and honest battle.
+
+00:04:21.000 --> 00:04:24.090
+The audience will support both of them.
+
+00:04:25.660 --> 00:04:28.040
+And now, your turn, guys.
+
+00:04:28.090 --> 00:04:29.470
+Who will start?
+
+00:04:30.220 --> 00:04:33.070
+Okay, hello everyone. Well, let me start.
+
+00:04:33.765 --> 00:04:35.381
+So, what are we discussing here?
+
+00:04:35.431 --> 00:04:39.410
+Is it an automation tool,
+a tester, or a developer?
+
+00:04:39.460 --> 00:04:42.190
+And probably we'll start with a topic like
+
+00:04:42.240 --> 00:04:44.770
+hard skills and areas of responsibility.
+
+00:04:45.160 --> 00:04:49.110
+Listen, I want to say that if we're
+talking about a developer's
+
+00:04:49.160 --> 00:04:52.756
+hard skills, then their hard
+SQL knowledge is usually…
+
+00:04:52.806 --> 00:04:56.210
+related to some design patterns,
+
+00:04:56.260 --> 00:04:59.650
+possibly low-level tasks.
+
+00:05:00.700 --> 00:05:05.450
+A skilled developer who not only
+knows the syntax of the language
+
+00:05:05.500 --> 00:05:10.090
+but also some advanced technologies,
+frameworks, and so on.
+
+00:05:11.380 --> 00:05:16.650
+Therefore, my first draft,
+my first message is that an automation
+
+00:05:16.700 --> 00:05:20.416
+tool is not a developer,
+precisely because of those things.
+
+00:05:20.466 --> 00:05:24.610
+These are the areas that Hardscool
+specializes in; they are low-level and,
+
+00:05:24.660 --> 00:05:28.910
+essentially, beyond the scope
+of what an automation system handles.
+
+00:05:29.921 --> 00:05:32.547
+Some people applaud here,
+but he should be on stage.
+
+00:05:33.080 --> 00:05:35.207
+And others that they tested.
+
+00:05:35.257 --> 00:05:37.934
+Uu-uu, okay, let's go,
+3-4 Uu-uu, come on, let's go.
+
+00:05:37.984 --> 00:05:38.904
+Applause.
+
+00:05:41.200 --> 00:05:44.410
+Okay, great. Okay, excellent,
+everyone, your turn.
+
+00:05:45.740 --> 00:05:49.750
+Okay, who's in for testing?
+
+00:05:51.080 --> 00:05:52.965
+I was heard without a microphone.
+
+00:05:53.015 --> 00:05:55.035
+I hope that the broadcast didn't open.
+
+00:05:55.085 --> 00:05:57.090
+Frameworks.
+
+00:05:58.100 --> 00:06:01.970
+Hey everyone, who knows which
+is the most popular framework?
+
+00:06:03.920 --> 00:06:05.950
+Correct, Spring. Spring Framework.
+
+00:06:06.000 --> 00:06:09.190
+For example, in one
+of our projects at Dats.Team,
+
+00:06:09.240 --> 00:06:12.530
+we use the Kotlin Spring
+Framework combination.
+
+00:06:13.560 --> 00:06:17.950
+Therefore, the automation tool
+writes the project structure.
+
+00:06:18.000 --> 00:06:20.090
+Is he a developer?
+
+00:06:21.420 --> 00:06:22.610
+I think it is.
+
+00:06:23.034 --> 00:06:25.559
+In general, automation
+tools are often given tasks
+
+00:06:25.609 --> 00:06:28.429
+that are similar to those
+assigned to developers.
+
+00:06:28.479 --> 00:06:30.196
+For example, Mikhail will lead us.
+
+00:06:30.800 --> 00:06:33.850
+Yes, for example,
+in my practice, I have written
+
+00:06:33.900 --> 00:06:36.610
+small microservices
+to simplify automated testing.
+
+00:06:36.804 --> 00:06:38.824
+For example, among the most recent APIs,
+
+00:06:38.874 --> 00:06:41.702
+those that allow you to get
+information about free users
+
+00:06:41.752 --> 00:06:45.035
+or compare two emails in a visualization
+are particularly useful.
+
+00:06:45.820 --> 00:06:49.360
+Awesome. So, applause for those
+who support it, we've been testing.
+
+00:06:49.410 --> 00:06:52.255
+And what about the development
+– what should I do?
+
+00:06:52.305 --> 00:06:55.582
+Great job, excellent,
+we have a fantastic audience today.
+
+00:06:55.632 --> 00:06:57.170
+Guys, what should I say?
+
+00:06:57.220 --> 00:06:59.690
+Okay, we've covered
+the topic of frameworks,
+
+00:06:59.740 --> 00:07:02.350
+but this isn't the end.
+We still have more to say.
+
+00:07:03.160 --> 00:07:06.530
+Yes, by the way, since we're
+talking about this, of course,
+
+00:07:06.580 --> 00:07:10.130
+there are people like that,
+but among automation specialists,
+
+00:07:10.180 --> 00:07:12.898
+there must be a very large number of them.
+
+00:07:12.948 --> 00:07:16.770
+Who actually automates using
+recorders or databases?
+
+00:07:16.940 --> 00:07:18.650
+Basically, they don't write code.
+
+00:07:19.046 --> 00:07:21.925
+There are also people who
+simply write automated scripts,
+
+00:07:21.975 --> 00:07:24.970
+but this is clearly
+not the work of developers.
+
+00:07:25.220 --> 00:07:29.190
+These automation tools
+are definitely not developers.
+
+00:07:30.540 --> 00:07:32.410
+What are we supposed to say?
+
+00:07:33.100 --> 00:07:36.070
+Great. Yes, thank you.
+
+00:07:37.280 --> 00:07:40.510
+Regarding scenarios, we have, for example,
+
+00:07:40.560 --> 00:07:44.630
+people who can use recorders
+like Selenium and Dea
+
+00:07:44.680 --> 00:07:49.270
+to record or write scenarios
+using the Kumba method.
+
+00:07:49.470 --> 00:07:52.803
+But let's agree that we won't
+be looking at developers as a whole,
+
+00:07:52.853 --> 00:07:56.390
+but rather at those who write
+code in programming languages.
+
+00:07:56.780 --> 00:08:01.110
+If that's the case, then senior developers
+may not write code for weeks, but they
+
+00:08:01.160 --> 00:08:06.121
+can still be valuable to the development
+team and the business as a whole.
+
+00:08:06.171 --> 00:08:08.443
+So, what should the audience
+say in response?
+
+00:08:08.493 --> 00:08:09.413
+Alone.
+
+00:08:10.480 --> 00:08:13.870
+Great. Listen, I think we could
+
+00:08:13.920 --> 00:08:17.570
+actually ask the audience here, right?
+
+00:08:17.940 --> 00:08:21.270
+What skills are we talking
+
+00:08:21.320 --> 00:08:26.310
+about when we're discussing testing?
+
+00:08:26.666 --> 00:08:28.131
+What are you doing right now?
+
+00:08:28.181 --> 00:08:32.430
+You pick up phones, your time, and write
+
+00:08:32.480 --> 00:08:36.995
+about what you consider
+to be the key skills…
+
+00:08:37.045 --> 00:08:38.510
+This will be interesting now.
+
+00:08:39.497 --> 00:08:41.517
+Write consciously, don't write nonsense,
+
+00:08:41.567 --> 00:08:45.450
+because everything will be on screen
+and in the broadcast.
+
+00:08:47.343 --> 00:08:50.121
+Therefore, it's best not to write
+about healthy livers.
+
+00:08:53.320 --> 00:08:55.670
+More precisely, I think that not everyone,
+
+00:08:55.720 --> 00:08:58.060
+or perhaps everyone, uses such long words.
+
+00:08:58.110 --> 00:09:00.130
+Who doesn't know what "hard skills" are?
+
+00:09:02.778 --> 00:09:05.757
+Provide a couple of examples
+while the audience is writing.
+
+00:09:07.143 --> 00:09:08.760
+These are your technical skills.
+
+00:09:08.980 --> 00:09:11.050
+For example, knowledge of frameworks,
+
+00:09:11.100 --> 00:09:15.290
+programming languages,
+and approaches with design patterns.
+
+00:09:16.522 --> 00:09:18.543
+You can directly write specific details.
+
+00:09:19.500 --> 00:09:21.690
+Specific language, specific framework.
+
+00:09:21.740 --> 00:09:24.130
+Great job, everyone!
+
+00:09:26.492 --> 00:09:27.413
+Continuing.
+
+00:09:28.982 --> 00:09:33.023
+I can see that they are writing more than
+we are currently seeing on the screen.
+
+00:09:36.680 --> 00:09:39.690
+Interestingly, we started
+with databases as the foundation.
+
+00:09:43.160 --> 00:09:45.690
+Several options can be written.
+
+00:09:46.300 --> 00:09:49.556
+Can I give the audience some
+advice so that the audience…?
+
+00:09:49.606 --> 00:09:52.131
+Oh, that's great.
+It seems there's a slight delay,
+
+00:09:52.181 --> 00:09:53.999
+but processing is still in progress.
+
+00:09:54.049 --> 00:09:55.615
+Eat cucumbers and drink coffee.
+
+00:09:55.665 --> 00:09:57.887
+Anyway, I wrote
+that we should drink coffee.
+
+00:09:57.937 --> 00:10:01.590
+This is a classic hard
+
+00:10:01.640 --> 00:10:06.070
+skill that I've already…
+
+00:10:07.188 --> 00:10:08.108
+Yes.
+
+00:10:15.720 --> 00:10:17.330
+Try again with the video.
+
+00:10:20.040 --> 00:10:25.710
+The QA automation folks listed
+
+00:10:25.760 --> 00:10:30.190
+an interesting skill. I think we’ll
+
+00:10:30.240 --> 00:10:33.710
+come back to this. As for Bash…
+
+00:10:33.760 --> 00:10:38.270
+I think even manual
+
+00:10:38.320 --> 00:10:42.570
+testers should know
+
+00:10:42.620 --> 00:10:47.770
+how to use the Bash shell.
+
+00:10:50.320 --> 00:10:54.210
+Java. Now we’re getting into technical
+
+00:10:54.260 --> 00:10:58.340
+skills that developers could use too.
+
+00:10:58.390 --> 00:11:02.910
+A thorough grasp of the theory.
+
+00:11:10.140 --> 00:11:16.910
+Being friends with a developer
+
+00:11:16.960 --> 00:11:23.072
+is the most important skill for any…
+
+00:11:23.122 --> 00:11:27.510
+For developers too, actually.
+
+00:11:27.560 --> 00:11:32.383
+It’s good to be friends with yourself.
+
+00:11:32.433 --> 00:11:39.270
+Yes, guys, please comment
+further if there's anything
+
+00:11:39.320 --> 00:11:45.546
+good about automation.
+It has quite a few advantages.
+
+00:11:45.596 --> 00:11:50.551
+hard skills that are also frequently
+used in development.
+
+00:11:50.601 --> 00:11:57.070
+Okay, since we're talking about hard
+skills and developers of different levels,
+
+00:11:57.120 --> 00:12:03.490
+I'll build another argument in favor
+of our discussion based on this topic.
+
+00:12:04.100 --> 00:12:07.270
+Look, even if an automation system
+
+00:12:07.320 --> 00:12:10.830
+has some strong technical skills,
+
+00:12:10.880 --> 00:12:14.676
+it still doesn't have to deal
+with low-level tasks.
+
+00:12:14.726 --> 00:12:19.310
+Code. But imagine, for example,
+that even a very experienced automation
+
+00:12:19.360 --> 00:12:24.170
+or testing specialist wouldn't write,
+for instance, a database driver.
+
+00:12:24.560 --> 00:12:29.030
+It's unlikely that he will be writing
+a custom connector for the message queue.
+
+00:12:29.540 --> 00:12:34.230
+And this is precisely the development
+of my previous thesis on the topic
+
+00:12:34.280 --> 00:12:39.694
+that I could, in fact, develop
+it further so that testers would…
+
+00:12:39.744 --> 00:12:45.550
+They are still focused on testing
+within their specific domain,
+
+00:12:45.600 --> 00:12:51.148
+so even experienced testers often don't
+venture beyond what is strictly necessary.
+
+00:12:51.198 --> 00:12:53.130
+basically, for testing.
+
+00:12:53.180 --> 00:12:57.170
+Hard skills of a developer
+refer to specific
+
+00:12:57.220 --> 00:13:01.030
+technical abilities and knowledge.
+
+00:13:01.360 --> 00:13:03.530
+So, what will the audience say now?
+
+00:13:04.400 --> 00:13:08.630
+What are we waiting for? Okay, good job.
+
+00:13:09.120 --> 00:13:11.130
+Okay, let's get down to business.
+
+00:13:12.520 --> 00:13:14.950
+Well, different levels,
+yes, different levels.
+
+00:13:15.000 --> 00:13:19.090
+Regarding different levels, developers
+can also be at different levels.
+
+00:13:19.740 --> 00:13:23.510
+Developers are constantly
+writing private tasks.
+
+00:13:23.560 --> 00:13:24.990
+So, according to your logic.
+
+00:13:25.280 --> 00:13:26.890
+They are not developers.
+
+00:13:27.320 --> 00:13:29.890
+What should you tell me?
+
+00:13:31.140 --> 00:13:32.950
+What about QA?
+
+00:13:33.000 --> 00:13:38.410
+We agreed that in QA,
+there are those who create test
+
+00:13:38.460 --> 00:13:43.204
+scenarios and those who
+write the test scaffolding.
+
+00:13:43.254 --> 00:13:45.274
+Project for testing another project.
+
+00:13:45.840 --> 00:13:48.528
+And there is also a separation.
+
+00:13:48.578 --> 00:13:52.270
+However, within the team of automation
+specialists, there are often
+
+00:13:52.320 --> 00:13:56.110
+their own development regulations
+and code reviews between specialists.
+
+00:13:57.640 --> 00:14:00.490
+Yes, code review is actually
+a very cool practice,
+
+00:14:00.540 --> 00:14:03.210
+and developers really
+like and appreciate it.
+
+00:14:03.308 --> 00:14:06.187
+Therefore, I think that if
+this practice is also used
+
+00:14:06.237 --> 00:14:09.217
+in testing departments, then
+I can only express my respect.
+
+00:14:09.267 --> 00:14:12.600
+Yes, even though it's a battle,
+it's definitely worthy of respect.
+
+00:14:12.650 --> 00:14:14.770
+Then applause for everyone!
+
+00:14:19.320 --> 00:14:21.189
+Okay, let's move on then.
+
+00:14:23.157 --> 00:14:24.218
+Okay, let's continue.
+
+00:14:25.664 --> 00:14:29.502
+I would like to dedicate an entire topic
+to the subject of project creation.
+
+00:14:29.552 --> 00:14:32.930
+I think that many agencies
+have never even tried
+
+00:14:32.980 --> 00:14:35.830
+creating any projects
+with automated tests.
+
+00:14:35.880 --> 00:14:36.800
+They.
+
+00:14:36.850 --> 00:14:37.770
+Zero.
+
+00:14:37.820 --> 00:14:39.336
+Often work with pre-made ones.
+
+00:14:39.386 --> 00:14:41.608
+But there's also one
+more thing to consider.
+
+00:14:41.658 --> 00:14:45.910
+Many, even those who haven't tried
+creating projects from scratch before.
+
+00:14:45.980 --> 00:14:49.250
+This is a quite important
+piece of experience.
+
+00:14:49.900 --> 00:14:53.670
+This is how the project is built,
+including its dependencies.
+
+00:14:55.580 --> 00:14:58.490
+So, what are we saying?
+What are we silent about?
+
+00:15:01.360 --> 00:15:05.410
+In fact, I think there are more
+developers than testers.
+
+00:15:05.500 --> 00:15:08.170
+Which have also never
+created their own project.
+
+00:15:08.220 --> 00:15:11.450
+Yes? So, what do you say?
+
+00:15:12.780 --> 00:15:18.290
+Listen, well… maybe then,
+since we can't talk,
+
+00:15:18.340 --> 00:15:22.130
+what exactly can I say
+about the developers?
+
+00:15:22.180 --> 00:15:26.617
+We might actually be able to assume that…
+
+00:15:26.667 --> 00:15:30.410
+How many? Are they in the majority?
+That’s debatable.
+
+00:15:30.460 --> 00:15:36.410
+Yes, let's calculate. We have a great
+tool for this. Let's calculate everyone
+
+00:15:36.460 --> 00:15:41.931
+and then, if you need it for all
+cases, we'll prepare the answer.
+
+00:15:41.981 --> 00:15:48.250
+Have you ever created projects from
+scratch? Are you a developer or tester,
+
+00:15:48.300 --> 00:15:55.034
+and what area do you specialize in?
+I also want to add…
+
+00:15:55.084 --> 00:15:58.870
+There is a tool called Spring,
+it's not a "wizard," it helps
+
+00:15:58.920 --> 00:16:03.390
+developers create and configure
+their own projects from scratch.
+
+00:16:07.040 --> 00:16:08.090
+Applause, right?
+
+00:16:10.300 --> 00:16:15.290
+I agree, yes, there is such a tool,
+but, quoting you, you said that it helps
+
+00:16:15.340 --> 00:16:20.532
+developers. In essence, it was created by
+developers specifically for that purpose.
+
+00:16:20.582 --> 00:16:25.490
+To help them avoid the routine
+errors they make every day.
+
+00:16:25.960 --> 00:16:28.230
+That's right, isn't it? Yes, exactly.
+
+00:16:28.400 --> 00:16:33.690
+Therefore, I don't think that the
+existence of an initializer is an argument
+
+00:16:33.740 --> 00:16:38.970
+in favor of the idea that developers
+are somehow not professional.
+
+00:16:39.620 --> 00:16:43.350
+In any case, there are developers
+here, for example…
+
+00:16:43.400 --> 00:16:44.710
+23% of these developers.
+
+00:16:44.760 --> 00:16:47.030
+Inexperienced developers don't even know
+
+00:16:47.080 --> 00:16:49.770
+how to use this tool or how it works.
+
+00:16:51.340 --> 00:16:54.350
+Yes, I agree. There is such a thing.
+
+00:16:54.505 --> 00:16:58.394
+So, have we reached a consensus among
+our audience, and what are the results?
+
+00:16:58.444 --> 00:16:59.454
+Who will comment?
+
+00:16:59.504 --> 00:17:02.130
+What do we see? So,
+I created projects from scratch.
+
+00:17:02.466 --> 00:17:05.092
+Let's start by looking
+at a young girl, for example.
+
+00:17:06.160 --> 00:17:08.950
+33 developers created, 20 did not create.
+
+00:17:09.000 --> 00:17:10.090
+33 and 13.
+
+00:17:11.665 --> 00:17:13.836
+Wow, it seems that QA
+teams are more likely
+
+00:17:13.886 --> 00:17:16.270
+to create projects,
+according to this response.
+
+00:17:16.671 --> 00:17:19.600
+Overall, they're doing a great
+job, judging by this chart.
+
+00:17:19.650 --> 00:17:21.115
+Overall, they did a good job.
+
+00:17:21.280 --> 00:17:26.090
+Great. Excellent. We will actually
+see a more or less equal distribution.
+
+00:17:26.620 --> 00:17:29.950
+So, let's give everyone
+a round of applause.
+
+00:17:30.260 --> 00:17:31.450
+All applause, yes.
+
+00:17:39.520 --> 00:17:43.950
+Let's talk about technology
+in general then.
+
+00:17:44.000 --> 00:17:48.528
+I can definitely say that there is a
+fairly large range of technologies that…
+
+00:17:48.578 --> 00:17:51.990
+Any self-respecting developer – a real man
+
+00:17:52.040 --> 00:17:56.917
+and even an ordinary
+tester – should know this.
+
+00:17:56.967 --> 00:18:01.270
+He doesn't care because
+he has no need for it.
+
+00:18:01.320 --> 00:18:03.150
+For example, CCD.
+
+00:18:08.060 --> 00:18:09.730
+We've lost a microphone.
+
+00:18:10.300 --> 00:18:12.673
+And that's a good point, isn't it?
+
+00:18:12.723 --> 00:18:14.238
+Yes, I finished, in principle.
+
+00:18:14.296 --> 00:18:15.761
+What do you think about this?
+
+00:18:18.280 --> 00:18:20.390
+Still going strong? Well done!
+
+00:18:20.440 --> 00:18:22.950
+We can say "Uu-uu-uu".
+
+00:18:23.000 --> 00:18:26.208
+In general, it depends a lot
+on the level of expertise.
+
+00:18:26.258 --> 00:18:29.895
+For example, if we take automation
+specialists, for junior and mid-level
+
+00:18:29.945 --> 00:18:33.783
+professionals, it is certainly not
+necessary to know all these technologies.
+
+00:18:33.833 --> 00:18:37.369
+And, of course, the "seniors"
+in automation could certainly know them.
+
+00:18:37.419 --> 00:18:41.090
+However, developers don't always need
+to know these technologies,
+
+00:18:41.140 --> 00:18:45.090
+because much of this falls under
+the responsibility of DevOps.
+
+00:18:47.120 --> 00:18:50.790
+One of our test automation
+engineers recently set
+
+00:18:50.840 --> 00:18:54.711
+up a test project and added
+it to his repository.
+
+00:18:54.761 --> 00:18:57.810
+In fact, he suffered quite
+a bit, wrote a pipeline,
+
+00:18:57.860 --> 00:19:01.678
+created jobs, and spent
+a long time figuring it out.
+
+00:19:01.728 --> 00:19:06.290
+He did it himself, without
+help from a DevOps engineer.
+
+00:19:06.680 --> 00:19:08.880
+But that's actually commendable.
+
+00:19:08.930 --> 00:19:14.010
+And regarding DevOps, yes,
+I agree that developers
+
+00:19:14.060 --> 00:19:19.154
+often don't need to do this,
+but developers still…
+
+00:19:19.204 --> 00:19:22.230
+they know this at least at a basic level.
+
+00:19:24.140 --> 00:19:25.521
+Okay, let's move on.
+
+00:19:25.571 --> 00:19:28.210
+What do you know and can say about a role
+
+00:19:28.260 --> 00:19:30.900
+as a developer in testing or with DET?
+
+00:19:30.950 --> 00:19:34.970
+This is a developer who possesses
+all these skills, including those
+
+00:19:35.020 --> 00:19:38.870
+related to OPS, but focuses on testing
+and automation. Is that correct?
+
+00:19:43.360 --> 00:19:47.150
+That's a good argument,
+but I can easily refute it.
+
+00:19:47.248 --> 00:19:50.227
+You yourself said that this is
+a separate skill/competence.
+
+00:19:50.380 --> 00:19:54.990
+And how fair would it be to call such
+a specialist an "automation expert,"
+
+00:19:55.040 --> 00:19:59.750
+considering that he actually works
+in a slightly different, adjacent field?
+
+00:20:04.760 --> 00:20:08.890
+I think we have an audience,
+and we have such a great
+
+00:20:08.940 --> 00:20:12.770
+tool as going to the audience,
+calling a group.
+
+00:20:12.820 --> 00:20:19.250
+Let's see, are these wonderful
+people more focused on testing
+
+00:20:19.300 --> 00:20:24.491
+or development, or do
+you not really understand either?
+
+00:20:24.541 --> 00:20:29.950
+What we were talking about,
+and what you are hearing now.
+
+00:20:30.000 --> 00:20:33.090
+Answer honestly. The vote is anonymous.
+
+00:20:38.770 --> 00:20:42.659
+Furthermore, it does not attempt to
+achieve an equal distribution of results.
+
+00:20:42.720 --> 00:20:44.670
+Just leaning against each other.
+
+00:20:44.735 --> 00:20:47.564
+Yes, it's a shame that we don't
+have any exciting music.
+
+00:20:48.491 --> 00:20:50.057
+She would be very useful here.
+
+00:20:51.119 --> 00:20:54.048
+I'll check on my computer while
+voting is still open here.
+
+00:20:54.098 --> 00:20:56.522
+Don't look, just do
+it in a straightforward way.
+
+00:20:56.572 --> 00:20:57.492
+Voted.
+
+00:21:05.000 --> 00:21:07.056
+In fact, testers used their own
+
+00:21:07.106 --> 00:21:09.227
+test farms with devices.
+
+00:21:12.187 --> 00:21:14.510
+Listen, it seems like
+there's a vote going on.
+
+00:21:14.560 --> 00:21:17.430
+Everyone voted – excellent slide.
+
+00:21:17.480 --> 00:21:19.670
+It's truly historical,
+I would even say so.
+
+00:21:23.660 --> 00:21:27.090
+Thank you. Please take a screenshot
+or photo as a souvenir.
+
+00:21:27.840 --> 00:21:30.550
+It's really beautiful.
+Opinions are divided.
+
+00:21:32.766 --> 00:21:34.887
+Especially, it's a really nice, green one.
+
+00:21:34.937 --> 00:21:37.765
+Okay, it's good that we don't
+have to choose the correct
+
+00:21:37.815 --> 00:21:40.845
+answer based on what, where,
+or when the question refers to.
+
+00:21:42.660 --> 00:21:46.910
+So, who will comment
+or is there nothing to comment on here?
+
+00:21:47.850 --> 00:21:48.961
+Opinions were divided.
+
+00:21:49.011 --> 00:21:50.778
+There's nothing to comment on here.
+
+00:21:52.360 --> 00:21:56.910
+It's interesting that I expected
+more votes for "no one knows,"
+
+00:21:56.960 --> 00:22:00.631
+but the topic of DET turned
+out to be more popular.
+
+00:22:00.681 --> 00:22:02.549
+You just said that, so…
+
+00:22:02.599 --> 00:22:04.450
+Okay, great. Great.
+
+00:22:04.620 --> 00:22:07.270
+So, what else is there
+to say to each other?
+
+00:22:10.260 --> 00:22:16.430
+I'll say that we discussed SDETs and the
+fact that developers also write tests.
+
+00:22:16.980 --> 00:22:21.030
+In general, if we consider this practice
+
+00:22:21.080 --> 00:22:25.099
+as a testing pyramid,
+then we can now clearly see…
+
+00:22:25.149 --> 00:22:29.570
+Most automated tests
+are written by developers.
+
+00:22:29.620 --> 00:22:32.870
+Unit and integration
+tests – this is the level
+
+00:22:32.920 --> 00:22:35.410
+that developers actually write.
+
+00:22:35.980 --> 00:22:37.390
+Who does that?
+
+00:22:39.760 --> 00:22:42.010
+Great, thank you. I missed that moment.
+
+00:22:42.060 --> 00:22:44.930
+Well done. Of course,
+I agree that ideally,
+
+00:22:44.980 --> 00:22:48.230
+developers would write more tests.
+
+00:22:48.760 --> 00:22:51.210
+But these should just be simple tests.
+
+00:22:52.060 --> 00:22:54.130
+The lower the level of testing,
+
+00:22:54.180 --> 00:22:57.350
+the more tests should
+ideally be performed.
+
+00:22:58.140 --> 00:23:02.390
+In this case, automation tools only
+write tests for the upper levels.
+
+00:23:03.140 --> 00:23:07.450
+We can conclude that the quality of tests
+
+00:23:07.500 --> 00:23:11.990
+is more important than their quantity.
+
+00:23:13.220 --> 00:23:16.070
+Yes, so the high-level
+tests are more complex.
+
+00:23:16.160 --> 00:23:19.970
+Unit, if it's testing some
+function or method you wrote,
+
+00:23:20.020 --> 00:23:24.770
+then you wrote it in 10 minutes,
+but even in practice
+
+00:23:24.820 --> 00:23:28.430
+with manual testing,
+if you run the unit tests…
+
+00:23:28.480 --> 00:23:32.550
+…after which manual testing can find bugs.
+
+00:23:33.080 --> 00:23:37.450
+This is essentially more case-based
+
+00:23:37.500 --> 00:23:41.470
+tests that are created by test designers.
+
+00:23:45.540 --> 00:23:48.830
+The development support
+team has been weakened.
+
+00:23:49.300 --> 00:23:52.918
+Guys, I think we've strayed a bit
+from the topic we were discussing.
+
+00:23:52.968 --> 00:23:55.443
+And let's get back
+to the main topic, the battle.
+
+00:23:55.493 --> 00:23:58.574
+And within this debate,
+I can say that writing
+
+00:23:58.624 --> 00:24:02.550
+NPM tests actually requires
+a significant number
+
+00:24:02.600 --> 00:24:05.203
+of skills, both technical and soft skills.
+
+00:24:05.253 --> 00:24:09.090
+It's not easy to agree with the team
+lead that NPM tests are needed.
+
+00:24:10.440 --> 00:24:15.810
+But again, all these skills are skills
+that are inherent in a developer,
+
+00:24:15.860 --> 00:24:20.810
+or are they purely specialized skills
+for testers, such as writing NPM tests?
+
+00:24:21.380 --> 00:24:22.770
+Such a rhetorical question.
+
+00:24:25.060 --> 00:24:28.930
+Okay, so we're gradually
+
+00:24:28.980 --> 00:24:34.230
+approaching the end. Unexpectedly,
+
+00:24:34.280 --> 00:24:38.943
+we unexpectedly approached…
+
+00:24:38.993 --> 00:24:41.830
+And, I think it's enough
+that they were equally
+
+00:24:41.880 --> 00:24:45.090
+good/outstanding. Do you agree with this?
+
+00:24:47.000 --> 00:24:52.570
+Applause. And that's why… Because the guys
+
+00:24:52.620 --> 00:24:58.770
+are still working together
+in one company, so we…
+
+00:24:58.820 --> 00:25:01.464
+Yes, thank you very much.
+
+00:25:01.514 --> 00:25:04.595
+Yes, the topic of the battle
+is yours; decide for yourselves.
+
+00:25:05.260 --> 00:25:08.890
+Do you think that an automated
+
+00:25:08.940 --> 00:25:11.850
+tool is a developer?
+
+00:25:11.900 --> 00:25:15.890
+Yes or no? Yes is, no, not.
+
+00:25:18.860 --> 00:25:22.370
+Young, the opposition is more dominant.
+
+00:25:23.820 --> 00:25:27.810
+We're waiting, we'll
+
+00:25:27.860 --> 00:25:31.890
+know when everyone
+
+00:25:31.940 --> 00:25:37.290
+has voted "yes"
+
+00:25:37.340 --> 00:25:43.190
+and 18, well, it seems that it shows
+
+00:25:43.240 --> 00:25:47.550
+how many of the registered
+
+00:25:47.600 --> 00:25:51.245
+people actually voted, so…
+
+00:25:51.295 --> 00:25:56.030
+The idea has already been voted on by
+almost everyone, but new people are still
+
+00:25:56.080 --> 00:26:00.885
+appearing unexpectedly, who were not
+registered at the beginning of the battle.
+
+00:26:00.935 --> 00:26:02.349
+This is a bot, this is spam.
+
+00:26:03.560 --> 00:26:05.730
+Developers wrote bots.
+
+00:26:07.460 --> 00:26:12.290
+By the way, this is cool. The testers
+are now turning off the screen.
+
+00:26:14.100 --> 00:26:15.670
+This is also cool right now.
+
+00:26:15.720 --> 00:26:18.290
+We can see who will win
+in this intellectual
+
+00:26:18.340 --> 00:26:20.622
+battle – and that's
+why it's a competition.
+
+00:26:20.672 --> 00:26:22.137
+Use different tools.
+
+00:26:23.180 --> 00:26:26.710
+Guys, you're using the word,
+but someone is actually doing it.
+
+00:26:28.240 --> 00:26:31.230
+But overall, yes,
+23 people have already voted,
+
+00:26:31.280 --> 00:26:33.630
+and previously, 14-15 people had voted.
+
+00:26:34.540 --> 00:26:36.310
+No, really, true, right now…
+
+00:26:36.360 --> 00:26:40.250
+Exactly as expected. So,
+they've started reporting on voting.
+
+00:26:41.440 --> 00:26:46.430
+I think this result is worthy
+of reaching the final.
+
+00:26:47.256 --> 00:26:49.681
+Let's give it another 30
+seconds, we're waiting.
+
+00:26:53.180 --> 00:26:57.130
+And finally, I think that the developers
+
+00:26:57.180 --> 00:27:02.090
+will also agree with this question.
+
+00:27:05.740 --> 00:27:09.710
+Now, our developers will definitely agree.
+
+00:27:12.360 --> 00:27:16.530
+Automation engineers
+can be developers, but only
+
+00:27:16.580 --> 00:27:21.883
+if they are involved in creating
+test automation projects.
+
+00:27:21.933 --> 00:27:23.390
+what we were talking about.
+
+00:27:24.380 --> 00:27:27.270
+It is important to take
+into account the specifics
+
+00:27:27.320 --> 00:27:30.050
+of the project
+and the qualifications of the team.
+
+00:27:30.702 --> 00:27:31.622
+Yes, that's right.
+
+00:27:37.400 --> 00:27:39.569
+Of course, yes, I'll make another one…
+
+00:27:39.619 --> 00:27:41.235
+Look, oh no, almost!
+
+00:27:42.940 --> 00:27:48.530
+I also want to add that at higher
+levels, senior and above,
+
+00:27:48.580 --> 00:27:54.410
+the skills of both roles actually
+begin to gradually merge.
+
+00:27:55.920 --> 00:27:57.310
+Oh, the end.
+
+00:27:59.842 --> 00:28:00.762
+Okay.
+
+00:28:04.780 --> 00:28:06.094
+Back to the vote.
+
+00:28:06.144 --> 00:28:07.064
+It comes down
+
+00:28:07.114 --> 00:28:08.034
+to the last vote.
+
+00:28:09.280 --> 00:28:10.810
+Oh, let's get started.
+
+00:28:16.960 --> 00:28:19.330
+Yes-yes-yes, someone
+has changed their shoes.
+
+00:28:20.360 --> 00:28:23.930
+Nikita, put up a sign to discourage
+voting, so it doesn't sway us.
+
+00:28:25.220 --> 00:28:28.590
+The development department
+joined the discussion at the end.
+
+00:28:30.800 --> 00:28:32.090
+Yes, you would like to.
+
+00:28:34.208 --> 00:28:36.379
+Let's probably talk a little bit
+
+00:28:36.429 --> 00:28:39.030
+about how things are organized
+within Dats.Team.
+
+00:28:39.080 --> 00:28:42.970
+We're having a clean fight
+here, but in reality,
+
+00:28:43.020 --> 00:28:47.790
+we're working together and making
+agreements with each other.
+
+00:28:48.400 --> 00:28:51.310
+We came to introduce ourselves
+and tell you about us.
+
+00:28:51.360 --> 00:28:54.930
+Okay, guys, let's talk
+about how things work in Dats.Team.
+
+00:28:55.800 --> 00:28:58.610
+Of course, yes. Here,
+we discussed the testing pyramid.
+
+00:28:58.740 --> 00:29:02.750
+In my experience, in my team
+and company, developers
+
+00:29:02.800 --> 00:29:07.090
+are responsible for testing
+the functionality they have written.
+
+00:29:07.920 --> 00:29:12.190
+And this is just one of the activities.
+
+00:29:12.900 --> 00:29:14.943
+More precisely, it's not possible,
+
+00:29:14.993 --> 00:29:17.720
+but various tools for checking
+coverage are connected.
+
+00:29:18.420 --> 00:29:24.330
+During the review, we ensure that new
+features are covered by tests.
+
+00:29:24.380 --> 00:29:28.530
+Therefore, as Dima said,
+despite the battle, we are also,
+
+00:29:28.580 --> 00:29:33.090
+in a way, testers and try
+to get along with testers.
+
+00:29:33.140 --> 00:29:35.330
+Writing tests is a great practice.
+
+00:29:35.380 --> 00:29:37.870
+Whether you are a tester or a developer.
+
+00:29:37.920 --> 00:29:41.090
+Let's do it this way. Class,
+thank you for the applause!
+
+00:29:43.453 --> 00:29:45.321
+As the head of testing, I want to say
+
+00:29:45.371 --> 00:29:47.694
+something on behalf
+of the testing department.
+
+00:29:47.744 --> 00:29:50.750
+We have had cases where
+companies even paid
+
+00:29:50.800 --> 00:29:54.210
+for employees' professional
+development courses.
+
+00:29:54.400 --> 00:30:00.650
+I just learned about manual
+Java tester training courses.
+
+00:30:00.927 --> 00:30:03.200
+And basically,
+they successfully passed them.
+
+00:30:03.250 --> 00:30:06.410
+And regarding the interaction
+between developers,
+
+00:30:06.460 --> 00:30:10.890
+automation specialists, and testers,
+we are working hard to improve it.
+
+00:30:11.160 --> 00:30:15.070
+And right now, in our project,
+such interaction actually exists.
+
+00:30:15.120 --> 00:30:18.378
+The automation system
+communicates directly
+
+00:30:18.428 --> 00:30:20.852
+with the developer
+and makes decisions together.
+
+00:30:20.902 --> 00:30:23.124
+So, there's a lot
+of competition, of course,
+
+00:30:23.174 --> 00:30:25.396
+but we're all working
+towards a common goal.
+
+00:30:26.380 --> 00:30:28.230
+So let's all get along, guys.
+
+00:30:28.680 --> 00:30:29.870
+And we are doing well.
+
+00:30:30.820 --> 00:30:33.510
+And I'll add something about training,
+
+00:30:33.560 --> 00:30:37.722
+as a training specialist
+in the company, such as…
+
+00:30:37.772 --> 00:30:43.070
+Yes, there is an opportunity
+to develop within the company:
+
+00:30:43.120 --> 00:30:48.972
+through our training portal
+and library of IT literature.
+
+00:30:49.022 --> 00:30:52.984
+There are both courses and meetups
+that we organize professionally.
+
+00:30:53.034 --> 00:30:57.910
+and about the communities
+we discussed today: professional
+
+00:30:57.960 --> 00:31:02.558
+communities where it's not necessary
+to be a frontend developer.
+
+00:31:02.608 --> 00:31:04.381
+To join the Java community.
+
+00:31:04.431 --> 00:31:07.612
+You can join the community
+if you are interested in this topic,
+
+00:31:07.662 --> 00:31:10.238
+want to develop and grow in this field.
+
+00:31:10.330 --> 00:31:12.047
+Recently, we have also established
+
+00:31:12.097 --> 00:31:14.370
+a community of automated
+testing specialists.
+
+00:31:14.420 --> 00:31:17.501
+And hooray! Let's applaud them
+and congratulate them on this.
+
+00:31:17.551 --> 00:31:22.390
+And we hope that our next
+meetup will focus specifically
+
+00:31:22.440 --> 00:31:27.770
+on topics that are of interest
+to them and that concern them.
+
+00:31:29.080 --> 00:31:31.530
+Guys, thank you so much.
+
+00:31:32.000 --> 00:31:33.090
+Applause, everyone.
+
+00:31:36.120 --> 00:31:41.890
+And we also stated in the program
+that we are still awaiting
+
+00:31:41.940 --> 00:31:48.058
+an answer regarding whether
+the automation tool is a developer.
+
+00:31:48.108 --> 00:31:52.670
+yes or no, have we also considered
+the psychological aspect?
+
+00:31:53.420 --> 00:31:58.430
+Right now, while Nikita is presenting
+my presentation, you can see the slides.
+
+00:31:58.480 --> 00:32:02.958
+I'm going to briefly talk
+about the psychological study.
+
+00:32:03.008 --> 00:32:07.090
+which we conducted together
+with the Team Assessment company.
+
+00:32:08.180 --> 00:32:12.770
+It’s a consulting firm
+that assesses staff online.
+
+00:32:13.200 --> 00:32:16.870
+They use well-known
+and proven psychological
+
+00:32:16.920 --> 00:32:20.110
+methods, such as the MMPI test.
+
+00:32:20.160 --> 00:32:24.230
+And this summer, we worked with them,
+thanks to their experts,
+
+00:32:24.280 --> 00:32:27.170
+including Svetlana Muratova,
+a certified expert
+
+00:32:27.220 --> 00:32:31.390
+in the MMPI methodology
+and a coach/psychologist.
+
+00:32:31.440 --> 00:32:35.950
+psychotherapist and, in general, a former
+expert director, a person who worked
+
+00:32:36.000 --> 00:32:40.610
+at IT company "Char" as a director,
+and knows a great deal from the inside.
+
+00:32:40.660 --> 00:32:42.574
+She was conducting research.
+
+00:32:42.624 --> 00:32:46.990
+In this study, a brief overview of the
+company, covering approximately 7 years,
+
+00:32:47.040 --> 00:32:51.649
+Team Assessment has been operating
+in the market, utilizing online tools.
+
+00:32:51.699 --> 00:32:55.510
+So, we conducted a study in the summer,
+
+00:32:55.560 --> 00:32:59.858
+and about 80 people from the
+IT field participated in it.
+
+00:32:59.908 --> 00:33:04.010
+They were developers, manual testers
+and test automation engineers.
+
+00:33:04.060 --> 00:33:08.650
+People at Dats.Team took part too.
+
+00:33:08.920 --> 00:33:10.310
+Here’s our hypothesis.
+
+00:33:10.600 --> 00:33:14.490
+As you know, each profession
+leaves its mark on a person,
+
+00:33:14.540 --> 00:33:18.575
+yes, there is such a concept
+as professional deformation.
+
+00:33:18.625 --> 00:33:19.545
+Heard of it?
+
+00:33:19.595 --> 00:33:21.550
+Hands up. Everyone has!
+
+00:33:23.360 --> 00:33:27.390
+And there's also the fact
+that the profession itself
+
+00:33:27.440 --> 00:33:31.070
+attracts people with a specific
+psychological profile.
+
+00:33:31.120 --> 00:33:35.790
+And we also had a hypothesis that,
+firstly, in the IT industry,
+
+00:33:35.840 --> 00:33:40.770
+there is some specific profile,
+different from other sectors.
+
+00:33:41.180 --> 00:33:44.150
+Inside, we will also identify
+developers separately,
+
+00:33:44.200 --> 00:33:48.031
+as they are somewhat different from
+other representatives of the IT sector,
+
+00:33:48.081 --> 00:33:51.465
+but at the same time, they share
+some similarities with each other.
+
+00:33:51.580 --> 00:33:54.170
+We can also highlight
+manual testers separately,
+
+00:33:54.220 --> 00:33:57.230
+as they differ from others
+but are similar to each other.
+
+00:33:57.280 --> 00:33:59.550
+Automator.
+We had a hypothesis: we conducted
+
+00:33:59.600 --> 00:34:03.068
+three personality tests
+to verify this data.
+
+00:34:03.118 --> 00:34:07.449
+It should be noted that people
+who have undergone this testing
+
+00:34:07.499 --> 00:34:10.732
+and are familiar with the MMPI
+methodology, which has been known
+
+00:34:10.782 --> 00:34:13.862
+for many decades, and which
+is a validated and proven method.
+
+00:34:13.912 --> 00:34:17.950
+It has proven itself useful
+and is used by fairly
+
+00:34:18.000 --> 00:34:21.634
+serious organizations
+for personnel evaluation.
+
+00:34:21.684 --> 00:34:25.470
+and the people who took the test:
+they are courageous
+
+00:34:25.520 --> 00:34:29.810
+people, because it is a 380-question test.
+
+00:34:30.360 --> 00:34:36.270
+This is an intelligence test
+consisting of three areas:
+
+00:34:36.320 --> 00:34:42.090
+mathematical thinking,
+nonverbal thinking, and interests.
+
+00:34:43.930 --> 00:34:46.960
+The advantage of this method
+is that it allows you to verify
+
+00:34:47.010 --> 00:34:49.586
+the truthfulness of the information;
+you can't lie.
+
+00:34:49.636 --> 00:34:53.171
+You can lie, but this test shows
+that the results cannot be trusted.
+
+00:34:53.221 --> 00:34:55.090
+This is a recipe for three tests.
+
+00:34:56.041 --> 00:34:58.566
+Reliability coefficient,
+comprehensive assessment.
+
+00:34:59.299 --> 00:35:01.421
+And I won't bore you any further with what
+
+00:35:01.471 --> 00:35:04.190
+we ultimately achieved and the result.
+
+00:35:05.060 --> 00:35:06.250
+Here is the result.
+
+00:35:06.560 --> 00:35:09.010
+This is a comparison, so don't be alarmed.
+
+00:35:09.060 --> 00:35:13.550
+I will now try to explain
+it slowly and in detail.
+
+00:35:13.620 --> 00:35:17.670
+This is a comparison of the psychological
+profiles of all three specialists.
+
+00:35:17.720 --> 00:35:19.990
+Testers, can you see up there?
+
+00:35:20.040 --> 00:35:22.250
+Oh, that's very kind, my apologies.
+
+00:35:22.660 --> 00:35:27.370
+First, we have testing,
+which is dark blue, yes,
+
+00:35:27.420 --> 00:35:32.610
+automated testing, and light
+blue – that's for developers.
+
+00:35:33.292 --> 00:35:36.776
+And yes, we have one too, white,
+and automated testing is also white.
+
+00:35:36.826 --> 00:35:42.830
+And, of course, the automation systems
+took their rightful place in the center.
+
+00:35:43.640 --> 00:35:49.310
+They are similar to manual
+
+00:35:49.360 --> 00:35:56.210
+testers and developers.
+
+00:35:56.491 --> 00:35:58.930
+who deals with car pest control
+
+00:35:59.540 --> 00:36:03.130
+In short, it's about either minimizing
+
+00:36:03.180 --> 00:36:05.330
+or exaggerating problems.
+
+00:36:05.380 --> 00:36:10.450
+What does this mean?
+"Red" refers to our manual testers,
+
+00:36:10.500 --> 00:36:15.150
+and "green" refers to where
+the automation team works with developers.
+
+00:36:15.321 --> 00:36:17.796
+The first is denial
+and exaggeration of problems.
+
+00:36:17.846 --> 00:36:19.715
+How do you even look at these scales?
+
+00:36:19.880 --> 00:36:23.950
+50, rating 50, this is the sweet
+spot, this is the dividing line.
+
+00:36:24.000 --> 00:36:27.390
+And if we see that the scale
+is moving to the right,
+
+00:36:27.440 --> 00:36:31.090
+it means a right-sided problem,
+an exaggeration of the issue.
+
+00:36:32.360 --> 00:36:34.870
+If we look to the left, it means negation.
+
+00:36:35.340 --> 00:36:38.050
+What is denial
+and exaggeration of problems?
+
+00:36:38.100 --> 00:36:40.530
+This is an impressive statistic, as you,
+
+00:36:40.580 --> 00:36:44.490
+as both QA developers
+and manual testers, might think.
+
+00:36:45.800 --> 00:36:49.690
+No, we don't need manual testers.
+
+00:36:49.880 --> 00:36:56.730
+Because these are people
+working in a challenging area,
+
+00:36:57.540 --> 00:37:02.476
+where it is interesting and attractive.
+
+00:37:02.526 --> 00:37:08.210
+They need to double-check everything;
+they are not entirely sure;
+
+00:37:08.260 --> 00:37:13.270
+they are always worried and anxious; they
+experience more stress than other people.
+
+00:37:13.320 --> 00:37:18.170
+And that's why they all test,
+verify, and re-verify.
+
+00:37:18.220 --> 00:37:22.230
+And this quality is further enhanced
+when they come for manual testing,
+
+00:37:22.280 --> 00:37:25.750
+but typically, these are the people
+who come for manual testing.
+
+00:37:26.020 --> 00:37:30.210
+It's important to know:
+you can hire a junior developer,
+
+00:37:30.260 --> 00:37:34.158
+test their skills,
+and assess their quality.
+
+00:37:34.208 --> 00:37:36.480
+How characteristic
+is it for him, in general?
+
+00:37:36.530 --> 00:37:40.910
+And here's another advantage:
+automated testers are more
+
+00:37:40.960 --> 00:37:45.410
+similar to manual testers
+because developers are very calm.
+
+00:37:46.100 --> 00:37:51.450
+Such things, frankly,
+don't really concern them much.
+
+00:37:51.500 --> 00:37:55.790
+They are designed for other tasks.
+
+00:37:55.840 --> 00:37:58.630
+Creation, development of something new.
+
+00:37:58.692 --> 00:38:00.611
+They don't have time to worry or fret.
+
+00:38:00.661 --> 00:38:02.493
+They need to create this.
+
+00:38:02.543 --> 00:38:04.512
+Otherwise, they won't be able to do it.
+
+00:38:04.562 --> 00:38:08.350
+The next quality. How does
+it compare to developers?
+
+00:38:08.432 --> 00:38:09.896
+Flexibility and perseverance.
+
+00:38:09.946 --> 00:38:11.411
+Flexibility and perseverance.
+
+00:38:11.660 --> 00:38:14.550
+Persistence. Who do you think is more
+
+00:38:14.600 --> 00:38:17.010
+persistent, testers or developers?
+
+00:38:19.420 --> 00:38:23.909
+Maybe someone doesn't understand
+this so well. I see how you are.
+
+00:38:23.959 --> 00:38:29.730
+Manual testers, yes, they are people who
+are more likely to perform repetitive,
+
+00:38:29.780 --> 00:38:35.304
+monotonous tasks for a long time
+without getting bored or frustrated.
+
+00:38:35.354 --> 00:38:38.930
+Yes, they are more patient
+
+00:38:38.980 --> 00:38:43.730
+and disciplined in this sense.
+
+00:38:46.220 --> 00:38:49.930
+Development is about quickly writing
+code and then forgetting about it.
+
+00:38:51.000 --> 00:38:54.250
+Yes, testers and automation testers
+
+00:38:54.300 --> 00:38:58.130
+are closer to manual
+testers in this regard.
+
+00:38:58.792 --> 00:39:00.257
+Confidence, indecision.
+
+00:39:00.307 --> 00:39:01.367
+What is this about?
+
+00:39:01.417 --> 00:39:07.510
+Indecisiveness is a plus,
+as it allows for consideration
+
+00:39:07.560 --> 00:39:13.447
+of other people's opinions
+and their decisions.
+
+00:39:13.497 --> 00:39:16.880
+I said so, I think so, that's
+how I see it, and I want it this way.
+
+00:39:16.930 --> 00:39:20.870
+This is more characteristic of developers,
+
+00:39:20.920 --> 00:39:23.648
+and it makes sense, given
+their profession. But also…
+
+00:39:23.698 --> 00:39:28.390
+Instead, listen to what
+the support staff, the team,
+
+00:39:28.440 --> 00:39:34.268
+and the end-users of the product
+on which the team is working say.
+
+00:39:34.318 --> 00:39:38.630
+Both manual testers and automated
+testers are more willing
+
+00:39:38.680 --> 00:39:43.310
+to listen to feedback from users
+than to prioritize automation.
+
+00:39:43.360 --> 00:39:47.310
+based on someone's decision, which
+is also good for this profession,
+
+00:39:47.360 --> 00:39:50.990
+as you understand it,
+and perhaps it's good
+
+00:39:51.040 --> 00:39:54.638
+that development doesn't
+have such a strong emphasis on it.
+
+00:39:54.688 --> 00:39:57.950
+because it's very difficult
+to develop anything
+
+00:39:58.000 --> 00:40:01.786
+if you're constantly
+listening to what others say.
+
+00:40:01.836 --> 00:40:05.271
+What are the similarities between
+automotive testers and developers?
+
+00:40:05.321 --> 00:40:07.950
+Realism, pessimism, assessments.
+
+00:40:08.000 --> 00:40:11.539
+How do you understand who
+is experiencing extreme pessimism?
+
+00:40:11.589 --> 00:40:13.870
+For developers or manual testers?
+
+00:40:15.446 --> 00:40:16.809
+For manual testers.
+
+00:40:16.859 --> 00:40:17.779
+And when.
+
+00:40:18.860 --> 00:40:23.110
+Svetlana also gave a presentation
+on the results. She says it's wonderful
+
+00:40:23.160 --> 00:40:27.461
+that the character from the cartoon
+"The Mystery of Planet Three" is green.
+
+00:40:27.511 --> 00:40:30.750
+And then she says, "Well,
+what's wrong? I told you so."
+
+00:40:30.800 --> 00:40:36.650
+even experienced software
+testers, who, of course,
+
+00:40:36.700 --> 00:40:43.550
+also apply this to their profession
+because they work with bugs, but
+
+00:40:43.934 --> 00:40:48.470
+People who tend to have a pessimistic
+outlook on reality are drawn
+
+00:40:48.520 --> 00:40:52.929
+to this profession. However,
+this is an advantage for testing.
+
+00:40:52.979 --> 00:40:55.194
+they will double-check something again.
+
+00:40:55.244 --> 00:40:57.315
+"They won't say anything, but it's okay."
+
+00:40:57.634 --> 00:40:59.705
+They will, on the contrary, double-check.
+
+00:40:59.755 --> 00:41:02.270
+If possible, let the person who is testing
+
+00:41:02.320 --> 00:41:05.772
+the product assess its quality themselves.
+
+00:41:05.822 --> 00:41:11.850
+And here, the pessimistic
+assessment is that testers
+
+00:41:11.900 --> 00:41:18.351
+working with developers
+are more like optimists.
+
+00:41:18.401 --> 00:41:21.750
+These adventurers,
+in the best sense of the word,
+
+00:41:21.800 --> 00:41:25.639
+pay so much attention to this that
+it allows them to move forward.
+
+00:41:25.689 --> 00:41:30.130
+We will shift our focus away
+from re-verification and towards
+
+00:41:30.180 --> 00:41:36.090
+creating a new and more streamlined
+product release to production.
+
+00:41:38.060 --> 00:41:41.270
+And what else are they similar to?
+Developers
+
+00:41:41.320 --> 00:41:44.800
+and testers share characteristics
+such as normativity
+
+00:41:44.850 --> 00:41:47.830
+and individualism, as well
+as introversion and sociability.
+
+00:41:47.976 --> 00:41:50.401
+Here, it's simple:
+introversion or extroversion.
+
+00:41:50.600 --> 00:41:54.490
+Who is more communicative:
+manual testers or developers?
+
+00:41:54.540 --> 00:41:55.550
+More sociable.
+
+00:41:58.320 --> 00:42:01.190
+No, manual testing is still being done.
+
+00:42:01.240 --> 00:42:08.090
+We do manual testing,
+and these doors, team leaders,
+
+00:42:08.300 --> 00:42:14.524
+they fall into the category
+of "manual" as well.
+
+00:42:14.574 --> 00:42:18.930
+I agree. Bones, it's so interesting,
+
+00:42:18.980 --> 00:42:24.527
+especially in intelligence
+tests, which are non-verbal.
+
+00:42:24.577 --> 00:42:29.190
+In the intelligence test,
+those who performed manual
+
+00:42:29.240 --> 00:42:33.270
+testing showed the highest
+level of verbal logic.
+
+00:42:33.320 --> 00:42:37.670
+What does this mean? It means being
+able to understand the meaning of words,
+
+00:42:37.720 --> 00:42:43.770
+being able to understand other people, and
+being able to express your own thoughts.
+
+00:42:44.380 --> 00:42:47.750
+And this is explained by the fact
+that testers work in teams,
+
+00:42:47.800 --> 00:42:51.410
+communicate frequently,
+and have a lot of interaction.
+
+00:42:52.020 --> 00:42:53.950
+But now I understand what it's about.
+
+00:42:54.000 --> 00:42:56.090
+What are sociability and introversion?
+
+00:42:56.900 --> 00:43:01.550
+It’s about how much you interact,
+not the word count.
+
+00:43:01.600 --> 00:43:06.830
+This is whether you are gaining energy
+or losing it during communication.
+
+00:43:07.060 --> 00:43:11.570
+If communication energizes you,
+you are an extrovert, a sociable person.
+
+00:43:11.651 --> 00:43:14.682
+But if communication relaxes you,
+then you are an introvert,
+
+00:43:14.732 --> 00:43:17.690
+and you need to take this into account.
+
+00:43:17.740 --> 00:43:21.250
+Simply taking breaks during work.
+
+00:43:21.300 --> 00:43:25.826
+Therefore, manual testers
+are more introverted.
+
+00:43:25.876 --> 00:43:29.614
+They communicate effectively, they are
+willing to communicate, and they do
+
+00:43:29.664 --> 00:43:34.410
+it well, but they need more time
+to recharge than developers and testers.
+
+00:43:35.700 --> 00:43:40.226
+Here, the concept of normative
+individualism is particularly pronounced.
+
+00:43:40.276 --> 00:43:42.044
+By the way, who do you think it is?
+
+00:43:42.840 --> 00:43:44.370
+Manual testers, yes.
+
+00:43:44.420 --> 00:43:46.670
+And what do you think, why and about what?
+
+00:43:46.720 --> 00:43:48.791
+Let me just say that so you don't doubt.
+
+00:43:49.480 --> 00:43:54.310
+Individualism is non-standard thinking.
+
+00:43:54.360 --> 00:43:59.230
+These are some unusual tactics,
+unusual ideas, solutions.
+
+00:43:59.707 --> 00:44:03.748
+On the one hand, I was surprised: I didn't
+think this was typical of developers.
+
+00:44:04.600 --> 00:44:07.780
+Here. Why? Anwar. Ah, Now.
+
+00:44:07.830 --> 00:44:08.750
+Anvar.
+
+00:44:20.680 --> 00:44:24.090
+To reiterate: developers
+were discussing patterns
+
+00:44:24.140 --> 00:44:27.891
+and templates around which they were
+writing code, while testers…
+
+00:44:27.941 --> 00:44:30.310
+You need to think outside
+the box in order to…
+
+00:44:30.360 --> 00:44:34.070
+The developer wrote unit tests
+
+00:44:34.120 --> 00:44:37.730
+based on a standard pattern.
+
+00:44:37.780 --> 00:44:41.750
+But when a tester thinks
+unconventionally, they find solutions
+
+00:44:41.800 --> 00:44:45.651
+that the developer missed during
+the development of their low-level tests.
+
+00:44:45.701 --> 00:44:48.350
+that is, functional units and so on.
+
+00:44:50.680 --> 00:44:55.690
+You explained it better than I did,
+which again emphasizes that she
+
+00:44:55.740 --> 00:45:01.510
+is a skilled manual tester,
+and has excellent thinking abilities.
+
+00:45:01.560 --> 00:45:06.410
+Yes, a manual tester
+should be more intricate,
+
+00:45:06.460 --> 00:45:10.690
+unusual, and unpredictable
+than a developer.
+
+00:45:10.740 --> 00:45:15.947
+because even artistry should
+be characteristic of testing
+
+00:45:15.997 --> 00:45:20.150
+because a large number of different users
+
+00:45:20.200 --> 00:45:24.350
+think differently and use
+different scenarios.
+
+00:45:24.400 --> 00:45:30.010
+Therefore, this scale is very
+high for manual testers,
+
+00:45:30.060 --> 00:45:35.630
+and this automated testing
+tool is more like a developer.
+
+00:45:35.680 --> 00:45:40.430
+He said everything perfectly,
+I won't even repeat it.
+
+00:45:41.700 --> 00:45:45.490
+This is a brief summary;
+I'd like more detail,
+
+00:45:45.540 --> 00:45:49.230
+perhaps even a presentation, because Svet
+
+00:45:49.280 --> 00:45:53.070
+already provided a detailed explanation.
+
+00:45:53.120 --> 00:45:57.490
+If you're interested in finding
+out who you are and to whom
+
+00:45:57.540 --> 00:46:01.744
+you belong, especially
+if you need recommendations,
+
+00:46:01.794 --> 00:46:07.550
+And if you want to know what specialists
+recommend, please click on the link.
+
+00:46:07.600 --> 00:46:14.410
+You can also take the Team Assessment
+test and order your own assessment.
+
+00:46:14.460 --> 00:46:18.590
+Testing is indeed paid, but it also
+includes a specialist's recommendation.
+
+00:46:19.360 --> 00:46:21.910
+This is really helpful
+to learn about yourself.
+
+00:46:21.960 --> 00:46:24.230
+Was it interesting to take the test?
+
+00:46:25.760 --> 00:46:28.090
+Yes, here it is. Here, this was difficult.
+
+00:46:29.080 --> 00:46:31.790
+Testing - yes, development - no.
+
+00:46:32.300 --> 00:46:36.150
+It was difficult, yes,
+because there were 380 questions,
+
+00:46:36.200 --> 00:46:40.350
+then an intelligence test, and finally
+a questionnaire about interests.
+
+00:46:40.457 --> 00:46:41.378
+Okay.
+
+00:46:43.900 --> 00:46:49.270
+Yes. And if I were to answer
+the question, we had a conclusion,
+
+00:46:49.320 --> 00:46:54.975
+from a psychological point of view,
+about who the automation developer is.
+
+00:46:55.025 --> 00:46:56.090
+yes or no.
+
+00:46:57.460 --> 00:47:01.570
+Yes, his psychological profile fully
+corresponds to that of developers,
+
+00:47:01.620 --> 00:47:05.130
+and he can successfully perform
+the tasks of a developer,
+
+00:47:05.180 --> 00:47:09.030
+including writing code
+and doing everything necessary.
+
+00:47:09.660 --> 00:47:13.450
+And he can also be a good tester
+
+00:47:13.500 --> 00:47:17.490
+if he doesn't need anything
+special or unusual,
+
+00:47:17.540 --> 00:47:20.913
+like an individual invention
+that is super or extraordinary.
+
+00:47:20.963 --> 00:47:23.236
+Okay. Thank you very
+much for your attention.
+
+00:47:24.100 --> 00:47:25.350
+I deserve applause.
+
+00:47:27.420 --> 00:47:29.770
+Yes. Do you have any questions?
+
+00:47:31.540 --> 00:47:34.450
+I won't list the questions:
+if you have any doubts,
+
+00:47:34.500 --> 00:47:37.090
+please go to the corridors and ask.
+
+00:47:37.747 --> 00:47:39.363
+Everything. Thank you very much.
+
+00:47:39.413 --> 00:47:40.830
+You are a great audience.
+
+00:47:41.460 --> 00:47:43.510
+Don't separate, don't separate.
+
+00:47:43.560 --> 00:47:47.470
+Tell us what your impression
+is after this, and generally.
+
+00:47:47.520 --> 00:47:50.850
+Well, let's give some
+applause for the broadcast.
+
+00:47:50.900 --> 00:47:53.330
+Did you enjoy today's event?
+
+00:47:58.400 --> 00:48:00.030
+Great, thank you very much.
+
+00:48:00.320 --> 00:48:03.490
+Everyone, please stay together
+and let's just chat.
+
+00:48:03.693 --> 00:48:05.410
+We are talking about broadcasting.
+
+00:48:05.540 --> 00:48:07.490
+Goodbye. Thank you for being with us.
+

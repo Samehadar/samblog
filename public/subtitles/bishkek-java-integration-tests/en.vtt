@@ -1,0 +1,1402 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.575
+I hope we can meet soon.
+
+00:00:02.625 --> 00:00:05.832
+Goodbye. And we are now…
+
+00:00:05.882 --> 00:00:06.802
+Thank you.
+
+00:00:08.240 --> 00:00:12.290
+As long as we have a switch.
+
+00:00:13.446 --> 00:00:16.122
+We are currently preparing
+for the next presentation.
+
+00:00:16.172 --> 00:00:18.344
+We are currently working
+on another report.
+
+00:00:20.260 --> 00:00:25.486
+Ivan, please find out if someone
+has arrived and is waiting for a break.
+
+00:00:25.536 --> 00:00:28.263
+Now we'll listen to Dima,
+and then we'll have a break,
+
+00:00:28.313 --> 00:00:30.535
+and then there will be
+a round of questions.
+
+00:00:30.840 --> 00:00:33.070
+Okay. Dima, wait for me?
+
+00:00:34.120 --> 00:00:37.890
+Oh, I'm introducing you,
+I forgot to introduce myself.
+
+00:00:38.520 --> 00:00:41.550
+I’m Dina Izmaylova. I’ll be your host.
+
+00:00:41.600 --> 00:00:43.590
+Actually, I already am!
+
+00:00:43.680 --> 00:00:46.775
+I work at "Zats Tim".
+
+00:00:46.825 --> 00:00:49.148
+I am a specialist in training
+and development,
+
+00:00:49.198 --> 00:00:51.067
+a business coach, and a psychologist.
+
+00:00:51.117 --> 00:00:54.470
+And later today, I'll also talk
+a little about psychological
+
+00:00:54.520 --> 00:00:58.210
+portraits of testers, developers,
+and automated test writers.
+
+00:00:58.420 --> 00:01:03.810
+Up next is Dmitry Rudopysov, a senior Java
+
+00:01:03.860 --> 00:01:09.647
+developer at Dats.Team. High-load services
+
+00:01:09.697 --> 00:01:15.090
+are your specialty.
+Dmitry has something interesting to share.
+
+00:01:16.080 --> 00:01:19.350
+I love listening to Dima:
+his presentations
+
+00:01:19.400 --> 00:01:21.730
+are always interesting. I'm glad he came.
+
+00:01:21.780 --> 00:01:24.650
+By the way, we also faced difficulties.
+
+00:01:24.720 --> 00:01:26.550
+It's great that he arrived.
+
+00:01:26.800 --> 00:01:31.570
+It's great that he's here and can show
+you everything personally.
+
+00:01:31.773 --> 00:01:32.692
+Applause.
+
+00:01:36.860 --> 00:01:40.350
+Hi, everyone! As Vitaly just said,
+
+00:01:40.400 --> 00:01:43.310
+we could use some integration tests.
+
+00:01:43.840 --> 00:01:49.130
+Looking at this screen, I’d say
+it’s not ready for production yet.
+
+00:01:49.280 --> 00:01:54.610
+He blinked something
+and it's completely gone,
+
+00:01:54.660 --> 00:01:58.270
+but I think it was probably a feature
+
+00:01:58.320 --> 00:02:02.958
+that was temporarily displayed
+because it says "soon."
+
+00:02:03.008 --> 00:02:06.169
+let's wait a little, let's continue later.
+
+00:02:06.219 --> 00:02:09.050
+I think I could
+have developed my presentation
+
+00:02:09.100 --> 00:02:12.472
+based on a single discussion about…
+
+00:02:12.522 --> 00:02:16.930
+How difficult is it to initialize objects
+
+00:02:16.980 --> 00:02:22.185
+during testing on our "Tea
+and Snake" chat?
+
+00:02:22.235 --> 00:02:26.890
+In the Java Guild chat within our company.
+
+00:02:26.940 --> 00:02:31.130
+He will be one with this,
+
+00:02:31.180 --> 00:02:35.524
+both internally and externally.
+
+00:02:35.574 --> 00:02:39.130
+Okay, let's take a look, guys.
+
+00:02:39.180 --> 00:02:42.650
+A minor technical issue.
+
+00:02:42.700 --> 00:02:46.737
+Let's move on, and please pay attention.
+
+00:02:46.787 --> 00:02:51.150
+If they're just going to blink,
+
+00:02:51.200 --> 00:02:55.185
+then you should remember that.
+
+00:02:55.235 --> 00:02:58.490
+Many have seen this picture:
+it's the cover of the album
+
+00:02:58.540 --> 00:03:01.834
+by the band "Dark Side of the Moon".
+What is it called?
+
+00:03:01.884 --> 00:03:07.030
+The behavior of Pink White
+resembles that of an application:
+
+00:03:07.080 --> 00:03:11.375
+it takes input and produces output.
+
+00:03:11.425 --> 00:03:14.930
+some input message and potentially a very
+
+00:03:14.980 --> 00:03:18.133
+large number of outputs that flicker.
+
+00:03:18.183 --> 00:03:21.654
+This is just to make sure that some
+problem doesn't occur because
+
+00:03:21.704 --> 00:03:25.946
+of the adapter, so I'll try disconnecting
+before turning it off. Please don't leave.
+
+00:03:25.996 --> 00:03:31.530
+"Surprisingly, we received
+a lot of advertising attention,
+
+00:03:31.580 --> 00:03:37.698
+and people started talking
+about Java Guild, a Java community."
+
+00:03:37.748 --> 00:03:39.919
+Projects currently
+underway in the company.
+
+00:03:40.000 --> 00:03:44.715
+Accepted. We should create a community.
+
+00:03:44.765 --> 00:03:47.610
+Basically, I want to discuss something,
+
+00:03:47.660 --> 00:03:50.950
+talk with like-minded people,
+and also create a community.
+
+00:03:51.000 --> 00:03:52.950
+We already have several communities.
+
+00:03:53.000 --> 00:03:55.090
+This is the Java Guild community.
+
+00:03:56.340 --> 00:04:00.990
+By the way, Vitaly Lotarevich
+is the person who started it all for us.
+
+00:04:01.480 --> 00:04:04.491
+The person does not talk
+about creating a community.
+
+00:04:04.541 --> 00:04:06.619
+Well, it all started with that.
+
+00:04:06.669 --> 00:04:09.170
+Here. Dima is a member of this community,
+
+00:04:09.220 --> 00:04:12.590
+and he is essentially
+a permanent speaker for it.
+
+00:04:12.640 --> 00:04:17.210
+There is also a frontend
+community for developers.
+
+00:04:17.720 --> 00:04:22.370
+And just recently, we also had
+a community of automation
+
+00:04:22.420 --> 00:04:26.990
+enthusiasts who were involved
+in the process of preparing food.
+
+00:04:27.840 --> 00:04:30.790
+And if, by the way,
+you have a company with a community,
+
+00:04:30.840 --> 00:04:34.250
+raise your hand – who has a company
+within that community?
+
+00:04:35.022 --> 00:04:37.548
+Did you not raise your hand
+because you were tired
+
+00:04:37.598 --> 00:04:39.971
+or haven't yet decided
+which community to join?
+
+00:04:41.480 --> 00:04:42.831
+Oh, there are so many!
+
+00:04:42.881 --> 00:04:45.250
+Great. And do you currently
+have a community?
+
+00:04:45.480 --> 00:04:50.143
+And would you like to? Yes? We believe
+that the leaders think it's very simple.
+
+00:04:50.193 --> 00:04:54.082
+You just take something, start a chat,
+invite everyone, say "eh-eh," and then
+
+00:04:54.132 --> 00:04:57.869
+organize a meetup and invite everyone
+to the meetup, and also say "eh-eh."
+
+00:05:00.220 --> 00:05:02.570
+Oh, wait, I'll give you a microphone.
+
+00:05:05.080 --> 00:05:09.050
+Hello, my name is Anwar.
+I work at the Canadian
+
+00:05:09.100 --> 00:05:12.650
+company Cinerone – a marketing agency.
+
+00:05:12.819 --> 00:05:14.990
+I recently started
+working there this year,
+
+00:05:15.040 --> 00:05:18.273
+and as far as I understand,
+there are texture options available,
+
+00:05:18.323 --> 00:05:21.403
+but I don't have a community
+of automation specialists there.
+
+00:05:21.580 --> 00:05:27.930
+We use a third-party product, but in
+Canada, where I came from, there is a
+
+00:05:27.980 --> 00:05:34.163
+platform called Meetup, where people
+with different interests come together.
+
+00:05:34.213 --> 00:05:38.530
+including testers and association
+members, I am partially
+
+00:05:38.580 --> 00:05:42.870
+involved in these events, which
+not only helps with networking
+
+00:05:42.920 --> 00:05:46.481
+but also helps to stay
+up-to-date and understand.
+
+00:05:46.531 --> 00:05:48.470
+Where is the entire people moving?
+
+00:05:49.380 --> 00:05:54.410
+In Kyrgyzstan, I'm new
+to this scene. At this event,
+
+00:05:54.460 --> 00:06:00.070
+I'd like to meet people who
+are involved in this area.
+
+00:06:02.161 --> 00:06:05.747
+Listen, can you give me the next
+commercial break right after this one?
+
+00:06:06.697 --> 00:06:10.586
+Here, we are also attending a similar
+event in Kyrgyzstan for the first time.
+
+00:06:10.636 --> 00:06:11.848
+Dats.Team is a team.
+
+00:06:11.898 --> 00:06:14.019
+And here we have Dave Sputnik, our office.
+
+00:06:14.069 --> 00:06:18.910
+But actually, we're currently in the
+coworking space of All, and there are a
+
+00:06:18.960 --> 00:06:23.903
+lot of coworking spaces in Kyrgyzstan,
+and generally, if you want to have fun…
+
+00:06:23.953 --> 00:06:25.569
+come to the All coworking space.
+
+00:06:26.420 --> 00:06:32.450
+Thank you for organizing,
+broadcasting, and hosting the event.
+
+00:06:32.634 --> 00:06:36.372
+Dima, how are you doing? Oh, you haven't
+realized yet how good things are.
+
+00:06:36.422 --> 00:06:37.342
+Tasks.
+
+00:06:38.420 --> 00:06:40.548
+Let's discuss the Java community.
+
+00:06:40.598 --> 00:06:44.090
+Did he want to have a community
+within his company?
+
+00:06:46.180 --> 00:06:49.590
+But who is willing
+to create a community within
+
+00:06:49.640 --> 00:06:53.430
+their own company,
+but is currently hesitant to do so?
+
+00:06:54.160 --> 00:06:55.969
+Are there any? Are there none?
+
+00:06:56.019 --> 00:06:57.611
+There are some. Great.
+
+00:06:57.661 --> 00:07:00.186
+Okay, tell me,
+who are you and where are you from?
+
+00:07:00.780 --> 00:07:03.710
+My name is Islam, I am
+from Kyrgyzstan, Bishkek.
+
+00:07:05.240 --> 00:07:11.390
+I wanted to share that I've created
+a small community within my company.
+
+00:07:13.460 --> 00:07:16.270
+The idea just came up
+to solve lead code problems,
+
+00:07:16.320 --> 00:07:18.970
+and we created a simple group in Telegram.
+
+00:07:19.660 --> 00:07:22.490
+And over time, it just became a habit,
+
+00:07:22.540 --> 00:07:26.270
+and now everyone decides and pays
+their share, as they see fit.
+
+00:07:27.180 --> 00:07:31.690
+What's cool is that in the morning,
+you can have a coffee and chat about it.
+
+00:07:33.000 --> 00:07:37.090
+Listen, it's great, but how small
+is this community in this chat?
+
+00:07:38.600 --> 00:07:39.790
+Ah, wait, microphone.
+
+00:07:40.760 --> 00:07:44.750
+We're already at 20-30 people.
+Listen, that's great,
+
+00:07:44.800 --> 00:07:48.210
+it's a small number, but actually,
+it's a very significant figure.
+
+00:07:49.120 --> 00:07:52.130
+Great, everyone should
+take this as an example –
+
+00:07:52.180 --> 00:07:55.650
+if you want to do something
+or think about it, just do it.
+
+00:07:57.500 --> 00:07:59.050
+Great, let's try it.
+
+00:07:59.180 --> 00:08:01.090
+Give it up for Dmitry Rudopysov!
+
+00:08:03.000 --> 00:08:07.236
+I hope that everything
+will work out now, as I left it.
+
+00:08:07.286 --> 00:08:13.030
+Entry and exit, and how an application
+
+00:08:13.080 --> 00:08:19.271
+can have very little input
+and a lot of output.
+
+00:08:19.321 --> 00:08:24.750
+Yes, gray code is real,
+but it only seems that way.
+
+00:08:24.800 --> 00:08:31.416
+The application can actually do a lot
+of things on the other side, for example.
+
+00:08:31.466 --> 00:08:35.550
+display something on a screen
+or perhaps put something in a database.
+
+00:08:35.600 --> 00:08:40.770
+As for the "manager of ideas"
+in the radish carving or somewhere
+
+00:08:40.820 --> 00:08:45.670
+else – it's a bit shaky,
+but you shouldn't pay attention to that.
+
+00:08:45.720 --> 00:08:52.210
+The report is titled "Integration
+Test Infrastructure".
+
+00:08:52.260 --> 00:08:56.590
+This refers to where
+the application writes data,
+
+00:08:56.640 --> 00:08:58.782
+and it needs to be implemented.
+
+00:08:58.832 --> 00:09:00.498
+This is what infrastructure is.
+
+00:09:00.548 --> 00:09:03.090
+I think my computer hates this clicker.
+
+00:09:04.160 --> 00:09:07.970
+I will disable the tests by switching
+between them and pressing the button.
+
+00:09:09.523 --> 00:09:10.443
+Just a moment.
+
+00:09:12.960 --> 00:09:14.090
+Almost there.
+
+00:09:15.914 --> 00:09:17.328
+Oh, I guess that's better.
+
+00:09:19.460 --> 00:09:22.850
+Let's say you have an
+application that stores
+
+00:09:22.900 --> 00:09:26.090
+outgoing information in a database.
+
+00:09:26.600 --> 00:09:30.640
+You need to somehow set up
+and initialize this database
+
+00:09:30.690 --> 00:09:33.771
+in order to run your excellent
+integration tests.
+
+00:09:33.821 --> 00:09:35.892
+Are there any alternatives?
+
+00:09:35.942 --> 00:09:38.114
+One option would
+be to use local instances.
+
+00:09:38.164 --> 00:09:42.090
+You have installed a database
+on your car and deployed it.
+
+00:09:43.440 --> 00:09:47.550
+If you have system administrator skills,
+
+00:09:48.000 --> 00:09:52.030
+There are some problems
+because containerization
+
+00:09:52.080 --> 00:09:55.770
+and CI/CD pipelines are quite
+common now, and when
+
+00:09:55.820 --> 00:10:00.210
+your application is built
+on a pipeline, it also needs to be.
+
+00:10:00.260 --> 00:10:06.070
+It seems there might be some
+issues here, and in addition,
+
+00:10:06.120 --> 00:10:11.008
+the database needs
+to be protected in some way.
+
+00:10:11.058 --> 00:10:17.515
+so that your tests are not
+so isolated from each other.
+
+00:10:17.565 --> 00:10:23.268
+Docker helps with some of these problems.
+
+00:10:23.318 --> 00:10:29.390
+A single Docker command
+starts the database.
+
+00:10:29.440 --> 00:10:33.134
+Does anyone here use Docker?
+
+00:10:33.184 --> 00:10:38.410
+This option allows you to use remote
+
+00:10:38.460 --> 00:10:43.302
+workstations or a test database.
+
+00:10:43.352 --> 00:10:46.230
+…including access from your own systems,
+
+00:10:46.280 --> 00:10:48.834
+such as conveyor belts, or, for example
+
+00:10:48.884 --> 00:10:52.110
+Built-in alternatives,
+
+00:10:52.160 --> 00:10:56.072
+for example, H2 databases.
+
+00:10:56.122 --> 00:11:01.350
+that come to mind or are stored
+in memory, for example,
+
+00:11:01.400 --> 00:11:07.732
+perhaps there are some built-in ones,
+although there are actually, I doubt.
+
+00:11:07.782 --> 00:11:10.455
+that a solution is possible in principle.
+
+00:11:10.505 --> 00:11:15.550
+but here it could still be worse
+than in the first three options,
+
+00:11:15.600 --> 00:11:21.366
+for example, if you use x2 and you're
+using PostgreSQL, you might end up with…
+
+00:11:21.416 --> 00:11:26.090
+SQL dialects can differ. The tests may
+
+00:11:26.140 --> 00:11:32.377
+pass while a query fails in production
+
+00:11:32.427 --> 00:11:38.790
+because an INSERT or some other SQL
+statement uses different syntax.
+
+00:11:39.540 --> 00:11:41.610
+I suggest using Testcontainers.
+
+00:11:41.780 --> 00:11:47.850
+This is a great technology
+that combines the advantages of Docker,
+
+00:11:47.900 --> 00:11:53.155
+while also eliminating
+the need to worry about…
+
+00:11:53.205 --> 00:11:57.770
+in order to repeatedly raise and lower
+the databases, refreshing them.
+
+00:11:57.820 --> 00:12:00.150
+There are a lot of reports on this topic;
+
+00:12:00.200 --> 00:12:02.312
+you can find them on the website as well.
+
+00:12:02.362 --> 00:12:06.590
+With Testcontainers
+
+00:12:06.640 --> 00:12:11.630
+it takes just two
+
+00:12:11.680 --> 00:12:15.766
+lines of code.
+
+00:12:15.816 --> 00:12:21.950
+As I said, a Java application
+can be represented
+
+00:12:22.000 --> 00:12:27.413
+as a function.
+Let's take a minimal example.
+
+00:12:27.463 --> 00:12:31.290
+It receives arguments as args.
+
+00:12:31.340 --> 00:12:34.496
+What does it do with them?
+
+00:12:34.546 --> 00:12:39.090
+Converts letters to uppercase
+and displays the result on the screen.
+
+00:12:39.140 --> 00:12:42.910
+The arrow pointing upwards
+indicates the input data,
+
+00:12:42.960 --> 00:12:48.483
+while the arrow pointing
+downwards indicates the output.
+
+00:12:48.533 --> 00:12:52.370
+Weekends. I hope you are familiar
+
+00:12:52.420 --> 00:12:57.030
+with Java. A test can also
+
+00:12:57.080 --> 00:13:02.079
+be represented as a function.
+
+00:13:02.129 --> 00:13:07.950
+The test has input and output data,
+
+00:13:08.000 --> 00:13:14.850
+indicated by yellow arrows.
+The test reads…
+
+00:13:14.966 --> 00:13:20.870
+The console output is checked,
+and the result is verified.
+
+00:13:20.920 --> 00:13:25.677
+It can be seen that the
+application is working.
+
+00:13:25.727 --> 00:13:30.890
+What are the common
+issues with input data?
+
+00:13:30.940 --> 00:13:37.365
+If the input is a single line,
+it's relatively straightforward.
+
+00:13:37.415 --> 00:13:39.334
+We plugged it into the test, just like
+
+00:13:39.384 --> 00:13:43.223
+in the previous example.
+But what should I do?
+
+00:13:43.273 --> 00:13:46.610
+If the model is so complex?
+
+00:13:46.660 --> 00:13:51.481
+This is a diagram from my current project.
+
+00:13:51.531 --> 00:13:57.230
+To initialize such a model,
+
+00:13:57.280 --> 00:14:02.326
+it will require significant effort.
+
+00:14:02.376 --> 00:14:05.230
+Let’s take a simpler example.
+
+00:14:05.280 --> 00:14:10.380
+A user has a first name,
+a last name and a cat.
+
+00:14:10.430 --> 00:14:14.410
+I'm sure that every
+user should have a cat.
+
+00:14:14.460 --> 00:14:19.306
+It should have a name
+and a favorite food, such as cat food.
+
+00:14:19.356 --> 00:14:20.985
+or something else.
+
+00:14:21.035 --> 00:14:24.230
+I know that cats like to bite
+
+00:14:24.280 --> 00:14:27.101
+other people, at least my cat did.
+
+00:14:27.151 --> 00:14:30.390
+We also want to create this cat
+object. The first option
+
+00:14:30.440 --> 00:14:33.890
+is simply to create vectors
+for the head and body of the cat,
+
+00:14:33.940 --> 00:14:37.766
+then place the new cat in the scene
+and tell it what it likes.
+
+00:14:37.816 --> 00:14:42.690
+This time, "Basica" cat food
+is a great name for a cat.
+
+00:14:42.740 --> 00:14:47.569
+User: nobody, Alexei Pushkin.
+We're setting it up like this…
+
+00:14:47.619 --> 00:14:51.550
+Then we will proceed with verification:
+
+00:14:51.600 --> 00:14:57.397
+does the user in the test
+match another one?
+
+00:14:57.447 --> 00:15:02.970
+This, if you remember
+this scattered model,
+
+00:15:03.020 --> 00:15:09.343
+means that creating it would
+require quite a bit of effort.
+
+00:15:09.393 --> 00:15:13.410
+It's possible that you have read
+
+00:15:13.460 --> 00:15:17.003
+one of the "Clean Code" books.
+
+00:15:17.053 --> 00:15:21.370
+If Bob’s your uncle and you’re
+
+00:15:21.420 --> 00:15:25.950
+using the Builder pattern,
+
+00:15:26.000 --> 00:15:30.609
+the code looks pretty neat.
+
+00:15:30.659 --> 00:15:34.453
+His name is Alex Pushkin,
+I think he looks better.
+
+00:15:34.503 --> 00:15:40.650
+For integration testing, a special data
+
+00:15:40.700 --> 00:15:46.738
+description language
+(DSL) can also be used.
+
+00:15:46.788 --> 00:15:50.790
+Create a user named Alex Pushkin.
+
+00:15:50.840 --> 00:15:55.852
+This should be understandable
+even for non-programmers.
+
+00:15:55.902 --> 00:15:59.910
+If you are developing a DSL,
+then it can be used not only
+
+00:15:59.960 --> 00:16:04.754
+by developers, but also by
+your testers or even analysts.
+
+00:16:04.804 --> 00:16:08.970
+Everything depends
+on your imagination: programming
+
+00:16:09.020 --> 00:16:12.016
+is a creative profession
+where you can write anything.
+
+00:16:12.066 --> 00:16:16.430
+Here’s the builder class. As you can see,
+
+00:16:16.480 --> 00:16:21.134
+it’s quite simple. This is Java, not 1C.
+
+00:16:21.184 --> 00:16:25.570
+I need to meditate a little on this option
+
+00:16:25.620 --> 00:16:30.250
+with random object creation.
+There are some
+
+00:16:30.300 --> 00:16:34.932
+libraries like easy
+random that could be used.
+
+00:16:34.982 --> 00:16:38.290
+which allows you to initialize
+an object with random data,
+
+00:16:38.340 --> 00:16:41.026
+and sometimes this may be necessary.
+
+00:16:41.076 --> 00:16:45.310
+Although I didn't come
+up with specific code
+
+00:16:45.360 --> 00:16:48.695
+usage scenarios,
+we are getting complete objects.
+
+00:16:48.745 --> 00:16:54.290
+The comment says that if you use it with
+a powerful code, and even with secrets,
+
+00:16:54.340 --> 00:17:00.187
+then it will work over people.
+This happened when I ran the version.
+
+00:17:00.237 --> 00:17:07.087
+I suggest creating objects
+
+00:17:07.160 --> 00:17:11.621
+from JSON. You probably know
+
+00:17:11.671 --> 00:17:16.250
+what JSON objects are.
+
+00:17:16.300 --> 00:17:21.690
+It’s a popular format.
+
+00:17:21.740 --> 00:17:25.404
+Why use it?
+
+00:17:25.454 --> 00:17:30.110
+First, you can store
+
+00:17:30.160 --> 00:17:34.301
+the data in external files
+
+00:17:34.351 --> 00:17:37.883
+and name them after test cases, as I do.
+
+00:17:37.933 --> 00:17:42.166
+What do we check?
+A valid name, for example.
+
+00:17:42.216 --> 00:17:48.990
+You can keep JSON in a separate file.
+
+00:17:49.040 --> 00:17:52.934
+It’s easy to read.
+
+00:17:52.984 --> 00:17:58.290
+Open the JSON and you can easily
+spot the first name,
+
+00:17:58.340 --> 00:18:03.750
+last name and cat. But here’s a question.
+
+00:18:03.800 --> 00:18:08.590
+If the model is large,
+
+00:18:08.640 --> 00:18:15.378
+do I have to write all that JSON by hand?
+
+00:18:15.428 --> 00:18:21.670
+Most applications have input data
+
+00:18:21.720 --> 00:18:28.358
+you can log. Say you have a service
+
+00:18:28.408 --> 00:18:33.390
+that receives data
+from another microservice.
+
+00:18:33.440 --> 00:18:36.911
+What comes in? Usually JSON or XML.
+
+00:18:36.961 --> 00:18:40.390
+Those are the two most common formats.
+
+00:18:40.440 --> 00:18:44.449
+Take the input from the log
+and use it in your tests.
+
+00:18:44.499 --> 00:18:47.770
+If the input is JSON,
+
+00:18:47.820 --> 00:18:51.914
+you can use ObjectMapper or Gson
+
+00:18:51.964 --> 00:18:55.510
+either any other that can create objects,
+
+00:18:55.560 --> 00:18:59.050
+say goodbye to your input data
+and create your own tests.
+
+00:18:59.100 --> 00:19:03.750
+So, what's next? We've somehow managed
+
+00:19:03.800 --> 00:19:07.630
+to create and prepare the tests and data.
+
+00:19:07.680 --> 00:19:12.748
+Let's try comparing them and see…
+
+00:19:12.798 --> 00:19:17.390
+We have two users. How often do
+you encounter such a situation?
+
+00:19:17.440 --> 00:19:20.616
+There is something expected,
+and something unexpected.
+
+00:19:20.666 --> 00:19:26.326
+I often find it completely impossible
+to understand anything here.
+
+00:19:26.376 --> 00:19:32.230
+Now I'm going to slightly increase this.
+It looks like two users
+
+00:19:32.280 --> 00:19:38.233
+compared them and found that they were
+not equal. Why isn't it even?
+
+00:19:38.283 --> 00:19:42.810
+It's not about a 60
+
+00:19:42.860 --> 00:19:47.810
+Hz clicker; I'm sure
+
+00:19:47.860 --> 00:19:51.922
+it's something else.
+
+00:19:51.972 --> 00:19:56.330
+I'm not blinking at a frequency of 60 Hz.
+
+00:19:56.380 --> 00:20:03.230
+I'm sure that 60 Hz means 60 times
+per second. Maybe someone wrote that.
+
+00:20:04.706 --> 00:20:09.190
+integration test, that one
+day a person will come
+
+00:20:09.240 --> 00:20:13.608
+with a Macbook and connect
+it to this screen.
+
+00:20:13.658 --> 00:20:17.750
+So, if we are comparing two
+objects as references, then yes,
+
+00:20:17.800 --> 00:20:21.389
+we actually compared the tests,
+and our tests showed that…
+
+00:20:21.439 --> 00:20:24.776
+something is wrong, and one
+user is not equal to user 2.
+
+00:20:24.826 --> 00:20:29.090
+The information is not very clear
+because it's unclear what the problem is.
+
+00:20:29.860 --> 00:20:32.710
+The test fails. What now?
+
+00:20:32.760 --> 00:20:37.577
+You have to open user1
+and user2 and compare them.
+
+00:20:37.627 --> 00:20:43.810
+You can use a small trick
+and implement toString for the object.
+
+00:20:43.860 --> 00:20:47.910
+Then, in the JUnit console,
+you will at least see…
+
+00:20:47.960 --> 00:20:51.470
+There is a user named Alex,
+and another one named Oleg.
+
+00:20:51.520 --> 00:20:55.990
+There are no cats, and there are no
+surnames either. At least now it's
+
+00:20:56.040 --> 00:21:00.361
+clear what the situation is,
+and returning to the same question: what?
+
+00:21:00.411 --> 00:21:05.670
+If our model is not just a user,
+what if we have a very
+
+00:21:05.720 --> 00:21:10.482
+large object with 200 fields
+or more? This can happen.
+
+00:21:10.532 --> 00:21:14.930
+You will have a simple string that is
+several tens of thousands of characters
+
+00:21:14.980 --> 00:21:20.087
+long, depending on how large the objects
+are and how we understand them.
+
+00:21:20.137 --> 00:21:26.130
+How do we spot the difference?
+Let’s go back to JSON.
+
+00:21:26.180 --> 00:21:33.030
+I wrote a small matcher
+to compare objects.
+
+00:21:33.500 --> 00:21:38.425
+Here’s another example from my project.
+
+00:21:38.475 --> 00:21:45.325
+Represent the expected and actual
+results as two JSON objects.
+
+00:21:45.380 --> 00:21:50.948
+You can even highlight the differences.
+
+00:21:50.998 --> 00:21:55.090
+There’s the error. That’s it from me.
+
+00:21:55.140 --> 00:22:01.990
+Write integration tests.
+My advice is to make them
+
+00:22:02.353 --> 00:22:05.604
+easy to understand and implement.
+
+00:22:05.654 --> 00:22:10.470
+and if you have any questions,
+
+00:22:10.520 --> 00:22:14.390
+what questions do you have?
+
+00:22:18.902 --> 00:22:22.437
+I liked this approach, the one
+that emphasizes positive reinforcement.
+
+00:22:22.487 --> 00:22:26.477
+We have people who want to participate
+– you just need to provide a microphone.
+
+00:22:30.700 --> 00:22:34.050
+Good evening, Friday.
+We're still sitting here,
+
+00:22:34.100 --> 00:22:37.290
+when we could have made fun of your car.
+
+00:22:38.820 --> 00:22:42.490
+My name is Dermet, my parents
+and I are colleagues,
+
+00:22:42.540 --> 00:22:47.150
+and we work in one of the commercial
+banks of Kyrgyzstan.
+
+00:22:49.020 --> 00:22:51.650
+I previously worked in HR,
+focusing on recruitment,
+
+00:22:51.700 --> 00:22:54.510
+and recently transitioned
+to the IT industry.
+
+00:22:55.060 --> 00:23:00.210
+I taught. Narviza was previously
+working on this here.
+
+00:23:01.120 --> 00:23:05.610
+We are part of a testing
+community within our bank.
+
+00:23:05.818 --> 00:23:06.738
+Plus, personnel.
+
+00:23:11.240 --> 00:23:15.390
+Great. Okay, let's go back
+
+00:23:15.440 --> 00:23:19.710
+to Dimitri's questions.
+
+00:23:20.340 --> 00:23:22.490
+So, or also affirmatively?
+
+00:23:23.299 --> 00:23:25.774
+Yes? Well, let's go,
+are you experienced already?
+
+00:23:26.660 --> 00:23:29.970
+I'm not very experienced.
+I'm just curious about how your company
+
+00:23:30.020 --> 00:23:33.830
+uses a framework
+for automation in general.
+
+00:23:34.830 --> 00:23:38.012
+What language is it in?
+I understand that it's written in Java.
+
+00:23:38.062 --> 00:23:42.150
+JSON is used by you as an additional
+
+00:23:42.200 --> 00:23:45.890
+format for storing input data.
+
+00:23:46.480 --> 00:23:49.670
+Do you use Cucumber for orthopedics?
+
+00:23:50.820 --> 00:23:55.710
+I won't be able to answer all the
+questions because we have many projects.
+
+00:23:56.000 --> 00:23:59.730
+And even within a single product,
+
+00:23:59.780 --> 00:24:03.150
+different teams may use
+different practices.
+
+00:24:05.496 --> 00:24:07.365
+Regarding the cucumber, I'm not sure.
+
+00:24:07.415 --> 00:24:11.304
+In my opinion, we don't use it anywhere;
+I, at least, haven't heard about it.
+
+00:24:11.500 --> 00:24:16.230
+We use the TestNG and JUnit 5 frameworks.
+
+00:24:16.840 --> 00:24:22.090
+Our microservices mainly
+exchange data as JSON.
+
+00:24:23.619 --> 00:24:26.246
+And the question I usually
+ask during interviews is:
+
+00:24:26.296 --> 00:24:29.090
+what kind of data do
+you typically receive as input?
+
+00:24:29.460 --> 00:24:31.190
+Almost everyone says JSON.
+
+00:24:31.240 --> 00:24:32.160
+There’s also XML.
+
+00:24:34.100 --> 00:24:37.950
+It seems that even banks
+are starting to move away from using
+
+00:24:38.000 --> 00:24:42.370
+them in situations where they need
+to integrate certain services.
+
+00:24:43.232 --> 00:24:44.595
+That's why it's convenient.
+
+00:24:45.660 --> 00:24:49.770
+Take the JSON from the logs
+and feed it into the integration test.
+
+00:24:49.820 --> 00:24:54.190
+For example, if some kind of error
+occurs, what is the developer's job?
+
+00:24:54.240 --> 00:24:57.570
+I wrote an application,
+ran integration tests,
+
+00:24:57.620 --> 00:25:01.150
+and the first ones that passed
+showed the "happy path."
+
+00:25:01.860 --> 00:25:05.445
+Everyone, including the testers,
+successfully passed the tests the next
+
+00:25:05.495 --> 00:25:09.130
+day. They said, "Look, we clicked
+on a button and everything broke.
+
+00:25:09.180 --> 00:25:12.467
+What am I doing?
+I'm opening the logs and looking."
+
+00:25:12.517 --> 00:25:17.910
+I received the data, saved
+it to a file, and immediately
+
+00:25:17.960 --> 00:25:23.435
+ran the test – the result
+was instant. What happened?
+
+00:25:23.485 --> 00:25:26.566
+It doesn't mean you have to sit
+there and wait for the error.
+
+00:25:26.616 --> 00:25:28.838
+Instead, let's try clicking,
+and I'll watch.
+
+00:25:28.888 --> 00:25:33.550
+I always get 100% reproducibility
+of this code for this case.
+
+00:25:33.600 --> 00:25:38.377
+I can run it on my local machine,
+and it works perfectly every time.
+
+00:25:38.427 --> 00:25:43.845
+including Testcontainers
+in a production-like environment?
+
+00:25:43.895 --> 00:25:48.845
+and somehow manage to reproduce it.
+
+00:25:48.895 --> 00:25:50.663
+Another thought-provoking question.
+
+00:25:50.713 --> 00:25:54.530
+In my previous company, we had a similar
+
+00:25:54.580 --> 00:25:57.883
+practice: a framework written in Java.
+
+00:25:57.933 --> 00:26:03.390
+We used CuboBar
+and Dyson as input formats.
+
+00:26:03.440 --> 00:26:09.549
+I noticed that the elements
+being searched for are…
+
+00:26:09.599 --> 00:26:13.850
+and there was also a dropdown
+button, a list dropdown,
+
+00:26:13.900 --> 00:26:17.950
+they were probably written
+in either Java or Delphi.
+
+00:26:18.000 --> 00:26:21.630
+What is the practice: all automation
+
+00:26:21.680 --> 00:26:24.719
+elements should be written
+in Docker format.
+
+00:26:24.769 --> 00:26:29.030
+Or do you hard-code
+
+00:26:29.080 --> 00:26:33.450
+some data in Java
+
+00:26:33.500 --> 00:26:38.161
+and keep the rest in JSON?
+
+00:26:38.211 --> 00:26:42.990
+The location in the app
+– yes, but our backend
+
+00:26:43.040 --> 00:26:47.542
+is so deep that we don't
+even know where it is.
+
+00:26:47.592 --> 00:26:51.110
+We only work with letters, numbers,
+
+00:26:51.160 --> 00:26:54.562
+and data; then they disappear.
+
+00:26:54.612 --> 00:26:58.730
+then another team handles it,
+
+00:26:58.780 --> 00:27:02.135
+so it's not in our project.
+
+00:27:02.185 --> 00:27:04.090
+Thank you very much.
+
+00:27:04.640 --> 00:27:07.416
+Here, it's no longer
+a question, but rather
+
+00:27:07.466 --> 00:27:10.244
+an exchange of experience,
+and that would be very good.
+
+00:27:10.294 --> 00:27:13.879
+It would be great if someone continued,
+who would like to share?
+
+00:27:13.929 --> 00:27:20.230
+But here's how it is. What does this mean?
+
+00:27:22.220 --> 00:27:24.586
+It's time for a coffee break, isn't it?
+
+00:27:24.636 --> 00:27:27.590
+Who wants a coffee break?
+
+00:27:28.100 --> 00:27:33.750
+Thank you so much!
+
+00:27:33.800 --> 00:27:40.534
+Applause for Dmitry!
+
+00:27:40.584 --> 00:27:45.010
+A wonderful audience, and of course,
+
+00:27:45.060 --> 00:27:47.950
+we invite everyone to join
+us for a coffee break.
+
+00:27:48.000 --> 00:27:52.090
+Let's take about 15
+minutes, or maybe even…
+
+00:27:52.324 --> 00:27:55.202
+Now let's see how we're
+progressing against the schedule.
+
+00:27:55.252 --> 00:27:58.370
+Yes, we can definitely afford
+a 20-minute coffee break,
+
+00:27:58.420 --> 00:28:02.150
+and after 20 minutes, we'll
+return and start our battle.
+
+00:28:02.620 --> 00:28:03.930
+Everything, please.
+

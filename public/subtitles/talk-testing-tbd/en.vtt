@@ -1,0 +1,2154 @@
+WEBVTT
+
+00:00:02.010 --> 00:00:06.177
+Hi, everyone!
+
+00:00:06.227 --> 00:00:11.050
+Today’s IT conference
+
+00:00:11.100 --> 00:00:13.794
+has three parts.
+
+00:00:13.844 --> 00:00:16.824
+Two talks and a debate.
+
+00:00:16.874 --> 00:00:20.730
+We’ll begin with the talks. First,
+
+00:00:20.780 --> 00:00:25.330
+let me tell you who
+we are and where we’re from.
+
+00:00:25.380 --> 00:00:28.270
+But first, let's get acquainted.
+
+00:00:28.820 --> 00:00:33.330
+Who is from Bishkek? Raise your hand.
+
+00:00:34.200 --> 00:00:40.150
+Great, thank you! And who
+among the locals works in IT?
+
+00:00:41.060 --> 00:00:43.150
+Great. Yes, thank you.
+
+00:00:43.560 --> 00:00:48.010
+Okay. And who recently came from Moscow,
+or from some other city?
+
+00:00:48.600 --> 00:00:51.270
+Okay. Ah, it's been a while.
+
+00:00:52.820 --> 00:00:54.670
+Great, awesome, fantastic.
+
+00:00:55.380 --> 00:01:01.330
+We are Dats.Team,
+and we develop software remotely,
+
+00:01:01.380 --> 00:01:08.196
+working with clients all over the world.
+This summer, we opened a
+
+00:01:08.246 --> 00:01:12.790
+Legal entity in Kyrgyzstan.
+
+00:01:13.500 --> 00:01:17.610
+And we decided to tie
+it in with an IT event:
+
+00:01:17.660 --> 00:01:23.330
+to showcase ourselves and meet
+colleagues from the industry.
+
+00:01:24.380 --> 00:01:27.850
+We wanted to come here in the summer,
+but something didn't work out,
+
+00:01:27.900 --> 00:01:31.410
+and we finally arrived here in the autumn.
+
+00:01:32.240 --> 00:01:38.150
+In the early twenties,
+unexpected colleagues
+
+00:01:38.200 --> 00:01:43.630
+from Moscow arrived.
+They will also be coming.
+
+00:01:43.680 --> 00:01:48.510
+For the same reasons, some speakers
+
+00:01:48.560 --> 00:01:52.841
+were unable to attend. One of them
+
+00:01:52.891 --> 00:01:55.970
+will perform online today.
+
+00:01:56.020 --> 00:01:59.569
+So, I won't keep you waiting any longer.
+
+00:01:59.619 --> 00:02:03.370
+Meet Vitaly Lyutarevich, a team lead
+
+00:02:03.420 --> 00:02:08.070
+and Java developer at Dats.Team.
+
+00:02:09.320 --> 00:02:13.730
+If Vitalik were here… Hi, Vitalik!
+
+00:02:14.400 --> 00:02:17.090
+If he were here, you would understand:
+
+00:02:17.140 --> 00:02:19.990
+he is the most prominent
+developer in Dats.Team.
+
+00:02:20.040 --> 00:02:23.683
+Please welcome Vitaly Lyutarevich!
+
+00:02:23.733 --> 00:02:25.870
+I'm passing the floor to him.
+
+00:02:26.020 --> 00:02:31.150
+Hello, hi! Thank you,
+Dina. Can you hear me?
+
+00:02:31.200 --> 00:02:37.490
+I'm not very comfortable
+speaking in front of an audience.
+
+00:02:37.540 --> 00:02:41.250
+I don't see it, but I'll try!
+
+00:02:41.300 --> 00:02:45.530
+I hope to feel the benefit. I'd like
+
+00:02:45.580 --> 00:02:51.103
+to introduce myself again.
+My name is Vitaly.
+
+00:02:51.153 --> 00:02:55.670
+I have been working at Dats.Team
+for about two and a half years.
+
+00:02:55.720 --> 00:02:59.431
+Currently, I am leading
+the development team on a project.
+
+00:02:59.481 --> 00:03:05.410
+It's a company that provides sports data.
+I can't say much more
+
+00:03:05.460 --> 00:03:12.310
+because of an NDA. Today,
+I want to discuss one phrase.
+
+00:03:12.820 --> 00:03:18.590
+You may have heard this joke.
+
+00:03:18.640 --> 00:03:22.270
+Real programmers commit
+
+00:03:22.320 --> 00:03:26.306
+straight to master,
+
+00:03:26.356 --> 00:03:29.485
+then sit back and watch
+production go up in flames.
+
+00:03:29.535 --> 00:03:33.050
+There’s a name for this approach.
+
+00:03:33.100 --> 00:03:38.220
+It’s called Trunk-Based Development.
+
+00:03:38.270 --> 00:03:45.120
+We work in one branch.
+If we translate "trunk" literally,
+
+00:03:45.380 --> 00:03:50.373
+it would be something like "main line".
+
+00:03:50.423 --> 00:03:53.490
+We have a single master branch.
+
+00:03:53.540 --> 00:03:58.110
+There are no separate branches
+for features, releases,
+
+00:03:58.160 --> 00:04:03.877
+critical bug fixes,
+or long-term refactoring.
+
+00:04:03.927 --> 00:04:09.830
+However, the code must
+remain clean and organized.
+
+00:04:09.880 --> 00:04:16.697
+We can always revert
+to the master branch at any time.
+
+00:04:16.747 --> 00:04:21.410
+without breaking the stand.
+
+00:04:21.460 --> 00:04:27.829
+I'll tell a story
+about long-lived branches.
+
+00:04:27.879 --> 00:04:32.930
+It's likely that the first warning signs
+
+00:04:32.980 --> 00:04:37.330
+about the need for change appeared to me
+
+00:04:37.380 --> 00:04:41.693
+when the team composition changed.
+
+00:04:41.743 --> 00:04:48.030
+We have a large team there; it was updated
+two years ago, and we looked
+
+00:04:48.080 --> 00:04:54.930
+at the project, which initially grew
+out of something like a startup.
+
+00:04:55.003 --> 00:04:59.230
+and we came from such
+a corporate party, and we decided
+
+00:04:59.280 --> 00:05:03.750
+that we needed to do a lot
+of things, namely three things,
+
+00:05:03.800 --> 00:05:08.854
+because everything had been done
+quickly so that it would work.
+
+00:05:08.904 --> 00:05:14.169
+Well, we understand,
+and we've started refactoring.
+
+00:05:14.219 --> 00:05:18.430
+We assessed the scope of the work
+and realized that it would
+
+00:05:18.480 --> 00:05:23.741
+take approximately one month
+for two people to complete.
+
+00:05:23.791 --> 00:05:28.710
+And we decided that while we're working
+
+00:05:28.760 --> 00:05:33.330
+on new features, two members of the team
+
+00:05:33.380 --> 00:05:37.629
+will focus on refactoring the project.
+
+00:05:37.679 --> 00:05:43.030
+to figure out,
+the developers made some changes,
+
+00:05:43.080 --> 00:05:47.350
+we added new features, and others were
+
+00:05:47.400 --> 00:05:51.375
+working on their own things in parallel.
+
+00:05:51.425 --> 00:05:55.390
+essentially, by getting rid
+of a huge library, there was a clock
+
+00:05:55.440 --> 00:05:58.459
+lying around, and then some
+classes were also lying around.
+
+00:05:58.509 --> 00:06:02.770
+We decided to switch to our own model:
+
+00:06:02.820 --> 00:06:06.810
+a significant portion
+of the code was rewritten.
+
+00:06:06.860 --> 00:06:12.030
+At the right time, we realized
+that this meant, firstly…
+
+00:06:12.080 --> 00:06:16.390
+It took about three and a half
+months, not a month as you might
+
+00:06:16.440 --> 00:06:20.425
+have thought, because there were
+initially some situations.
+
+00:06:20.475 --> 00:06:26.410
+In order to quickly implement tasks,
+assist with hotfixes, and debug code,
+
+00:06:26.460 --> 00:06:31.574
+we had to work without a complete
+understanding of the project.
+
+00:06:31.624 --> 00:06:33.945
+We might have been wrong
+with our assessment.
+
+00:06:33.995 --> 00:06:37.030
+We might have overlooked some things,
+
+00:06:37.080 --> 00:06:41.610
+and you understand that refactoring
+is a creative process.
+
+00:06:41.660 --> 00:06:45.493
+You can start refactoring,
+see something interesting, and get hooked.
+
+00:06:45.543 --> 00:06:48.935
+I also don't find this acceptable.
+
+00:06:48.985 --> 00:06:52.390
+I'm also rewriting the answer,
+since I'm right here.
+
+00:06:52.440 --> 00:06:58.490
+And in the end, after 3.5 months,
+we have such a monstrous branch that when
+
+00:06:58.540 --> 00:07:04.550
+you look at it, you understand
+how to refactor it, how to make it better.
+
+00:07:05.400 --> 00:07:07.270
+This is a nightmare.
+
+00:07:09.880 --> 00:07:13.870
+It's clear that we could
+have periodically merged changes
+
+00:07:13.920 --> 00:07:17.461
+from the master branch,
+but since we were expecting…
+
+00:07:17.511 --> 00:07:20.710
+this will all be much faster,
+
+00:07:20.760 --> 00:07:24.670
+plus the features were
+implemented in the old code.
+
+00:07:25.460 --> 00:07:28.590
+In the new code, it was simply
+easy to subclass them,
+
+00:07:28.640 --> 00:07:32.110
+but now they need to be reimplemented.
+
+00:07:32.860 --> 00:07:37.870
+We didn't do it that way. As a result,
+at point X, it took even longer.
+
+00:07:39.360 --> 00:07:43.230
+I don't want to lie,
+but it probably took a week, maybe two,
+
+00:07:43.280 --> 00:07:48.390
+to merge the large branch
+with the refactoring changes.
+
+00:07:48.620 --> 00:07:51.370
+Maybe more. Here.
+
+00:07:52.560 --> 00:07:56.570
+I think that many in the audience
+and those watching the broadcast
+
+00:07:56.620 --> 00:08:00.210
+will agree that such long-lived
+branches are a problem.
+
+00:08:01.500 --> 00:08:05.110
+Well, this is a bad practice,
+and it shouldn't be done like this.
+
+00:08:06.160 --> 00:08:09.730
+But what about feature branches, though?
+
+00:08:10.680 --> 00:08:13.610
+It seems that everything
+is working as expected.
+
+00:08:14.760 --> 00:08:15.690
+Let's take a look.
+
+00:08:17.240 --> 00:08:19.710
+If it's possible to conduct
+a small interactive
+
+00:08:19.760 --> 00:08:22.350
+session or add plus signs to the chat.
+
+00:08:22.854 --> 00:08:23.774
+Now, Vitaly.
+
+00:08:23.824 --> 00:08:26.110
+Who uses feature flags in the project?
+
+00:08:26.580 --> 00:08:28.570
+Let's… Can you hear me, Vitaly?
+
+00:08:29.540 --> 00:08:30.490
+Yes, I hear you.
+
+00:08:30.600 --> 00:08:35.850
+Yes, we can. Those watching
+the stream can use the plus button,
+
+00:08:35.900 --> 00:08:41.190
+and I can tell you roughly how many
+hands will be raised in the hall.
+
+00:08:41.240 --> 00:08:45.523
+Okay, please just ask me
+again what needs to be done.
+
+00:08:45.573 --> 00:08:47.239
+Raise your hand if you know what.
+
+00:08:48.680 --> 00:08:52.221
+Who uses Twitch overlays
+in their development process?
+
+00:08:52.271 --> 00:08:54.190
+I think there should be a lot of them.
+
+00:08:54.240 --> 00:08:55.654
+One, two, three, four, five.
+
+00:08:55.704 --> 00:08:57.130
+Dats.Team has joined.
+
+00:08:57.900 --> 00:09:00.870
+We have four guests over at our place.
+
+00:09:01.100 --> 00:09:03.550
+And here, Dats.Team is voting.
+
+00:09:04.020 --> 00:09:06.690
+Dats.Team. Thank you.
+
+00:09:08.280 --> 00:09:12.690
+Okay. For now, we can just look
+at each other without judging.
+
+00:09:14.000 --> 00:09:15.430
+Okay, let's not judge.
+
+00:09:15.980 --> 00:09:17.370
+Okay, let's take a look.
+
+00:09:18.680 --> 00:09:23.290
+For example, in this paradigm,
+we create a feature,
+
+00:09:23.340 --> 00:09:27.910
+and then development begins,
+with commits being made.
+
+00:09:29.960 --> 00:09:36.410
+Since we have a large team, another
+feature is also being developed within it.
+
+00:09:36.460 --> 00:09:41.953
+We can therefore assume
+that there are already 10-20.
+
+00:09:42.003 --> 00:09:45.950
+depending on how well
+we've decomposed the tasks
+
+00:09:46.000 --> 00:09:51.090
+and how much free time we have,
+probably like this.
+
+00:09:51.880 --> 00:09:56.350
+Okay, development is proceeding
+on these features.
+
+00:09:57.460 --> 00:10:02.390
+Whoever implements them, is it a team
+or one person? And they don't really
+
+00:10:02.440 --> 00:10:07.756
+care what's happening in neighboring
+feature branches, at least until…
+
+00:10:07.806 --> 00:10:10.110
+until they have to cross paths somehow.
+
+00:10:11.040 --> 00:10:15.290
+Therefore, from a personal development
+
+00:10:15.340 --> 00:10:19.770
+perspective, this is very convenient.
+
+00:10:21.080 --> 00:10:22.830
+What happens next?
+
+00:10:24.980 --> 00:10:28.490
+We merge the first feature into master.
+
+00:10:29.440 --> 00:10:31.690
+This doesn't cause any problems.
+
+00:10:32.780 --> 00:10:35.110
+But what is the moment when we will merge?
+
+00:10:35.160 --> 00:10:38.230
+Most likely, this will happen
+during the release build.
+
+00:10:38.580 --> 00:10:42.110
+Our product manager will arrive,
+or we will reach the sprint goal,
+
+00:10:42.160 --> 00:10:45.690
+or we will simply decide
+that it's time to release.
+
+00:10:46.680 --> 00:10:51.650
+Say we want to deploy
+features 1, 2, 3 and 31.
+
+00:10:52.380 --> 00:10:55.490
+For example, in our case,
+there are two features.
+
+00:10:56.069 --> 00:10:57.988
+And we start merging them into master.
+
+00:10:58.038 --> 00:10:59.452
+Is that correct? Yes, it is.
+
+00:11:00.300 --> 00:11:04.170
+And we may encounter several problems.
+
+00:11:05.120 --> 00:11:09.170
+First of all, we need to understand
+how we were testing our features.
+
+00:11:09.920 --> 00:11:13.510
+If we tested them individually,
+and then when we combine
+
+00:11:13.560 --> 00:11:18.410
+them into a single release,
+we will obviously be deploying
+
+00:11:18.460 --> 00:11:23.550
+to the prototype something
+different from what we tested.
+
+00:11:24.680 --> 00:11:29.530
+Even if these features don't logically
+intersect or relate to each other in any
+
+00:11:29.580 --> 00:11:33.430
+way, we tested one, and the other
+will be completely different.
+
+00:11:34.780 --> 00:11:37.290
+This is the simplest case.
+
+00:11:37.760 --> 00:11:41.150
+Here, we can just take a chance,
+but nothing might actually happen.
+
+00:11:42.380 --> 00:11:45.530
+If the changes overlap, we will at least
+
+00:11:45.580 --> 00:11:49.910
+encounter a conflict during merging.
+
+00:11:50.760 --> 00:11:56.610
+We will have to. And, in addition,
+there's a funny situation here.
+
+00:11:56.660 --> 00:11:59.570
+Whoever is the last person to complain
+
+00:11:59.620 --> 00:12:02.610
+about a feature will resolve
+all the conflicts.
+
+00:12:03.500 --> 00:12:08.010
+It's also unpleasant.
+Yes, I'll have to look
+
+00:12:08.060 --> 00:12:12.210
+for the correct way to de-reserve them.
+
+00:12:12.600 --> 00:12:16.970
+And again, we will end up with something
+that is not just what we didn't test,
+
+00:12:17.020 --> 00:12:21.362
+but something that has been changed,
+and which we haven't tested either.
+
+00:12:21.412 --> 00:12:23.583
+And we plan to supplement
+this with a call.
+
+00:12:25.120 --> 00:12:29.050
+Plus, if we recall the refactoring
+issue I mentioned earlier,
+
+00:12:29.100 --> 00:12:34.230
+for example, we are also working
+on several features simultaneously,
+
+00:12:34.280 --> 00:12:38.470
+and someone wants
+to perform a refactoring.
+
+00:12:39.380 --> 00:12:41.830
+And what should he do in this case?
+
+00:12:42.197 --> 00:12:44.520
+Does he only need
+to refactor the main branch?
+
+00:12:45.100 --> 00:12:47.610
+Or should he refactor both the main branch
+
+00:12:47.660 --> 00:12:50.510
+and all the features,
+and then go through them all?
+
+00:12:51.680 --> 00:12:56.330
+Second: no one will ever do it,
+because it would require understanding
+
+00:12:56.380 --> 00:13:00.290
+and changing someone else's logic,
+which you don't understand.
+
+00:13:01.260 --> 00:13:04.770
+This is likely to lead to problems again.
+
+00:13:04.820 --> 00:13:09.550
+And I think that people often
+just put it off for later,
+
+00:13:09.600 --> 00:13:13.310
+but then, as is known, it never happens.
+
+00:13:14.660 --> 00:13:17.990
+Therefore, all of this leads
+us to the conclusion
+
+00:13:18.040 --> 00:13:21.590
+that we have no continuous integration.
+
+00:13:22.280 --> 00:13:27.470
+We have branches that run in parallel,
+where someone is writing code.
+
+00:13:27.520 --> 00:13:32.170
+When we merge them,
+we'll encounter problems.
+
+00:13:33.500 --> 00:13:36.790
+We can also look at a way where we know
+
+00:13:36.840 --> 00:13:40.030
+in advance what we will be releasing.
+
+00:13:40.820 --> 00:13:45.310
+Then we can create a release
+branch from a set of features.
+
+00:13:45.900 --> 00:13:47.730
+Let's say we even test it out.
+
+00:13:48.500 --> 00:13:52.390
+But again, there might
+be a situation where we decide
+
+00:13:52.440 --> 00:13:55.830
+not to release one
+of these features right now.
+
+00:13:56.662 --> 00:14:00.349
+What will happen then? We either need
+to roll back to a previous version,
+
+00:14:00.399 --> 00:14:03.110
+or rebuild, and we'll
+have to retest everything.
+
+00:14:03.180 --> 00:14:06.030
+Spending time in this way
+is a colossal waste,
+
+00:14:06.080 --> 00:14:09.330
+and we're just going around in circles.
+
+00:14:11.580 --> 00:14:15.130
+What do Trunk-based
+development practices offer us?
+
+00:14:18.040 --> 00:14:22.210
+All the code is written in a single,
+unique branch, which is the master branch.
+
+00:14:22.360 --> 00:14:25.430
+We won't call it Trunk;
+we'll call it master.
+
+00:14:28.020 --> 00:14:33.390
+And, accordingly, all of our releases
+will be released from our master branch.
+
+00:14:34.380 --> 00:14:38.070
+Alternatively, they create
+these branches simply as offshoots
+
+00:14:38.120 --> 00:14:42.870
+from release branches, with no
+development taking place on them.
+
+00:14:43.520 --> 00:14:46.370
+They are simply needed to create snapshots
+
+00:14:46.420 --> 00:14:50.694
+and store builds with releases
+at any desired time.
+
+00:14:50.744 --> 00:14:55.150
+so that we could either revert
+or roll back something
+
+00:14:55.200 --> 00:14:58.942
+and understand at which
+commit our branch is located.
+
+00:14:58.992 --> 00:15:03.521
+Our master is always ready
+for a deep dive into the topic.
+
+00:15:03.571 --> 00:15:05.642
+There is always stable code stored there.
+
+00:15:08.040 --> 00:15:09.350
+Let's move on.
+
+00:15:11.960 --> 00:15:15.970
+How can this be achieved? How can I work
+
+00:15:16.020 --> 00:15:19.970
+in a single master branch
+and maintain stable code?
+
+00:15:21.400 --> 00:15:24.990
+For example, we have our main branch,
+and there are some commits.
+
+00:15:26.680 --> 00:15:29.250
+And we released it on CROT.
+
+00:15:29.680 --> 00:15:31.250
+Release 1.0
+
+00:15:32.620 --> 00:15:36.590
+We understand this. It's important
+to note that we have released
+
+00:15:36.640 --> 00:15:42.110
+the build, but we haven't
+yet deployed it anywhere.
+
+00:15:43.040 --> 00:15:47.010
+For example, during testing,
+we discovered a bug in our release build.
+
+00:15:47.840 --> 00:15:52.010
+But there’s already new code in master.
+
+00:15:52.920 --> 00:15:54.810
+What happens in that case?
+
+00:15:55.780 --> 00:16:00.330
+We are fixing the bug
+in master, and this commit
+
+00:16:00.380 --> 00:16:05.130
+with the fix is being merged
+into our release branch.
+
+00:16:05.560 --> 00:16:10.730
+Therefore, this feature, which
+was introduced after the release,
+
+00:16:10.780 --> 00:16:16.855
+won't be included in the release because
+it's between the purple and gray commits.
+
+00:16:16.905 --> 00:16:19.870
+because it was not intended
+for this release.
+
+00:16:20.360 --> 00:16:24.050
+But we will also fix a bug
+that we found in the release.
+
+00:16:24.810 --> 00:16:26.628
+And accordingly, we continue to move
+
+00:16:26.678 --> 00:16:28.950
+the release branch
+to the development branch.
+
+00:16:29.580 --> 00:16:33.030
+And here it's important to note why
+
+00:16:33.080 --> 00:16:36.610
+we don't fix bugs in the release branch.
+
+00:16:37.200 --> 00:16:41.910
+Because, well, not often, but in my 6
+
+00:16:41.960 --> 00:16:45.950
+years of experience, it has happened
+
+00:16:46.000 --> 00:16:50.621
+at least 10 times, and in different teams.
+
+00:16:50.671 --> 00:16:54.350
+In different projects and companies,
+
+00:16:54.400 --> 00:16:59.250
+people fix a bug in the release branch,
+
+00:16:59.300 --> 00:17:04.252
+then deploy it to production
+without merging it back.
+
+00:17:04.302 --> 00:17:05.990
+release branch into master.
+
+00:17:06.089 --> 00:17:09.321
+Therefore, when we release
+the next version, what do we get?
+
+00:17:09.371 --> 00:17:11.492
+Another bug in the production environment.
+
+00:17:11.542 --> 00:17:14.774
+This is causing significant
+dissatisfaction among our customers.
+
+00:17:14.824 --> 00:17:17.047
+"What is this?" – we had
+already identified,
+
+00:17:17.097 --> 00:17:19.369
+but the problem
+has reappeared in production.
+
+00:17:19.419 --> 00:17:22.248
+A programmer scratches his head:
+"How is this possible?"
+
+00:17:22.298 --> 00:17:24.974
+Then he finds it and always
+has that same expression.
+
+00:17:25.024 --> 00:17:26.388
+How could I have forgotten.
+
+00:17:27.300 --> 00:17:31.950
+In this approach, we never lose our focus,
+and it remains in the master branch.
+
+00:17:33.240 --> 00:17:34.997
+Okay, here's the next situation.
+
+00:17:35.047 --> 00:17:41.310
+We continue our development and we are
+already finding a bug in production.
+
+00:17:42.020 --> 00:17:43.450
+So, that's it.
+
+00:17:45.000 --> 00:17:46.930
+And I wanted to have a drink.
+
+00:17:47.740 --> 00:17:53.401
+We found a bug in production,
+and what do we do?
+
+00:17:53.451 --> 00:17:58.430
+We are creating a hotfix
+branch from the last
+
+00:17:58.480 --> 00:18:02.930
+commit that was deployed to production.
+
+00:18:04.809 --> 00:18:06.880
+I just want to note that I've encountered
+
+00:18:06.930 --> 00:18:09.152
+situations where people
+are unaware of this.
+
+00:18:09.202 --> 00:18:11.273
+In Git, we can create branches not only
+
+00:18:11.323 --> 00:18:14.000
+from the current commit,
+but also from previous ones.
+
+00:18:14.340 --> 00:18:18.670
+Accordingly, in such a case,
+we create a hotfix branch.
+
+00:18:20.980 --> 00:18:23.910
+We're reverting our fix back to master
+
+00:18:23.960 --> 00:18:27.050
+and then cherry-picking
+it into the main branch.
+
+00:18:28.040 --> 00:18:32.710
+Therefore, as in the first
+situation, we fixed the bug,
+
+00:18:32.760 --> 00:18:36.170
+and it's now in the master
+branch; this is the fix.
+
+00:18:36.220 --> 00:18:42.870
+And on the pro-t, we only pour in changes,
+without an intermediate chamber.
+
+00:18:44.200 --> 00:18:50.470
+We don't have any unnecessary code
+in the prototype, and the bug is fixed.
+
+00:18:55.000 --> 00:18:57.650
+This was a case of two disassembled items.
+
+00:18:57.840 --> 00:19:00.870
+We can also come up
+with some more complications.
+
+00:19:01.077 --> 00:19:04.259
+But, if necessary, this can be placed
+in the questions section.
+
+00:19:05.280 --> 00:19:06.230
+Pros…
+
+00:19:06.280 --> 00:19:09.670
+Perhaps you would like to ask
+something of the audience?
+
+00:19:11.959 --> 00:19:13.020
+Is that not the case?
+
+00:19:13.070 --> 00:19:13.990
+No.
+
+00:19:14.040 --> 00:19:15.656
+Okay, let's continue, sorry.
+
+00:19:18.980 --> 00:19:21.770
+Advantages of using our TVD.
+
+00:19:21.820 --> 00:19:26.070
+By using this methodology,
+we reduce the number
+
+00:19:26.120 --> 00:19:30.810
+of merge conflicts between
+branches and, consequently,
+
+00:19:30.860 --> 00:19:35.142
+the associated consequences
+such as conflicts, bugs, etc.
+
+00:19:35.192 --> 00:19:39.030
+We simply reduce the human factor
+because the more people there are,
+
+00:19:39.080 --> 00:19:43.255
+the greater the chance
+of making a mistake.
+
+00:19:43.305 --> 00:19:46.810
+We are also training our team to push
+
+00:19:46.860 --> 00:19:50.147
+small updates and do so more frequently.
+
+00:19:50.197 --> 00:19:55.650
+This, firstly, allows
+developers to see and get
+
+00:19:55.700 --> 00:20:01.760
+help earlier, if they are stuck
+or need assistance.
+
+00:20:01.810 --> 00:20:06.170
+His progress is always visible
+through his work,
+
+00:20:06.220 --> 00:20:11.666
+and this helps him learn
+to better break down his tasks.
+
+00:20:11.716 --> 00:20:17.730
+It's easier and more common
+to refactor the codebase
+
+00:20:17.780 --> 00:20:23.454
+when it has been on a branch
+for a year, and we know that…
+
+00:20:23.504 --> 00:20:29.870
+What can we do here, and why don't we need
+to make changes in different branches?
+
+00:20:29.920 --> 00:20:34.179
+It doesn't spread anywhere,
+and there are still 3 factors.
+
+00:20:34.229 --> 00:20:37.950
+The biggest advantage is that master
+
+00:20:38.000 --> 00:20:41.401
+is always stable and ready to use.
+
+00:20:41.451 --> 00:20:47.810
+A ready-made and sealed
+version seems convenient.
+
+00:20:47.860 --> 00:20:54.080
+How do I get one? It seems like
+a lot of things are used here…
+
+00:20:54.130 --> 00:21:00.980
+terms that are worth googling
+later if something is unclear,
+
+00:21:01.720 --> 00:21:06.414
+so I decided to leave them in English.
+
+00:21:06.464 --> 00:21:10.590
+As mentioned before, small,
+
+00:21:10.640 --> 00:21:14.710
+compatible updates are needed.
+
+00:21:14.980 --> 00:21:19.070
+Every commit is a release
+candidate for us.
+
+00:21:19.980 --> 00:21:24.750
+So that we don't accidentally
+commit, we understand
+
+00:21:24.800 --> 00:21:30.110
+that the master branch is ready
+for deployment after this.
+
+00:21:32.420 --> 00:21:36.670
+If it's a small task, then
+it means it's simply completed.
+
+00:21:37.320 --> 00:21:42.090
+If this is a large task
+that cannot be completed in a day,
+
+00:21:42.140 --> 00:21:48.030
+then we use the "Work in Progress"
+feature to track incomplete work.
+
+00:21:50.520 --> 00:21:53.790
+Maybe we'll talk later,
+yes, what exactly is this?
+
+00:21:53.840 --> 00:21:57.030
+But overall, you need
+to understand that it's essentially
+
+00:21:57.080 --> 00:22:00.490
+a small piece of code within
+your existing codebase.
+
+00:22:00.620 --> 00:22:01.630
+Let's continue.
+
+00:22:03.560 --> 00:22:07.390
+Push-quality upstream,
+also known as Shift-lab.
+
+00:22:09.000 --> 00:22:12.430
+This is about conducting as many checks
+
+00:22:12.480 --> 00:22:16.150
+as possible as early as possible.
+
+00:22:16.563 --> 00:22:18.028
+We will return to this later.
+
+00:22:18.078 --> 00:22:23.170
+And save deployment
+
+00:22:23.220 --> 00:22:26.670
+techniques in order
+
+00:22:26.720 --> 00:22:31.342
+to reduce, so to speak, our
+
+00:22:31.392 --> 00:22:36.630
+to avoid breaking the codebase,
+so that we can't
+
+00:22:36.680 --> 00:22:40.650
+break everything with a single commit.
+
+00:22:42.260 --> 00:22:44.350
+Okay, let's take a look.
+
+00:22:46.200 --> 00:22:51.610
+On feature toggles.
+This could be some kind
+
+00:22:51.660 --> 00:22:56.010
+of conditional statement
+in the code that allows
+
+00:22:56.060 --> 00:22:59.991
+us to switch between different states.
+
+00:23:00.041 --> 00:23:04.350
+For example, we had a certain
+
+00:23:04.400 --> 00:23:08.630
+sign drawn up on the UI.
+
+00:23:08.680 --> 00:23:13.710
+We learned how to convert
+this table into a graph.
+
+00:23:14.580 --> 00:23:21.410
+While we are currently developing
+this chart, we are inserting a feature
+
+00:23:21.460 --> 00:23:27.950
+toggle in the code where we will have
+the logic for rendering the new one.
+
+00:23:28.900 --> 00:23:33.730
+And while the feature toggle
+is disabled, we display a table.
+
+00:23:33.780 --> 00:23:40.270
+Once we implement the toggle in the code,
+we will be able to switch
+
+00:23:40.320 --> 00:23:46.810
+it to "true" ourselves and, consequently,
+display the new UI immediately.
+
+00:23:48.000 --> 00:23:51.590
+Yes, this is a simple
+if statement in our code.
+
+00:23:55.020 --> 00:24:01.390
+Martin Fowler, whom we all love,
+even wrote about feature toggles.
+
+00:24:02.360 --> 00:24:08.790
+In his article, he discussed
+the different types of feature flags.
+
+00:24:11.460 --> 00:24:15.650
+So far, we've only discussed
+with you the release of a specific
+
+00:24:15.700 --> 00:24:19.350
+feature flag task, which
+is either complete or incomplete.
+
+00:24:19.400 --> 00:24:23.990
+And we, accordingly, are using
+this release's feature flag to do so.
+
+00:24:25.540 --> 00:24:31.490
+He also highlighted, for example,
+certain feature flags used in experiments.
+
+00:24:32.360 --> 00:24:37.090
+We can release a certain update
+
+00:24:37.140 --> 00:24:41.570
+and test it with a specific
+group of users.
+
+00:24:42.320 --> 00:24:45.250
+This is also known as alpha-beta testing.
+
+00:24:46.651 --> 00:24:49.732
+There are also feature flags,
+permission-based feature flags.
+
+00:24:49.782 --> 00:24:54.370
+For example, we can allow
+or prohibit certain actions
+
+00:24:54.420 --> 00:24:59.730
+within our system through
+our administration panel.
+
+00:25:01.520 --> 00:25:06.270
+I don't know whether to put it…
+
+00:25:06.320 --> 00:25:09.890
+I can't, okay, tell them
+about the real features.
+
+00:25:11.120 --> 00:25:12.050
+Sorry.
+
+00:25:13.600 --> 00:25:16.230
+In general, yes. And some problems.
+
+00:25:18.260 --> 00:25:23.670
+This is probably more about what
+we can include in our pipelines
+
+00:25:23.720 --> 00:25:30.050
+and what we can turn off during
+the development of our project.
+
+00:25:30.220 --> 00:25:33.170
+Here's a link for those who are interested
+
+00:25:33.220 --> 00:25:35.970
+in learning more about these categories.
+
+00:25:36.932 --> 00:25:38.094
+There is a possibility.
+
+00:25:40.376 --> 00:25:42.901
+Let's discuss the implementation
+of feature flags.
+
+00:25:43.940 --> 00:25:46.330
+Of course, you can do everything yourself.
+
+00:25:46.600 --> 00:25:51.070
+You can either create your own small
+framework or simply use Fanatics' tools.
+
+00:25:51.640 --> 00:25:54.310
+It doesn't require much brainpower.
+
+00:25:55.040 --> 00:25:58.230
+You could even add some UI
+or create an API for it.
+
+00:25:59.000 --> 00:26:01.980
+And, accordingly, they can be
+enabled either through the UI
+
+00:26:02.030 --> 00:26:05.111
+by pressing a button, or through
+the API by sending commands.
+
+00:26:06.240 --> 00:26:09.450
+Okay, I can completely
+skip using if statements
+
+00:26:09.500 --> 00:26:12.890
+and manually set true in the code.
+
+00:26:14.180 --> 00:26:16.270
+Use as many as you need.
+
+00:26:17.180 --> 00:26:22.390
+You can use cloud services.
+
+00:26:23.680 --> 00:26:25.730
+For example, here is a list of items.
+
+00:26:26.560 --> 00:26:31.770
+They allow you to integrate
+your system with them,
+
+00:26:31.820 --> 00:26:38.550
+and they will use a library
+to track your feature flags.
+
+00:26:38.600 --> 00:26:42.590
+And they even have features like this –
+
+00:26:42.640 --> 00:26:46.284
+for example, we wrote a feature flag.
+
+00:26:46.334 --> 00:26:50.410
+This remote service will monitor
+
+00:26:50.460 --> 00:26:55.670
+the frequency of access to flags.
+
+00:26:56.540 --> 00:27:01.110
+If the value is constantly the same,
+the service will notice this and ask:
+
+00:27:01.160 --> 00:27:04.495
+"Could you have already
+implemented this feature?
+
+00:27:04.545 --> 00:27:07.727
+and a feature flag is not needed,
+since you never switch it on.
+
+00:27:08.220 --> 00:27:10.710
+So that they won't be forgotten.
+
+00:27:10.871 --> 00:27:13.093
+It's not necessary
+to leave them in the code
+
+00:27:13.143 --> 00:27:15.365
+if they're not needed
+– just highlight them.
+
+00:27:15.500 --> 00:27:20.430
+Or, you can use ready-made
+libraries by simply integrating
+
+00:27:20.480 --> 00:27:26.730
+them into your project
+and configuring them as needed.
+
+00:27:26.780 --> 00:27:29.110
+There are also several listed here.
+
+00:27:29.902 --> 00:27:33.639
+It's very easy to find on GitHub;
+there are repositories for any language,
+
+00:27:33.689 --> 00:27:38.070
+web development, backend, or anything else
+you can think of, including mobile apps.
+
+00:27:38.927 --> 00:27:41.048
+In general, there are a lot of them there.
+
+00:27:42.380 --> 00:27:47.710
+Now, let's discuss best practices
+for using feature flags.
+
+00:27:48.520 --> 00:27:51.210
+The less they have, the better.
+
+00:27:51.720 --> 00:27:55.490
+If we can somehow decompose
+the task so that our commits,
+
+00:27:55.540 --> 00:28:00.070
+after being merged into master,
+don't break anything
+
+00:28:00.120 --> 00:28:04.790
+and even work without a feature
+flag, that would be ideal.
+
+00:28:06.180 --> 00:28:08.910
+But if the task still cannot
+be completed in a day,
+
+00:28:08.960 --> 00:28:12.410
+then yes, it is necessary
+to use a feature flag.
+
+00:28:13.800 --> 00:28:16.690
+Further. The more logical
+it is, the better.
+
+00:28:16.780 --> 00:28:23.364
+If we have a multi-layered architecture
+there, it includes a UI and an API.
+
+00:28:23.414 --> 00:28:28.870
+We have our backend code,
+and there are some database queries.
+
+00:28:28.920 --> 00:28:34.239
+The higher up in the logic you can place
+your feature flag, the better.
+
+00:28:34.289 --> 00:28:38.750
+so that it wouldn't have to be
+duplicated in low-level logic.
+
+00:28:40.000 --> 00:28:44.610
+This will make it easier
+
+00:28:44.660 --> 00:28:47.630
+to navigate your app.
+
+00:28:49.320 --> 00:28:51.690
+Important point: don't
+forget to remove them.
+
+00:28:52.280 --> 00:28:54.870
+The thing I was talking about, that remote
+
+00:28:54.920 --> 00:28:58.050
+services even help with highlighting this.
+
+00:28:59.800 --> 00:29:03.270
+Another important aspect
+is telemetry or feedback.
+
+00:29:03.320 --> 00:29:08.910
+If we use feature flags for users during
+
+00:29:08.960 --> 00:29:15.193
+feature testing,
+we need to collect feedback.
+
+00:29:15.243 --> 00:29:19.970
+To understand which features
+
+00:29:20.020 --> 00:29:25.470
+are beneficial to users and which are not.
+
+00:29:26.240 --> 00:29:28.970
+Maybe no one on your website
+uses the dark theme,
+
+00:29:29.020 --> 00:29:31.990
+but you've been using it for a whole year.
+
+00:29:32.980 --> 00:29:35.170
+You can also see this here.
+
+00:29:36.520 --> 00:29:40.590
+And perhaps a question
+arises: should I test all
+
+00:29:40.640 --> 00:29:43.870
+combinations of feature
+flags in my application?
+
+00:29:44.240 --> 00:29:48.290
+It could be 10, it could
+be 100, or even 200,
+
+00:29:48.340 --> 00:29:52.490
+depending on the large system
+we're developing there.
+
+00:29:55.080 --> 00:30:01.390
+It is likely necessary to test all enabled
+
+00:30:01.440 --> 00:30:08.091
+and disabled flags,
+as well as their combinations.
+
+00:30:08.141 --> 00:30:14.210
+Based on your business needs,
+these will be considered important.
+
+00:30:15.260 --> 00:30:18.390
+They definitely need to be tested.
+
+00:30:19.815 --> 00:30:21.684
+Yes, there's no way to get rid of it.
+
+00:30:22.400 --> 00:30:26.790
+Therefore, we remember about shift-leap.
+
+00:30:28.780 --> 00:30:31.630
+The idea is to test
+as many potential problems
+
+00:30:31.680 --> 00:30:35.210
+with your code as possible
+as early as possible.
+
+00:30:36.480 --> 00:30:37.650
+So, what is this about?
+
+00:30:38.600 --> 00:30:42.290
+We can imagine how the slide depicts
+
+00:30:42.340 --> 00:30:46.910
+the changes being made to our program.
+
+00:30:50.100 --> 00:30:54.250
+When you wrote some code,
+it's clear that it was intended
+
+00:30:54.300 --> 00:30:58.710
+to go through several stages immediately.
+
+00:30:59.800 --> 00:31:03.730
+Initially, you'll have code reviews.
+
+00:31:03.780 --> 00:31:07.690
+Then, you might integrate a static code
+
+00:31:07.740 --> 00:31:12.188
+analysis tool into
+your codebase, for example.
+
+00:31:12.238 --> 00:31:16.990
+SonarCube. You should
+also include unit tests
+
+00:31:17.040 --> 00:31:21.250
+and interpreter tests in your pipeline.
+
+00:31:22.140 --> 00:31:27.910
+You may also have a system that scans
+your code for vulnerabilities,
+
+00:31:27.960 --> 00:31:33.910
+regardless of the type of project
+you have. Do you need this feature?
+
+00:31:35.420 --> 00:31:39.430
+Further on, you have several
+
+00:31:39.480 --> 00:31:43.550
+more stages in the pipeline.
+
+00:31:43.960 --> 00:31:48.350
+And all of this should help you identify
+
+00:31:48.400 --> 00:31:52.690
+problems with your code
+as early as possible.
+
+00:31:55.180 --> 00:32:00.410
+Testing pyramids should help with this.
+
+00:32:01.340 --> 00:32:06.830
+Unit tests should cover
+most of our functionality.
+
+00:32:07.380 --> 00:32:10.790
+The more you write them
+in your application,
+
+00:32:10.840 --> 00:32:14.210
+the more you will thank yourself later.
+
+00:32:16.360 --> 00:32:21.350
+Integration tests, UI tests,
+not just in those moments where it's
+
+00:32:21.400 --> 00:32:26.677
+very difficult to automate
+or you simply don't feel like doing them.
+
+00:32:26.727 --> 00:32:30.750
+or is it some new important
+feature that you haven't had
+
+00:32:30.800 --> 00:32:35.090
+time to automate, testing,
+you are using manual tests.
+
+00:32:36.180 --> 00:32:41.270
+Often, companies ignore this pyramid,
+
+00:32:41.320 --> 00:32:45.070
+leaving only a narrow base
+
+00:32:45.120 --> 00:32:49.645
+– "the ice cream cone".
+
+00:32:49.695 --> 00:32:55.770
+There are unit tests, integration tests,
+and Cucumber tests for verifying
+
+00:32:55.820 --> 00:33:01.530
+functionality; however, most
+of the testing is done manually.
+
+00:33:03.460 --> 00:33:08.350
+If you plan to use Trunk-Based
+Development with this type
+
+00:33:08.400 --> 00:33:12.390
+of testing, you will have problems
+because you won't
+
+00:33:12.440 --> 00:33:17.280
+be able to constantly
+verify your master branch.
+
+00:33:17.330 --> 00:33:21.130
+constantly check all your feature flags.
+
+00:33:22.080 --> 00:33:24.830
+Your testers will simply be overwhelmed.
+
+00:33:25.280 --> 00:33:29.170
+Trunk-Based Development implies a high
+
+00:33:29.220 --> 00:33:32.330
+degree of automation in testing.
+
+00:33:33.460 --> 00:33:35.030
+Vitalik.
+
+00:33:35.080 --> 00:33:36.450
+This is an important point.
+
+00:33:37.200 --> 00:33:40.610
+I think you've already covered
+
+00:33:40.660 --> 00:33:44.030
+this topic in sufficient detail.
+
+00:33:44.940 --> 00:33:48.310
+And, firstly, I see that there
+are people in the audience
+
+00:33:48.360 --> 00:33:51.522
+who are nodding their heads
+throughout your presentation.
+
+00:33:51.572 --> 00:33:53.895
+And so, when I say
+something that makes sense,
+
+00:33:53.945 --> 00:33:56.723
+people understand and agree,
+exactly where it's needed.
+
+00:33:57.000 --> 00:33:59.750
+There are people who
+either hide their feelings
+
+00:33:59.800 --> 00:34:03.430
+and emotions about this report,
+or they don't understand it.
+
+00:34:03.480 --> 00:34:07.490
+Maybe the questions will tell
+
+00:34:07.540 --> 00:34:12.070
+us how well your talk went down?
+
+00:34:13.036 --> 00:34:15.561
+Okay, I also want to add
+one more thing right now.
+
+00:34:15.611 --> 00:34:16.531
+Yes, let's do it.
+
+00:34:16.581 --> 00:34:19.570
+We haven't yet covered
+the topic of safe deployments.
+
+00:34:20.170 --> 00:34:23.301
+Sorry, I got distracted and didn't
+pay attention to the timer.
+
+00:34:23.420 --> 00:34:26.170
+There are a couple
+of important places here.
+
+00:34:26.220 --> 00:34:28.670
+These are Canary releases
+and Dark launches.
+
+00:34:29.160 --> 00:34:35.370
+Canary Releases: We test our releases
+not on the entire audience; we have some
+
+00:34:35.420 --> 00:34:40.930
+initial users who are loyal to us. We
+can roll out new features to them first.
+
+00:34:40.980 --> 00:34:44.010
+Then we move on to less loyal users,
+
+00:34:44.060 --> 00:34:46.310
+and then to the general public.
+
+00:34:46.360 --> 00:34:50.950
+So, what exactly does
+"Canary Releases" mean?
+
+00:34:51.360 --> 00:34:56.910
+We present our release
+as a poisonous gas and introduce
+
+00:34:56.960 --> 00:35:00.870
+it into the chamber.
+If our canaries are still singing,
+
+00:35:00.920 --> 00:35:04.910
+then we understand that it is not
+poisonous, and everything is fine.
+
+00:35:04.960 --> 00:35:06.830
+We can continue to release it.
+
+00:35:07.640 --> 00:35:11.130
+The creators of this phrase
+used a similar analogy.
+
+00:35:12.660 --> 00:35:15.110
+Dark Lounge is also a fascinating thing.
+
+00:35:15.320 --> 00:35:21.590
+The idea is to duplicate and separate
+the deployment from the release.
+
+00:35:22.000 --> 00:35:26.810
+It's important to remember in Tankbase
+Development that what we deploy is not
+
+00:35:26.860 --> 00:35:32.830
+a release until you have enabled some
+kind of "toggle" in your own environment.
+
+00:35:32.880 --> 00:35:35.170
+Even if you have delivered the code,
+
+00:35:35.220 --> 00:35:38.250
+it doesn't mean that it
+has already been released.
+
+00:35:38.880 --> 00:35:41.533
+The code is on your stand, but it won't
+
+00:35:41.583 --> 00:35:44.007
+be released until you press
+the "deploy" button.
+
+00:35:44.057 --> 00:35:47.350
+You can actually deploy something
+at runtime, for example,
+
+00:35:47.400 --> 00:35:50.730
+in the evening, and then
+enable the user in the morning.
+
+00:35:51.160 --> 00:35:53.490
+These are books worth reading.
+
+00:35:53.560 --> 00:35:55.550
+And Automated Release Gates are,
+
+00:35:55.600 --> 00:35:57.950
+again, about configuring your pipeline.
+
+00:35:59.140 --> 00:36:04.030
+Unfortunately, we won't be going into
+detail, but this is all about this pipe.
+
+00:36:04.080 --> 00:36:07.610
+All these components,
+the more you automate
+
+00:36:07.660 --> 00:36:11.319
+yourself, the higher the probability of…
+
+00:36:11.369 --> 00:36:16.390
+What you'll like
+about Trunk-Based Development:
+
+00:36:16.440 --> 00:36:20.410
+faster delivery of changes to production.
+
+00:36:21.160 --> 00:36:25.430
+Yes. And if I have time,
+I'll answer some questions.
+
+00:36:26.263 --> 00:36:27.980
+Are you ready to answer questions?
+
+00:36:31.500 --> 00:36:34.453
+Vitaly, are you ready to answer questions?
+
+00:36:34.503 --> 00:36:35.423
+Okay.
+
+00:36:35.960 --> 00:36:37.524
+If I manage to, I'm ready.
+
+00:36:37.574 --> 00:36:40.450
+Or you can write somewhere,
+like on Telegram.
+
+00:36:40.500 --> 00:36:43.990
+No, no, let's allocate some time
+now for answering questions.
+
+00:36:44.080 --> 00:36:48.930
+I hope for questions –
+the topic is interesting.
+
+00:36:49.220 --> 00:36:53.230
+Guys, do you have any questions?
+Raise your hand.
+
+00:36:53.280 --> 00:36:57.344
+I'll give you a microphone so that
+everyone in the audience can hear you.
+
+00:36:57.394 --> 00:37:00.374
+You boldly speak into the microphone
+and ask your question.
+
+00:37:00.460 --> 00:37:01.950
+So, any questions?
+
+00:37:04.980 --> 00:37:06.890
+Yes, I found it interesting too.
+
+00:37:06.940 --> 00:37:09.670
+People who don't nod
+probably don't understand.
+
+00:37:10.060 --> 00:37:13.810
+Okay, people who didn't nod, you…
+
+00:37:13.860 --> 00:37:16.130
+Well, Vitaly, let's ask.
+
+00:37:17.731 --> 00:37:20.257
+Have you heard about this
+methodology that Vitalik
+
+00:37:20.307 --> 00:37:22.910
+mentioned when he talked
+about this approach?
+
+00:37:23.700 --> 00:37:27.490
+If you hear something,
+don't raise your hand.
+
+00:37:30.020 --> 00:37:32.790
+Okay, I heard, and with whom
+am I talking? Thank you.
+
+00:37:32.877 --> 00:37:35.100
+We have someone who reads on Habr.
+
+00:37:35.150 --> 00:37:36.917
+Let's talk for a bit. Have you read
+
+00:37:36.967 --> 00:37:39.190
+anything on Habr?
+What did you read on Habr?
+
+00:37:48.040 --> 00:37:54.470
+There, after that, essentially,
+it was all about optimization.
+
+00:37:54.520 --> 00:37:59.255
+Our process became so hidden
+that we didn't have many automated tests.
+
+00:37:59.305 --> 00:38:01.970
+and we all manually checked it.
+
+00:38:02.020 --> 00:38:08.510
+At some meeting, a question
+arose about how we could
+
+00:38:08.560 --> 00:38:13.388
+reverse the process
+that was taking up so much time.
+
+00:38:13.438 --> 00:38:16.970
+reduce and whether we need more staff.
+
+00:38:17.020 --> 00:38:20.970
+The team was growing, but the process
+remained the same, yes, it works.
+
+00:38:21.020 --> 00:38:23.970
+He also, yes, efficiency
+actually decreased.
+
+00:38:24.020 --> 00:38:28.970
+20 people, but it seemed like
+only three were doing the work.
+
+00:38:29.020 --> 00:38:33.190
+And what Vitaly offers
+will precisely help increase
+
+00:38:33.240 --> 00:38:37.350
+efficiency, regardless
+of the number of employees.
+
+00:38:37.800 --> 00:38:40.410
+Okay, so, are you ready
+with your questions?
+
+00:38:41.440 --> 00:38:45.170
+Then I will also ask those
+who nodded in agreement.
+
+00:38:45.640 --> 00:38:47.630
+Okay, I see you nodded.
+
+00:38:47.940 --> 00:38:51.930
+Do you actually use such
+an approach or tool?
+
+00:38:52.680 --> 00:38:53.790
+Why did you nod?
+
+00:38:55.700 --> 00:38:58.910
+Good morning everyone, including you.
+
+00:38:59.020 --> 00:39:03.690
+We're currently testing
+several systems at work,
+
+00:39:03.740 --> 00:39:09.550
+and we need to evaluate them
+as part of our workflow.
+
+00:39:10.160 --> 00:39:14.370
+And there are exactly the final
+moments, when this channel/this
+
+00:39:14.420 --> 00:39:18.324
+Dart release is happening
+because we have a final user.
+
+00:39:18.374 --> 00:39:21.470
+We have an internal one
+because we are a large team,
+
+00:39:21.520 --> 00:39:25.410
+and in one way or another, one system
+affects the operation of others.
+
+00:39:27.320 --> 00:39:33.650
+I just caught a few moments where
+you were mentioning that you offer
+
+00:39:33.700 --> 00:39:40.070
+this "trampoline" method in practice.
+I apologize for missing it initially.
+
+00:39:41.120 --> 00:39:45.050
+And we use this "trampoline"
+method for CI/CD specifically,
+
+00:39:45.100 --> 00:39:49.770
+so that the system continues to work
+without interruption. I made some changes
+
+00:39:49.820 --> 00:39:54.990
+and deployed them, which effectively fixed
+everything that was previously broken.
+
+00:39:55.580 --> 00:39:58.350
+As if a sign of agreement, "Yes, Yakin?"
+
+00:40:01.960 --> 00:40:07.170
+Yes, there is. If no one has any
+questions, perhaps someone would like
+
+00:40:07.220 --> 00:40:12.572
+to share their experience and comments,
+if they have already worked on this topic.
+
+00:40:12.622 --> 00:40:17.850
+there, series, yes, I think so or no,
+actually, I don't think so, so.
+
+00:40:19.500 --> 00:40:24.650
+Okay, now I'm going to go talk
+to a guy who just happened to come
+
+00:40:24.700 --> 00:40:29.530
+over here from a Dats.Team t-shirt;
+I think his name is Arsen.
+
+00:40:29.837 --> 00:40:30.948
+Yes, my name is Arsen.
+
+00:40:30.998 --> 00:40:33.759
+But in reality, there's one
+thing about feature flags.
+
+00:40:33.809 --> 00:40:37.041
+I also had the thought during
+the story that there was a speech,
+
+00:40:37.091 --> 00:40:40.071
+and we need to check all
+the combinations of feature flags.
+
+00:40:40.300 --> 00:40:43.710
+It seemed to me that the question
+was inappropriate:
+
+00:40:43.760 --> 00:40:46.759
+if we are using feature flags,
+they should be atomic.
+
+00:40:46.809 --> 00:40:50.410
+simple, which should not affect
+
+00:40:50.460 --> 00:40:54.270
+other execution paths of the program.
+
+00:40:54.540 --> 00:40:58.190
+Therefore, it seems that checking
+a feature flag should involve
+
+00:40:58.240 --> 00:41:01.970
+some small logic between its
+enabled and disabled states.
+
+00:41:02.020 --> 00:41:05.890
+And, of course, if enabling
+one feature flag affects
+
+00:41:05.940 --> 00:41:09.746
+some aspect related
+to other feature flags, then…
+
+00:41:09.796 --> 00:41:13.079
+It is worth reconsidering the approach
+to creating feature flags.
+
+00:41:13.129 --> 00:41:16.390
+They should be atomic and independent.
+
+00:41:17.096 --> 00:41:19.318
+Therefore, this thought
+came up when we were
+
+00:41:19.368 --> 00:41:22.050
+discussing checking
+combinations of feature flags.
+
+00:41:22.100 --> 00:41:24.450
+This approach should not exist at all.
+
+00:41:25.438 --> 00:41:26.358
+Thank you.
+
+00:41:27.040 --> 00:41:28.610
+Great, thank you, Artem.
+
+00:41:30.605 --> 00:41:32.575
+Vitalik, is there anything else to add?
+
+00:41:34.142 --> 00:41:35.062
+Yes.
+
+00:41:36.800 --> 00:41:41.790
+You know, I'll answer right
+away that if this is translated
+
+00:41:41.840 --> 00:41:47.559
+into the topic we were discussing…
+
+00:41:47.609 --> 00:41:51.490
+You literally said that you
+should conduct development
+
+00:41:51.540 --> 00:41:55.530
+in such a way that your
+branches never intersect.
+
+00:41:56.404 --> 00:41:58.778
+I have a question right
+away, is this possible?
+
+00:41:58.960 --> 00:42:03.630
+I think that's not the case. Therefore,
+the features could definitely interact
+
+00:42:03.680 --> 00:42:08.730
+with each other in certain places,
+affecting and influencing one another.
+
+00:42:08.900 --> 00:42:13.930
+Therefore, I would say that this is a very
+
+00:42:13.980 --> 00:42:18.418
+insightful observation,
+and if it were true…
+
+00:42:18.468 --> 00:42:22.550
+It would really have been possible
+to stick only to the feature
+
+00:42:22.600 --> 00:42:25.990
+branch paradigm, and your branches
+would never intersect,
+
+00:42:26.040 --> 00:42:28.640
+and you would never have merge conflicts.
+
+00:42:28.690 --> 00:42:31.550
+and you wouldn't even listen
+to my presentation.
+
+00:42:35.500 --> 00:42:39.050
+Great. Vitalik, thank
+you very much for coming
+
+00:42:39.100 --> 00:42:44.090
+and giving the presentation,
+despite all the circumstances.
+
+00:42:44.380 --> 00:42:46.270
+I suggest we applaud Vitalik.
+
+00:42:48.740 --> 00:42:51.050
+Do you hear me? Thank you.
+
+00:42:51.880 --> 00:42:53.130
+I hear you. I see.
+
+00:42:53.680 --> 00:42:55.896
+Ah, and as you see, yes, that's right.
+
+00:42:55.946 --> 00:42:57.839
+Great. Excellent topic.
+
+00:42:57.889 --> 00:43:00.527
+Thank you. We are saying goodbye.
+
+00:43:00.577 --> 00:43:04.092
+Well, I hope to see you soon.
+
+00:43:04.142 --> 00:43:05.070
+Goodbye.
+
+00:43:05.500 --> 00:43:07.248
+And now we are…
+
+00:43:07.298 --> 00:43:08.218
+Thank you.
+

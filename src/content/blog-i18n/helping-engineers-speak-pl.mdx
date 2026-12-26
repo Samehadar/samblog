@@ -21,7 +21,7 @@ Chciałem tego spróbować z inżynierami. Programiści i testerzy od dawna spie
 
 ## Ivan i projekt od zera
 
-Ivan podaje przykład, który można usłyszeć w [nagraniu debaty](/pl/blog/talk-testing-tbd/#inne-wystąpienia-tego-dnia) (**07:03**). Wystarczy użyć narzędzia, które rejestruje czynności użytkownika, żeby stworzyć automatyczny scenariusz testowy bez napisania choćby jednej linijki kodu. Czy to wystarczy, żeby nazwać się programistą?
+Ivan podaje przykład, który można usłyszeć w [nagraniu debaty](#bishkek-developers-testers-battle) (**07:03**). Wystarczy użyć narzędzia, które rejestruje czynności użytkownika, żeby stworzyć automatyczny scenariusz testowy bez napisania choćby jednej linijki kodu. Czy to wystarczy, żeby nazwać się programistą?
 
 Testerzy odwracają pytanie. Doświadczony programista też potrafi całymi tygodniami nie pisać kodu, a mimo to robić dla zespołu coś bardzo pożytecznego. Czy na ten czas przestaje być programistą?
 
@@ -29,17 +29,77 @@ Ivan proponuje inne kryterium (**14:25**). Kto choć raz stworzył projekt od ze
 
 Dwie minuty później obie strony już wspólnie analizują wykres (**16:54**). W obu grupach znaleźli się ludzie, którzy zakładali projekty od zera. Bardzo lubię ten moment. Ivan mógł przygotować argument. To, co się z nim stanie dwie minuty później, zależało od tego, kto tego wieczoru przyszedł na spotkanie.
 
+<div id="bishkek-developers-testers-battle">
+  <TalkVideo slug="bishkek-developers-testers-battle" title="Ivan Samoylov i uczestnicy debaty. Czy tester automatyzujący jest programistą?" subtitles="en" preload="none" />
+</div>
+
+Nagranie jest po rosyjsku. Domyślnie włączone są napisy angielskie. W menu odtwarzacza można wybrać napisy rosyjskie lub je wyłączyć.
+
+<details>
+<summary>Rozdziały nagrania</summary>
+
+- **00:36** — Wybór tematu debaty
+- **01:12** — Zespół testerów
+- **01:50** — Ivan i Arsen reprezentują programistów
+- **02:29** — Jak publiczność może wziąć udział
+- **03:36** — Kto jest na sali
+- **04:30** — Arsen rozpoczyna dyskusję o umiejętnościach technicznych
+- **05:30** — Jak kibicować swojej drużynie
+- **07:03** — Ivan o automatyzacji bez pisania kodu
+- **07:37** — Odpowiedź testerów
+- **08:11** — Publiczność wymienia potrzebne umiejętności
+- **13:49** — W czym obie strony zgadzają się w kwestii przeglądu kodu
+- **14:25** — Kto tworzył projekt od zera
+- **15:30** — Weryfikacja hipotezy z publicznością
+- **16:54** — Omówienie odpowiedzi publiczności
+- **18:23** — Ile o DevOps powinien wiedzieć inżynier?
+- **22:29** — Kto pisze testy jednostkowe i integracyjne?
+- **25:01** — Głosowanie nad głównym pytaniem
+- **28:51** — Jak współpracują programiści i testerzy
+- **30:30** — Dina o spotkaniach i społecznościach w firmie
+- **31:36** — Koniec debaty i prezentacja badania przez Dinę
+- **35:05** — Wyniki badania
+- **46:12** — Zakończenie spotkania
+
+</details>
+
 ## Dmitry i migający ekran
 
 Nieco ponad cztery miesiące wcześniej, 27 maja, zorganizowałem w Dats.Team [pierwszy meetup Java Guild](/pl/blog/talk-jvm-guild-meetup/). Zachęcałem inżynierów z mojego zespołu do wystąpień i pomagałem im przygotować materiały. Ivan opowiadał wtedy o tym, kto przejmie testowanie, kiedy tester pójdzie na urlop. Jako drugi wystąpił Dmitry Rudopysov. Na przykładzie kalkulatora walut pokazał, jak przejść od Stream API w Javie do Fluxa.
 
-W Biszkeku Dmitry wystąpił zaraz po mnie. Na [nagraniu jego prezentacji](/pl/blog/talk-testing-tbd/#inne-wystąpienia-tego-dnia) (**01:38**) nawiązuje do mojej uwagi, że dobrze byłoby pisać testy integracyjne. W tym momencie ekran zaczyna migać. Pojawia się komunikat, że za chwilę wracamy.
+W Biszkeku Dmitry wystąpił zaraz po mnie. Na [nagraniu jego prezentacji](#bishkek-java-integration-tests) (**01:38**) nawiązuje do mojej uwagi, że dobrze byłoby pisać testy integracyjne. W tym momencie ekran zaczyna migać. Pojawia się komunikat, że za chwilę wracamy.
 
 Zanim udaje się rozwiązać problem ze sprzętem, Dmitry opowiada o tym, co dla mnie najciekawsze. Wyjaśnia (**02:06**), skąd wziął się temat wystąpienia. Na czacie naszej Java Guild toczyła się dyskusja o tym, dlaczego tak trudno przygotować obiekty do testu. Z tej rozmowy powstała prezentacja o infrastrukturze testów integracyjnych w Javie.
 
 Chwilę później (**03:57**) Dina opowiada publiczności, że to ode mnie zaczęła się historia społeczności, a Dmitry jest już jednym z jej stałych prelegentów. Kiedy zakładałem gildię, zależało mi, żeby każdy miał do kogo się zwrócić z pytaniem, które pojawiło się w pracy. Teraz jedno z tych pytań zainteresowało ludzi w innym mieście.
 
 Gdy ekran wreszcie zadziałał, Dmitry pokazał, ile powiązań może mieć pojedynczy obiekt w prawdziwej aplikacji. A potem na slajdzie został użytkownik, który ma imię, nazwisko i kota. Na tak małym modelu łatwo pokazać, jak przygotować dane i jak wskazać człowiekowi dokładnie to pole, przez które test się nie powiódł.
+
+<div id="bishkek-java-integration-tests">
+  <TalkVideo slug="bishkek-java-integration-tests" title="Dmitry Rudopysov. Infrastruktura testów integracyjnych w Javie" subtitles="en" preload="none" />
+</div>
+
+<details>
+<summary>Rozdziały nagrania</summary>
+
+- **00:38** — Dina przedstawia Dmitry’ego
+- **01:36** — Pytanie z poprzedniego wystąpienia
+- **02:00** — Jak pytanie z czatu Java Guild stało się tematem wystąpienia
+- **03:25** — Po co firmom wewnętrzne społeczności
+- **03:53** — Dina o roli Witalisa i wystąpieniach Dmitry’ego
+- **06:38** — Jak uczestnicy prowadzą społeczności w pracy
+- **09:30** — Od czego zacząć test integracyjny
+- **10:20** — Uruchamianie bazy danych w Dockerze
+- **13:47** — Od złożonego schematu do prostego modelu
+- **14:03** — Użytkownik ma imię, nazwisko i kota
+- **17:44** — Dane testowe w formacie JSON
+- **18:59** — Porównanie wyniku oczekiwanego z rzeczywistym
+- **21:27** — Co mówi komunikat o błędzie
+- **22:04** — Pytania z sali
+- **23:27** — Narzędzia zespołu do automatyzacji testów
+- **27:55** — Przerwa przed debatą
+
+</details>
 
 ## Nikita i przerwa między dwiema linijkami kodu
 

@@ -16,6 +16,8 @@ export const SITE = {
 
 // Talk recordings that are on the media host; TalkVideo renders nothing for any other slug.
 export const publishedTalkVideos: string[] = [
+  "bishkek-java-integration-tests",
+  "bishkek-developers-testers-battle",
   "merge-2025-observability",
   "first-datstalk",
   "talk-cop-aeilus",
@@ -28,6 +30,8 @@ export const publishedTalkVideos: string[] = [
 
 // Seconds, rounded down. The player does not preload metadata, so it takes the length from here.
 export const talkVideoDurations: Record<string, number> = {
+  "bishkek-java-integration-tests": 1690,
+  "bishkek-developers-testers-battle": 2894,
   "merge-2025-observability": 2060,
   "first-datstalk": 4991,
   "talk-cop-aeilus": 3864,

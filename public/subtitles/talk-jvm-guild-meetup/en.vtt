@@ -1,0 +1,3064 @@
+WEBVTT
+
+00:01:17.670 --> 00:01:21.485
+Great! Hi, everyone!
+
+00:01:21.535 --> 00:01:27.430
+There are many people in the office today.
+
+00:01:27.480 --> 00:01:34.033
+Let's applaud louder so that the viewers
+of the broadcast can hear us.
+
+00:01:34.083 --> 00:01:39.450
+There are so many of us here.
+
+00:01:39.500 --> 00:01:46.350
+Today we have a special meetup.
+
+00:01:47.061 --> 00:01:50.799
+It was prepared by our Java community.
+
+00:01:50.849 --> 00:01:55.670
+We are gradually moving
+on to more complex topics.
+
+00:01:55.720 --> 00:02:01.336
+At some point,
+we will have a very complex meetup.
+
+00:02:01.386 --> 00:02:07.429
+No one will come. But today is great,
+there are so many people!
+
+00:02:07.479 --> 00:02:14.130
+Our first speaker today is Ivan Samoylov.
+
+00:02:14.180 --> 00:02:20.510
+Come on up, Ivan!
+He’s a Java developer at Dats.Team.
+
+00:02:21.280 --> 00:02:24.410
+He will himself tell us what
+his presentation is about.
+
+00:02:27.522 --> 00:02:28.442
+Thank you.
+
+00:02:30.000 --> 00:02:31.990
+Okay. Back.
+
+00:02:35.749 --> 00:02:38.123
+I will talk about the T-shaped
+skills practice.
+
+00:02:39.338 --> 00:02:40.257
+Okay.
+
+00:02:41.880 --> 00:02:44.210
+Hello everyone again.
+
+00:02:44.307 --> 00:02:45.570
+I’m Ivan Samoylov.
+
+00:02:45.620 --> 00:02:51.770
+I’m a Java developer. I’ll be talking
+about the T-shaped approach.
+
+00:02:53.357 --> 00:02:56.387
+Let's start by saying that this
+is primarily a topic related
+
+00:02:56.437 --> 00:02:59.304
+to soft skills, and it involves
+a fairly simple idea,
+
+00:02:59.354 --> 00:03:02.334
+but perhaps one that isn't
+immediately obvious to everyone.
+
+00:03:02.980 --> 00:03:07.470
+And let's move on to the next
+slide right away.
+
+00:03:14.600 --> 00:03:18.530
+First, I would like
+to find out who is familiar
+
+00:03:18.580 --> 00:03:23.275
+with the T-shaped skills practice.
+Please raise your hands.
+
+00:03:23.325 --> 00:03:25.547
+so that I could at least
+get a general idea.
+
+00:03:26.780 --> 00:03:29.690
+Well, yes, pretty much as I expected.
+
+00:03:30.120 --> 00:03:35.450
+Let's start by saying that the topic
+of this concept actually emerged quite
+
+00:03:35.500 --> 00:03:40.670
+a while ago, with the first mentions
+appearing as early as around 1991.
+
+00:03:41.620 --> 00:03:44.110
+The idea originated initially
+
+00:03:44.160 --> 00:03:47.550
+in the international design company iDeo.
+
+00:03:48.460 --> 00:03:53.030
+And they used it to hire
+developers to describe
+
+00:03:53.080 --> 00:03:58.010
+the skills that a candidate
+should possess.
+
+00:03:58.140 --> 00:04:02.230
+Initially, this was more
+of a story about recruitment.
+
+00:04:02.460 --> 00:04:08.390
+And first, it probably makes sense
+to talk about the role of specialists like
+
+00:04:08.440 --> 00:04:14.510
+iShape specialists and generalists (or
+those who are also called generalists).
+
+00:04:14.560 --> 00:04:19.370
+As you can see on the slide,
+the "T-Shape":
+
+00:04:19.420 --> 00:04:25.072
+the vertical line indicates the depth
+of a specialist's expertise.
+
+00:04:25.122 --> 00:04:31.610
+Which has specialized expertise
+in a specific area and is also deep.
+
+00:04:32.120 --> 00:04:36.570
+A generalist is a specialist with a broad
+range of knowledge: a person who
+
+00:04:36.620 --> 00:04:42.070
+combines knowledge in related fields but
+does not specialize in any one of them.
+
+00:04:42.210 --> 00:04:44.786
+And, as you can guess,
+a specialist with a T-shaped
+
+00:04:44.836 --> 00:04:46.755
+skill set could create the next slide.
+
+00:04:48.400 --> 00:04:51.070
+This combination of deep
+
+00:04:51.120 --> 00:04:55.130
+expertise and broad competence.
+
+00:04:56.498 --> 00:04:59.276
+A T-shaped specialist combines
+these skills themselves.
+
+00:04:59.326 --> 00:05:01.670
+A generalist with deep
+
+00:05:01.720 --> 00:05:05.850
+expertise in a specific field.
+
+00:05:06.980 --> 00:05:08.010
+Next slide.
+
+00:05:08.148 --> 00:05:11.027
+Sometimes, articles about the Java
+Guild feature an image
+
+00:05:11.077 --> 00:05:14.208
+of a "T-shaped person": a figure
+in the shape of the letter T.
+
+00:05:14.258 --> 00:05:16.531
+In reality, this isn't
+very clear or obvious.
+
+00:05:16.581 --> 00:05:18.753
+The "thorn" should
+be understood literally.
+
+00:05:18.803 --> 00:05:21.390
+There's this particular mark, you know.
+
+00:05:21.440 --> 00:05:25.810
+This literally means
+that it implies what is meant.
+
+00:05:25.925 --> 00:05:27.794
+Let's move on to the next slide then.
+
+00:05:28.980 --> 00:05:32.310
+Often, a good, clear
+slide that effectively
+
+00:05:32.360 --> 00:05:36.290
+demonstrates the main topic
+is particularly helpful.
+
+00:05:36.720 --> 00:05:39.310
+Here, using the example
+of a T-shaped engineer,
+
+00:05:39.360 --> 00:05:41.900
+it can be seen that a tester
+is such a specialist.
+
+00:05:41.950 --> 00:05:45.930
+Someone with deep expertise
+in vertical testing
+
+00:05:45.980 --> 00:05:49.564
+and a broad understanding
+of related areas.
+
+00:05:49.614 --> 00:05:52.998
+Includes analytics, programming,
+web design, and related fields.
+
+00:05:53.140 --> 00:05:58.190
+Perhaps we can move on to the next slide.
+
+00:05:58.420 --> 00:06:03.950
+And that's where all
+the variations come into play.
+
+00:06:05.120 --> 00:06:07.870
+Typically, when describing
+T-Shaped specialists,
+
+00:06:07.920 --> 00:06:10.450
+they are contrasted
+with I-Shaped specialists.
+
+00:06:10.939 --> 00:06:13.161
+This makes it easier
+and clearer to compare.
+
+00:06:13.211 --> 00:06:16.230
+A specialist with a narrow focus,
+
+00:06:16.280 --> 00:06:20.710
+who specializes in only one specific area.
+
+00:06:20.760 --> 00:06:24.130
+At the same time, he has some vague,
+
+00:06:24.180 --> 00:06:27.530
+perhaps even rudimentary,
+understanding of related fields.
+
+00:06:27.640 --> 00:06:31.370
+On the one hand, this is good:
+with a team of specialists
+
+00:06:31.420 --> 00:06:35.010
+with a T-shaped skillset,
+roles are clearly defined.
+
+00:06:35.880 --> 00:06:40.550
+Okay. Each person will be responsible
+for their specific area of work,
+
+00:06:40.600 --> 00:06:44.887
+and over time, people will become
+even more specialized experts.
+
+00:06:44.937 --> 00:06:48.321
+Overall, it's pretty good,
+but there are definitely some drawbacks.
+
+00:06:48.534 --> 00:06:52.120
+Less flexibility compared to a T-shaped
+structure and less independence
+
+00:06:52.170 --> 00:06:55.291
+of the team, which will consist
+only of iShape specialists.
+
+00:06:55.341 --> 00:07:00.450
+Because specialists working
+in a T-shaped structure
+
+00:07:00.500 --> 00:07:05.655
+need managers who establish
+workflows and assign tasks.
+
+00:07:05.705 --> 00:07:07.110
+resolve conflicts
+
+00:07:07.180 --> 00:07:10.910
+The T-shaped concept is relevant
+for teams consisting of Java
+
+00:07:10.960 --> 00:07:15.450
+specialists and is best suited
+for the Waterfall methodology.
+
+00:07:16.400 --> 00:07:20.070
+If a product exists in a dynamic
+market environment where things
+
+00:07:20.120 --> 00:07:25.000
+are constantly changing, Agile
+methodologies are typically used.
+
+00:07:25.050 --> 00:07:28.888
+Flexible methodologies are better suited
+for flexible, T-shaped specialists.
+
+00:07:30.380 --> 00:07:35.070
+As for T-shaped specialists,
+these are people who combine a broad
+
+00:07:35.120 --> 00:07:40.830
+general knowledge with in-depth
+expertise in one specific area.
+
+00:07:42.100 --> 00:07:45.690
+And if you want to give an example,
+even one that's unrelated
+
+00:07:45.740 --> 00:07:49.542
+to development, for instance,
+you could say that a bus driver…
+
+00:07:49.592 --> 00:07:53.210
+He can perform the functions
+of a mechanic or controller,
+
+00:07:53.260 --> 00:07:56.210
+but this is not his main specialization.
+
+00:07:57.800 --> 00:07:59.490
+Okay, next slide.
+
+00:08:00.456 --> 00:08:03.941
+Let's discuss the pros and cons
+of shape-based approaches in general.
+
+00:08:04.540 --> 00:08:08.130
+Obviously, this is primarily
+due to flexibility.
+
+00:08:08.180 --> 00:08:12.310
+This leads to faster delivery
+times and reduced downtime.
+
+00:08:12.840 --> 00:08:19.590
+The T-shaped approach also gives
+teams a higher bus factor.
+
+00:08:20.160 --> 00:08:21.910
+Everyone knows where it is.
+
+00:08:23.740 --> 00:08:26.710
+High. If it hits one person,
+then everyone is affected.
+
+00:08:26.780 --> 00:08:30.150
+A high bus factor means the team can keep
+
+00:08:30.200 --> 00:08:33.330
+working when a team member is away.
+
+00:08:36.143 --> 00:08:37.062
+Okay.
+
+00:08:39.320 --> 00:08:46.170
+Let's talk more about the disadvantages.
+
+00:08:48.369 --> 00:08:50.793
+In reality, it's impossible
+for there to be only
+
+00:08:50.843 --> 00:08:53.070
+advantages and no disadvantages at all.
+
+00:08:53.560 --> 00:08:57.350
+Obviously, the main drawback
+is that this approach doesn't work
+
+00:08:57.400 --> 00:09:01.844
+for everyone – not just projects
+and teams, but also individual people.
+
+00:09:01.894 --> 00:09:03.611
+Not everyone wants to be T-shaped.
+
+00:09:03.980 --> 00:09:07.690
+And even without these "tyshe,"
+people still remain good
+
+00:09:07.740 --> 00:09:12.270
+and competent specialists; this doesn't
+mean they are bad specialists.
+
+00:09:13.108 --> 00:09:16.694
+And it's obvious that this will be more
+expensive, whether for the team
+
+00:09:16.744 --> 00:09:20.890
+or for the company; such
+specialists probably cost more.
+
+00:09:20.940 --> 00:09:25.390
+And here, I also have a quote
+from Viktor Bolshakov's
+
+00:09:25.440 --> 00:09:29.490
+book specifically
+about narrow specialization.
+
+00:09:30.281 --> 00:09:34.119
+It allows for the implementation of more
+complex projects, and this approach
+
+00:09:34.169 --> 00:09:37.704
+is more expensive, but it is perfectly
+justified for complex projects.
+
+00:09:37.754 --> 00:09:41.694
+In order for a narrow specialization
+not to seem unnecessary, it is important.
+
+00:09:42.120 --> 00:09:46.410
+The section on managing
+competencies also discusses the pros
+
+00:09:46.460 --> 00:09:50.790
+and cons of combining roles,
+with all details provided.
+
+00:09:52.820 --> 00:09:54.722
+What else can be said?
+
+00:09:54.772 --> 00:10:00.950
+Probably, the main advantage of the
+T-Shape approach is that it provides
+
+00:10:01.000 --> 00:10:06.150
+opportunities for employees
+to develop and grow themselves.
+
+00:10:06.200 --> 00:10:10.990
+In general, people can work on the
+project in whatever way they enjoy
+
+00:10:11.040 --> 00:10:16.270
+and that benefits the product
+or project, so everyone wins.
+
+00:10:16.973 --> 00:10:20.761
+I believe that this is one of the main
+advantages of the T-shaped approach.
+
+00:10:20.811 --> 00:10:22.629
+And let's move on to the next slide.
+
+00:10:22.820 --> 00:10:29.030
+Yes, we have a very interesting name.
+
+00:10:29.080 --> 00:10:31.750
+People, individuals, various skills.
+
+00:10:31.800 --> 00:10:35.730
+Many people have a similar reaction
+when they first encounter these terms.
+
+00:10:36.660 --> 00:10:39.470
+When this term is discussed,
+including in various
+
+00:10:39.520 --> 00:10:42.750
+online publications,
+it's often not mentioned
+
+00:10:42.800 --> 00:10:46.002
+at all that there might
+be further developments.
+
+00:10:46.052 --> 00:10:48.174
+That's all there is to it. And the market,
+
+00:10:48.224 --> 00:10:50.550
+of course, isn't standing still either.
+
+00:10:50.600 --> 00:10:53.090
+The concept I mentioned at the beginning
+
+00:10:53.140 --> 00:10:55.684
+originated long ago
+and continues to develop.
+
+00:10:55.734 --> 00:10:58.361
+And, in principle,
+we can move on to the next slide.
+
+00:10:58.708 --> 00:11:01.183
+There have been quite
+a few different variations,
+
+00:11:01.233 --> 00:11:03.304
+such as M-shaped, X-shaped, and T-shaped.
+
+00:11:03.354 --> 00:11:08.990
+In fact, everything is there, but delving
+into T-Shaped skills is pointless.
+
+00:11:09.380 --> 00:11:11.572
+We can move directly to the next slide.
+
+00:11:11.622 --> 00:11:13.867
+It's enough to figure out at the beginning
+
+00:11:13.917 --> 00:11:15.886
+who a "P-Shape" specialist actually is.
+
+00:11:15.936 --> 00:11:17.873
+This clearly demonstrates it.
+
+00:11:17.923 --> 00:11:23.670
+Here, it's clearly laid out
+and obvious that this is essentially
+
+00:11:23.720 --> 00:11:29.243
+a combination of two
+specialized areas of expertise.
+
+00:11:29.293 --> 00:11:34.955
+and a broad, truly comprehensive outlook
+if you continue to look at this…
+
+00:11:35.005 --> 00:11:37.690
+"Shape, or whatever it's called here,
+
+00:11:37.740 --> 00:11:41.286
+is already much more complex
+than those in-depth analyses."
+
+00:11:41.336 --> 00:11:46.150
+Exactly: a computer-shaped object.
+Sometimes it is also called
+
+00:11:46.200 --> 00:11:50.708
+"a person-brush,"
+but the essence remains the same.
+
+00:11:50.758 --> 00:11:55.805
+Basically, you're
+developing specific skills.
+
+00:11:55.855 --> 00:12:00.690
+"If a related principle
+is mainly used here, for example,
+
+00:12:00.740 --> 00:12:06.460
+a specialist writes about it, we can cite
+an example, such as a frontend developer."
+
+00:12:06.510 --> 00:12:10.970
+Who is working in design or is an analyst
+
+00:12:11.020 --> 00:12:13.966
+who can work in the backend.
+
+00:12:14.016 --> 00:12:16.340
+The most common example
+for a P-shaped pattern
+
+00:12:16.390 --> 00:12:19.336
+is probably the full-stack developer role.
+
+00:12:19.386 --> 00:12:23.426
+Obvious examples with two competencies
+(front-back) do not need to be explained.
+
+00:12:23.560 --> 00:12:29.564
+A good example for a P-Shape
+specialist is an SDET.
+
+00:12:29.614 --> 00:12:32.291
+I don't know, maybe
+they appeared relatively recently
+
+00:12:32.341 --> 00:12:35.068
+on the Russian market,
+at least that's my impression.
+
+00:12:35.118 --> 00:12:37.896
+This is a Software Development
+Engineering Test (SDET).
+
+00:12:37.946 --> 00:12:40.710
+This is a specialization that emerged
+
+00:12:40.760 --> 00:12:44.941
+from combining the roles
+of developer and tester.
+
+00:12:44.991 --> 00:12:48.325
+This is not just an automation tool,
+but a full-fledged developer.
+
+00:12:48.720 --> 00:12:51.990
+This is a very clear
+example of a P-shaped curve.
+
+00:12:53.760 --> 00:12:56.450
+Okay, and probably
+the next slide is there.
+
+00:12:58.600 --> 00:13:01.390
+Yes, let's talk about the
+development of related roles.
+
+00:13:02.440 --> 00:13:09.290
+We are actually approaching the question
+of how T-Shaped and P-Shaped skills
+
+00:13:15.113 --> 00:13:17.487
+but they also sometimes
+provide the opportunity
+
+00:13:17.537 --> 00:13:19.510
+to switch to these roles if necessary.
+
+00:13:20.360 --> 00:13:25.150
+I can give a personal example here.
+
+00:13:25.200 --> 00:13:30.290
+I also repeatedly developed
+and transitioned into related areas
+
+00:13:30.340 --> 00:13:35.890
+of expertise when it was necessary for
+the team, and also because I wanted to.
+
+00:13:36.600 --> 00:13:42.630
+Let's probably give another
+optimal example here,
+
+00:13:42.680 --> 00:13:48.492
+one that also comes from my personal
+experience from my previous job.
+
+00:13:48.542 --> 00:13:52.410
+This is exactly what I mean when
+talking about developing related skills.
+
+00:13:54.660 --> 00:14:00.916
+This is what, for example, manual
+testers can do if they want to.
+
+00:14:00.966 --> 00:14:04.310
+For example, they can develop
+in the direction of development
+
+00:14:04.360 --> 00:14:08.230
+and become fully-fledged automation
+specialists – a classic example.
+
+00:14:09.960 --> 00:14:13.130
+The key point is that this
+approach is only beneficial
+
+00:14:13.180 --> 00:14:15.770
+when there is a need
+for it within the team.
+
+00:14:16.220 --> 00:14:19.670
+He didn't just go there and suddenly
+decide to learn something;
+
+00:14:19.720 --> 00:14:23.150
+it was also beneficial
+for him and his team.
+
+00:14:23.200 --> 00:14:24.930
+So, here's the meaning.
+
+00:14:25.240 --> 00:14:29.170
+Let's move on to the next slide
+and discuss where to start.
+
+00:14:29.683 --> 00:14:31.501
+This is about me – a separate arrow.
+
+00:14:32.240 --> 00:14:34.930
+Obviously, it is necessary
+to first determine
+
+00:14:34.980 --> 00:14:37.733
+which direction to focus on and develop.
+
+00:14:37.783 --> 00:14:41.520
+This should be obvious – something
+that is deeply meaningful or important.
+
+00:14:42.781 --> 00:14:46.266
+This may not be a particularly funny
+specialization, but nonetheless.
+
+00:14:47.220 --> 00:14:51.950
+That’s a simplified plan.
+Each person has their own.
+
+00:14:52.000 --> 00:14:57.170
+Next slide, please.
+It’s pretty self-explanatory.
+
+00:14:58.360 --> 00:15:01.846
+There are shapes like I-Shape,
+F-T-Shape, P-Shape, and so on.
+
+00:15:01.896 --> 00:15:05.785
+Maybe there was a hidden message here,
+but I'm not sure if anyone noticed it.
+
+00:15:06.040 --> 00:15:10.870
+Here's a pretty straightforward
+plan that I found
+
+00:15:10.920 --> 00:15:16.470
+online, put together by CTO developers.
+
+00:15:16.920 --> 00:15:18.230
+It's quite simple.
+
+00:15:18.920 --> 00:15:22.670
+However, for clarity,
+there is another slide that is similar,
+
+00:15:22.720 --> 00:15:26.370
+and can be considered
+a roadmap specifically for QA.
+
+00:15:30.780 --> 00:15:31.730
+Next slide.
+
+00:15:33.840 --> 00:15:35.909
+It's also quite straightforward here.
+
+00:15:35.959 --> 00:15:39.610
+Initially, there's a focus
+on using styrofoam, but later,
+
+00:15:39.660 --> 00:15:43.317
+the developer's skills
+develop through automation.
+
+00:15:43.367 --> 00:15:48.530
+Further down at the P level, it could be
+SD, or it could also involve a community
+
+00:15:48.580 --> 00:15:53.150
+or team leader using their leadership
+skills as a separate competency.
+
+00:15:53.200 --> 00:15:56.670
+In fact, there isn't
+a strict rule like that.
+
+00:15:57.760 --> 00:15:59.490
+The essence, I think, is clear.
+
+00:16:01.240 --> 00:16:02.910
+Let's move on to the next slide.
+
+00:16:05.920 --> 00:16:08.290
+Yes, here is, in principle, for…
+
+00:16:11.320 --> 00:16:15.370
+Although, I probably will add
+to the previous statement that,
+
+00:16:15.420 --> 00:16:18.770
+in order to develop
+a broad range of knowledge
+
+00:16:18.820 --> 00:16:21.847
+and become a true specialist
+with a T-shaped skill set…
+
+00:16:21.897 --> 00:16:25.870
+If you only have a very
+specific skill set,
+
+00:16:25.920 --> 00:16:29.270
+the best option is still
+to work in a team.
+
+00:16:29.700 --> 00:16:32.530
+Ideally, it would be a more
+flexible approach,
+
+00:16:32.580 --> 00:16:35.250
+rather than a traditional
+waterfall methodology.
+
+00:16:35.300 --> 00:16:40.130
+To enable someone to be assigned
+tasks that are related to each other.
+
+00:16:41.320 --> 00:16:44.150
+A personal example from a previous job:
+
+00:16:44.200 --> 00:16:47.697
+the team was formed on an as-needed basis.
+
+00:16:47.747 --> 00:16:49.667
+Analysts have started testing.
+
+00:16:49.717 --> 00:16:53.555
+For example, there was only one tester
+on the project during their vacation.
+
+00:16:53.605 --> 00:16:58.310
+Analysts could have supported it through
+their related skills in testing.
+
+00:16:58.760 --> 00:17:02.210
+Similarly, testers would
+connect to development
+
+00:17:02.260 --> 00:17:06.090
+and assist as needed, writing both unit
+
+00:17:06.140 --> 00:17:10.898
+and integration tests
+for the front-end and back-end.
+
+00:17:10.948 --> 00:17:13.510
+For example, developers
+sometimes connected
+
+00:17:13.560 --> 00:17:16.850
+to analytics and would
+create some descriptions.
+
+00:17:16.940 --> 00:17:20.470
+This approach allows one to passively
+develop this T-shaped skill;
+
+00:17:20.520 --> 00:17:23.830
+I would even say that it's
+a passive way to do so.
+
+00:17:23.980 --> 00:17:26.770
+And then, in order to develop a more
+
+00:17:26.820 --> 00:17:29.279
+specific second specialization,
+
+00:17:29.329 --> 00:17:35.860
+Next slide: we will create
+a team skills map.
+
+00:17:35.910 --> 00:17:38.132
+It is also known as Star Map.
+
+00:17:38.640 --> 00:17:43.510
+In essence, it is compiled by the entire
+team and allows them to determine,
+
+00:17:43.560 --> 00:17:48.114
+in the first place, what
+needs the team actually has.
+
+00:17:48.164 --> 00:17:50.990
+And in which areas would
+people like to develop
+
+00:17:51.040 --> 00:17:53.530
+their expertise, where
+there is a shortage of it?
+
+00:17:53.580 --> 00:17:55.589
+By the way, the next slide.
+
+00:17:55.639 --> 00:17:58.990
+There is also another
+example of a star chart,
+
+00:17:59.040 --> 00:18:01.431
+but in a slightly different format.
+
+00:18:01.481 --> 00:18:08.150
+There, the names are listed vertically,
+but it makes absolutely no difference.
+
+00:18:08.640 --> 00:18:13.510
+It is also worth noting
+that this takes into account
+
+00:18:13.560 --> 00:18:18.810
+the possibility of one
+person teaching another.
+
+00:18:18.900 --> 00:18:23.790
+If experts are willing to teach,
+they place a special symbol.
+
+00:18:25.000 --> 00:18:27.106
+By the way, in Viktor Bolshakov's book,
+
+00:18:27.156 --> 00:18:29.985
+there was also something
+about competency maps, I think.
+
+00:18:30.480 --> 00:18:34.230
+There, perhaps, wasn't much
+detail, but if you want,
+
+00:18:34.280 --> 00:18:37.270
+you can also find it and read about it.
+
+00:18:37.320 --> 00:18:39.870
+Probably the next slide.
+
+00:18:41.120 --> 00:18:43.350
+It would be appropriate to then implement
+
+00:18:43.400 --> 00:18:45.930
+individual career paths for employees.
+
+00:18:46.040 --> 00:18:48.470
+Okay, let's move
+on to the topic of mentoring.
+
+00:18:49.520 --> 00:18:55.527
+It's important here: when developing
+related skills, first find a mentor.
+
+00:18:55.577 --> 00:19:00.990
+a mentor in this field who can advise you.
+
+00:19:01.600 --> 00:19:05.230
+Instead of a mentor, it could
+be some kind of community or group.
+
+00:19:05.380 --> 00:19:07.934
+The next slide.
+By the way, we have these too.
+
+00:19:07.984 --> 00:19:10.055
+Here comes another minute of advertising.
+
+00:19:10.105 --> 00:19:13.438
+The links are working. We already
+have three practice communities.
+
+00:19:13.488 --> 00:19:16.506
+You can simply put this back
+at the end of the slide.
+
+00:19:16.556 --> 00:19:21.050
+In general, a mentor
+or a community can help anyone choose
+
+00:19:21.100 --> 00:19:25.534
+the right direction for developing
+this specialization.
+
+00:19:25.584 --> 00:19:27.943
+…suggest some best practices.
+
+00:19:27.993 --> 00:19:30.265
+In other words, without
+this, there's no way.
+
+00:19:30.315 --> 00:19:33.130
+Yes, in principle, probably…
+
+00:19:37.040 --> 00:19:40.510
+Yes, that's pretty much
+
+00:19:40.560 --> 00:19:44.150
+everything I wanted to say.
+
+00:19:45.581 --> 00:19:47.247
+Please advance to the next slide.
+
+00:19:48.560 --> 00:19:52.390
+Here, a moment of motivation –
+this is what I was talking about.
+
+00:19:52.480 --> 00:19:57.030
+Yes, I can say that I motivate
+everyone to develop related
+
+00:19:57.080 --> 00:20:01.095
+narrow specializations there,
+to write about it by experts.
+
+00:20:01.145 --> 00:20:06.410
+People become "clean-up" specialists
+because it is beneficial for the project,
+
+00:20:06.460 --> 00:20:10.130
+the product, the company,
+and future development.
+
+00:20:10.760 --> 00:20:16.161
+Of course, we shouldn't
+forget that we also need…
+
+00:20:16.211 --> 00:20:19.690
+A well-structured development
+process, in general,
+
+00:20:19.740 --> 00:20:23.270
+would not make much sense,
+but that's a different story.
+
+00:20:24.070 --> 00:20:27.100
+Perhaps a slide about Kanevsky
+should have been placed here.
+
+00:20:27.580 --> 00:20:31.550
+That's all. We can now
+display the last slide.
+
+00:20:31.600 --> 00:20:36.810
+There, it says that we will
+discuss certain issues.
+
+00:20:36.860 --> 00:20:41.150
+And I might even steal
+the next speaker's section:
+
+00:20:41.200 --> 00:20:45.090
+do you have any questions,
+suggestions, or complaints?
+
+00:20:46.077 --> 00:20:46.997
+Okay, ask away.
+
+00:20:54.000 --> 00:20:58.670
+Question: Many who develop
+these skills and calculations
+
+00:20:58.720 --> 00:21:03.410
+are very afraid that they will lose
+their core competencies.
+
+00:21:04.400 --> 00:21:07.670
+As if I were a Java developer,
+
+00:21:07.720 --> 00:21:11.985
+then I studied all the locks, what locks.
+
+00:21:12.035 --> 00:21:16.010
+I have thoroughly studied
+the topic and, as if I had stopped
+
+00:21:16.060 --> 00:21:19.810
+being a Java developer,
+I realized this within myself.
+
+00:21:20.900 --> 00:21:24.350
+People often fear developing
+other skills and try to make
+
+00:21:24.400 --> 00:21:28.107
+this iShape boring, which
+leads to a negative perception.
+
+00:21:28.157 --> 00:21:31.653
+as if it were somehow related
+to their income or something else.
+
+00:21:31.703 --> 00:21:33.470
+What do you think about this topic?
+
+00:21:33.520 --> 00:21:36.500
+How justified or unjustified
+are these concerns in general?
+
+00:21:36.550 --> 00:21:39.770
+I think there's a risk
+involved, because it's
+
+00:21:39.820 --> 00:21:42.510
+probably not possible
+to develop this indefinitely.
+
+00:21:42.560 --> 00:21:46.670
+However, I still want to say
+that based on my personal experience,
+
+00:21:46.720 --> 00:21:50.732
+I don't see any significant risks
+in these two or three areas.
+
+00:21:50.782 --> 00:21:53.308
+And in addition to that,
+at the previous location,
+
+00:21:53.358 --> 00:21:56.450
+this was even encouraged
+by senior management.
+
+00:21:56.540 --> 00:22:01.290
+Initially, when I came for the interview,
+I stated that I was developing
+
+00:22:01.340 --> 00:22:05.070
+my skills as a developer, although
+I ended up working as an analyst.
+
+00:22:05.360 --> 00:22:10.290
+And I was told, "You're welcome,"
+please, we actually encourage this.
+
+00:22:10.700 --> 00:22:13.750
+In each team, no one
+was forced to do anything,
+
+00:22:13.800 --> 00:22:16.695
+but people still developed and improved.
+
+00:22:16.745 --> 00:22:19.977
+No one lost a key skill –
+it was simply interesting.
+
+00:22:20.027 --> 00:22:23.361
+Here, the issue ultimately boils
+down to the question of interest.
+
+00:22:23.411 --> 00:22:28.970
+If you focus on a very narrow
+specialization for three years,
+
+00:22:29.020 --> 00:22:32.431
+you will eventually lose interest in it.
+
+00:22:32.481 --> 00:22:35.270
+You can definitely lose it,
+and it probably
+
+00:22:35.320 --> 00:22:37.810
+needs to be maintained at a certain level.
+
+00:22:37.860 --> 00:22:42.210
+However, we still see
+the emergence of new technologies,
+
+00:22:42.260 --> 00:22:45.213
+and we need to keep up
+with the latest developments.
+
+00:22:45.263 --> 00:22:51.130
+Probably, yes, it's more complicated, but
+not ideal. This is the entire methodology,
+
+00:22:51.180 --> 00:22:57.041
+and I'm saying this right now when
+we were discussing the pros and cons.
+
+00:22:57.091 --> 00:23:00.410
+answered the question or did it sound
+
+00:23:00.460 --> 00:23:04.350
+vague/unclear, there are still questions.
+
+00:23:04.452 --> 00:23:07.532
+Did I understand correctly
+that this is a universal approach?
+
+00:23:07.582 --> 00:23:10.790
+So, it can also be used
+not just in development?
+
+00:23:10.940 --> 00:23:16.010
+Yes, initially, Java Guild emerged
+in the field of development
+
+00:23:16.060 --> 00:23:20.569
+and recruitment, but now
+it can be applied everywhere.
+
+00:23:20.619 --> 00:23:24.777
+I gave an example that was
+not related to development.
+
+00:23:24.827 --> 00:23:27.350
+but there might
+be an inappropriate example
+
+00:23:27.400 --> 00:23:29.834
+there with a driver, in general, yes.
+
+00:23:29.884 --> 00:23:33.770
+Why not? It can be used in any field.
+
+00:23:36.067 --> 00:23:37.380
+Is there another question?
+
+00:23:37.430 --> 00:23:41.350
+Yes, I have a question.
+The website showed an increase
+
+00:23:41.400 --> 00:23:44.770
+in the number of polygons
+and career advancement.
+
+00:23:44.920 --> 00:23:45.970
+Is this correlated?
+
+00:23:48.408 --> 00:23:50.074
+Career advancement in Java Guild?
+
+00:23:50.124 --> 00:23:52.670
+Yes, from the SPA all the way through.
+
+00:23:52.889 --> 00:23:55.868
+Ah, well, no, it doesn't
+necessarily have to be correlated.
+
+00:23:55.918 --> 00:23:59.570
+I just gave an example
+of a development roadmap,
+
+00:23:59.620 --> 00:24:03.690
+and I added that, at the end,
+it could be like this.
+
+00:24:03.740 --> 00:24:06.910
+But, as I mentioned, yes, this community
+
+00:24:06.960 --> 00:24:10.422
+could actually be at the level of P-shape.
+
+00:24:10.472 --> 00:24:12.492
+Why did I specify this particular thing?
+
+00:24:12.542 --> 00:24:15.522
+This isn't because growth
+is just about increasing numbers;
+
+00:24:15.572 --> 00:24:18.400
+rather, leadership is something
+I believe is a separate,
+
+00:24:18.450 --> 00:24:20.723
+specialized skill
+that needs to be developed.
+
+00:24:20.773 --> 00:24:26.910
+She can be here as M,
+for example, or as P.
+
+00:24:26.960 --> 00:24:32.610
+I believe that this is more likely
+a development of related skills,
+
+00:24:32.660 --> 00:24:38.203
+and it primarily contributes
+to career advancement opportunities.
+
+00:24:38.253 --> 00:24:41.839
+That's how I would say it: there isn't
+necessarily a direct connection.
+
+00:24:44.755 --> 00:24:45.866
+Any further questions?
+
+00:24:46.000 --> 00:24:50.090
+[Inaudible]
+
+00:24:53.400 --> 00:24:55.930
+Competencies? Competency map.
+
+00:24:56.432 --> 00:25:00.371
+In general, by the way, in fact, a person
+can actually assess this themselves.
+
+00:25:00.421 --> 00:25:04.390
+It would be better if someone
+reviewed the assessment:
+
+00:25:04.440 --> 00:25:09.070
+in practice, we created
+such diagrams in Confluence.
+
+00:25:09.180 --> 00:25:13.710
+Each of them spent about a week
+or two acquiring certain skills.
+
+00:25:13.760 --> 00:25:20.387
+The main thing is to specify areas
+of development for clarity of goals.
+
+00:25:20.437 --> 00:25:24.050
+It will become clear where to send
+the team and what their needs are.
+
+00:25:24.740 --> 00:25:30.630
+A team lead or community lead
+
+00:25:30.680 --> 00:25:35.955
+can confirm those assessments.
+
+00:25:36.005 --> 00:25:37.773
+Perhaps they should be adjusted.
+
+00:25:38.240 --> 00:25:40.110
+If such concerns exist.
+
+00:25:40.160 --> 00:25:44.485
+However, these are not particularly
+serious assessments.
+
+00:25:44.535 --> 00:25:47.515
+Here is a large scale,
+and the next slide has a scale that,
+
+00:25:47.565 --> 00:25:49.730
+as far as I can see, is just like this.
+
+00:25:50.820 --> 00:25:53.130
+We lack the skills.
+
+00:25:54.682 --> 00:25:56.045
+It's easy to make mistakes.
+
+00:25:58.720 --> 00:25:59.870
+Any further questions?
+
+00:26:05.140 --> 00:26:06.830
+Thank you all for your attention.
+
+00:26:14.020 --> 00:26:18.790
+Excellent presentation. I understood
+from this presentation that I am probably
+
+00:26:18.840 --> 00:26:24.070
+a very versatile person because I realized
+that I can do and achieve a lot.
+
+00:26:24.120 --> 00:26:26.430
+And the T-shape can be applied not only
+
+00:26:26.480 --> 00:26:29.570
+in software development,
+but also in education.
+
+00:26:30.740 --> 00:26:33.810
+There is medicine there.
+And in general, it's everywhere.
+
+00:26:34.160 --> 00:26:38.590
+And I also realized that there is a book
+that contains answers to all questions.
+
+00:26:38.900 --> 00:26:40.470
+The book by Viktor Bolshakov!
+
+00:26:42.220 --> 00:26:44.410
+Here's a completely unrelated report.
+
+00:26:45.636 --> 00:26:48.061
+I just finished a course
+on being a team leader.
+
+00:26:48.500 --> 00:26:52.750
+The answers to all questions
+can be found in Viktor Bolshakov's book.
+
+00:26:54.120 --> 00:26:57.536
+Great, when team leaders
+recommend useful books.
+
+00:26:57.586 --> 00:27:00.566
+The topic of "T-Shape" seems
+unrelated to the previous one,
+
+00:27:00.616 --> 00:27:03.192
+but it's also mentioned
+in Victor Bolshakov's book.
+
+00:27:03.242 --> 00:27:06.726
+I can hardly imagine what will happen
+when you write another book.
+
+00:27:06.776 --> 00:27:10.890
+everything, maybe read two books
+and be whoever you want to be.
+
+00:27:10.940 --> 00:27:16.110
+Please welcome our next speaker,
+
+00:27:16.160 --> 00:27:22.419
+Dmitry Rudopysov. Come on up, Dmitry!
+
+00:27:22.469 --> 00:27:28.610
+developer, but not a team leader.
+
+00:27:28.660 --> 00:27:30.270
+Not yet.
+
+00:27:30.320 --> 00:27:33.650
+Yes, today we have a ratio
+of team leaders to developers
+
+00:27:33.700 --> 00:27:36.703
+that favors team leaders.
+This is usually the case.
+
+00:27:36.753 --> 00:27:40.590
+A rare visitor to our office
+today is a developer.
+
+00:27:40.640 --> 00:27:46.090
+Tell us more, I need
+
+00:27:46.140 --> 00:27:52.990
+a little more information.
+
+00:27:53.348 --> 00:27:56.010
+cables.
+
+00:28:05.880 --> 00:28:09.850
+I haven't told anyone
+yet that there's probably
+
+00:28:09.900 --> 00:28:13.924
+a remote control somewhere;
+I should try clicking on it.
+
+00:28:13.974 --> 00:28:17.370
+I think everything
+
+00:28:17.420 --> 00:28:21.510
+will work perfectly now.
+
+00:28:21.560 --> 00:28:27.790
+Now, I'll tell you everything,
+
+00:28:27.840 --> 00:28:34.590
+just give me a moment, guys.
+
+00:28:34.640 --> 00:28:40.310
+I'm starting with this first,
+
+00:28:40.360 --> 00:28:46.910
+and then at the end, thank you very much.
+
+00:28:46.960 --> 00:28:50.470
+Hi, everyone! I’m Dmitry Rudopysov.
+
+00:28:50.520 --> 00:28:57.290
+And not just reports,
+but also from streams to Flux.
+
+00:28:57.340 --> 00:29:01.830
+This isn't about training;
+it's more like a "kick-start"
+
+00:29:01.880 --> 00:29:06.788
+to introduce some technology,
+because it seems…
+
+00:29:06.838 --> 00:29:10.770
+At least, I didn't quite
+understand the core concept:
+
+00:29:10.820 --> 00:29:16.083
+were we talking about reactive
+programming, Flux, and the Stream API?
+
+00:29:16.133 --> 00:29:19.584
+What I think about this,
+hopefully it will be useful.
+
+00:29:19.634 --> 00:29:24.010
+And, by the way, how many
+Java developers are there?
+
+00:29:24.060 --> 00:29:28.463
+What's the approximate number
+of people who work with Java?
+
+00:29:28.513 --> 00:29:34.781
+Who of you knows what
+streaming is and what
+
+00:29:34.831 --> 00:29:41.681
+What is Flux and there are a few
+excellent examples,
+
+00:29:41.800 --> 00:29:47.862
+well, let's start
+with a little introduction.
+
+00:29:47.912 --> 00:29:53.664
+let's talk about streams,
+we all really love them.
+
+00:29:53.714 --> 00:29:59.070
+There's life with and without streaming.
+
+00:29:59.120 --> 00:30:05.828
+I'm interested in programming
+languages, when…
+
+00:30:05.878 --> 00:30:09.970
+They say there's some kind
+of language, maybe Swift or C#,
+
+00:30:10.020 --> 00:30:14.075
+but I need to find out first what
+the situation is with streaming.
+
+00:30:14.125 --> 00:30:20.550
+I’ll say right away if there’s
+
+00:30:20.600 --> 00:30:27.282
+anything similar. What’s the advantage?
+
+00:30:27.332 --> 00:30:32.210
+For example, code from the book "Modern
+
+00:30:32.260 --> 00:30:36.930
+Java" (Java 8+): lambda expressions.
+
+00:30:36.980 --> 00:30:41.193
+If you haven't read it, I recommend it.
+
+00:30:41.243 --> 00:30:46.090
+Basically, based on the comments,
+
+00:30:46.140 --> 00:30:51.333
+we want to get a collection
+of low-calorie dishes.
+
+00:30:51.383 --> 00:30:56.450
+You can choose all low-calorie dishes.
+To do this, you need to go through
+
+00:30:56.500 --> 00:31:02.166
+the entire collection, find the second
+row, and presumably select them.
+
+00:31:02.216 --> 00:31:07.470
+All dishes with fewer than 400
+calories were selected,
+
+00:31:07.520 --> 00:31:12.930
+and another collection
+of low-calorie dishes was added.
+
+00:31:13.620 --> 00:31:16.890
+Then they were sorted in order, and then
+
+00:31:16.940 --> 00:31:21.010
+the final result should
+be a list of names.
+
+00:31:21.140 --> 00:31:24.490
+There might also be a salad,
+soup, and so on.
+
+00:31:25.020 --> 00:31:27.886
+Okay, we'll run through
+the collections three times.
+
+00:31:27.936 --> 00:31:31.350
+We have another garbage variable.
+
+00:31:31.540 --> 00:31:35.810
+Here is the name of the low-color dishes.
+
+00:31:36.577 --> 00:31:37.497
+Okay.
+
+00:31:38.280 --> 00:31:43.850
+This looks strange: why does it look
+strange because these loops are part
+
+00:31:43.900 --> 00:31:49.284
+of the computer language, people usually
+don't say that. Please use "timings."
+
+00:31:49.334 --> 00:31:54.790
+From the collection of dishes
+with less than 400 calories,
+
+00:31:54.840 --> 00:32:01.690
+this question is solved by the Stream
+API, which appeared in Java 8 here.
+
+00:32:01.932 --> 00:32:08.522
+as we can see, it's quite simple,
+we have a menu and we filter.
+
+00:32:08.572 --> 00:32:13.630
+It's amazing how a filter
+can differentiate between filters.
+
+00:32:13.680 --> 00:32:20.395
+Please, leave the ones with less
+than 300 calories, and then sort by type.
+
+00:32:20.445 --> 00:32:24.870
+We sorted them, put them in order,
+
+00:32:24.920 --> 00:32:28.453
+and then extract
+the names of these dishes.
+
+00:32:28.503 --> 00:32:32.330
+I'm watching TV, even though
+I have the same thing written
+
+00:32:32.380 --> 00:32:36.270
+here and I don't believe it's
+possible, that you see it too.
+
+00:32:36.320 --> 00:32:40.690
+so we collect everything
+in a collection, and in the end,
+
+00:32:40.740 --> 00:32:45.210
+we add it all to the collection.
+This is code, and its advantage
+
+00:32:45.260 --> 00:32:49.228
+is that it's declarative; we don't
+have to tell it how to do something.
+
+00:32:49.278 --> 00:32:53.730
+To do this: show the business
+
+00:32:53.780 --> 00:32:57.958
+analyst's code if it exists.
+
+00:32:58.008 --> 00:33:00.690
+I heard that in some teams,
+
+00:33:00.740 --> 00:33:04.271
+they sometimes understand
+and are readable.
+
+00:33:04.321 --> 00:33:07.570
+We're watching a stream
+and we're saying that we use
+
+00:33:07.620 --> 00:33:11.459
+the Stream Filter library.
+Everything is clear, varieties.
+
+00:33:11.509 --> 00:33:16.070
+everything is clear, plus or minus,
+English language allows writing
+
+00:33:16.120 --> 00:33:20.610
+code much more transparently.
+Let's compare all of this again.
+
+00:33:20.691 --> 00:33:23.923
+There are some shenanigans going
+on there, we're running around.
+
+00:33:23.973 --> 00:33:25.084
+Are some of them okay?
+
+00:33:27.480 --> 00:33:30.890
+Yes, it's possible to do
+everything in one loop.
+
+00:33:30.940 --> 00:33:35.660
+However, I would say that what
+is a good method in Java?
+
+00:33:35.710 --> 00:33:37.376
+Looks compact – one line.
+
+00:33:37.426 --> 00:33:39.699
+Something like this:
+it's a one-liner method.
+
+00:33:39.749 --> 00:33:46.170
+We can do it in one way, and I think
+that if we write it in a single line,
+
+00:33:46.220 --> 00:33:51.389
+like this, in one loop,
+then it will not be as readable.
+
+00:33:51.439 --> 00:33:53.690
+It's really in a declarative style.
+
+00:33:55.907 --> 00:33:56.827
+Okay.
+
+00:33:58.880 --> 00:34:01.570
+Let's take a look at some code.
+
+00:34:03.900 --> 00:34:06.490
+My presentation on mental
+health law is over.
+
+00:34:07.440 --> 00:34:10.190
+I'm not very keen on that.
+
+00:34:11.970 --> 00:34:14.748
+Codices. Probably, you can't
+see them very well, right?
+
+00:34:14.798 --> 00:34:16.970
+Now I'll try to do more.
+
+00:34:17.840 --> 00:34:20.910
+Yes, there is a presentation mode here.
+
+00:34:21.940 --> 00:34:24.810
+Whoa. Okay, just a second, guys.
+
+00:34:25.347 --> 00:34:27.468
+I wouldn't have lost my phone if I had it.
+
+00:34:28.480 --> 00:34:30.290
+Replacing a screen is expensive.
+
+00:34:33.120 --> 00:34:35.230
+Let's assume we have a data stream.
+
+00:34:36.880 --> 00:34:42.330
+Something is happening.
+We are taking some numbers from 1 to 1000.
+
+00:34:44.320 --> 00:34:50.830
+We get some random ones, we get
+a random number, this is a replacement
+
+00:34:50.880 --> 00:34:57.215
+for a regular forum, and I wrote here,
+predicting the currency exchange club.
+
+00:34:57.265 --> 00:35:02.850
+In the name "Currency
+Calculator," there is complex
+
+00:35:02.900 --> 00:35:08.483
+heuristic logic: data comes in, and we…
+
+00:35:08.533 --> 00:35:13.630
+What would that be in some currency,
+
+00:35:13.680 --> 00:35:18.170
+perhaps randomly, such as USD,
+
+00:35:18.220 --> 00:35:22.370
+EUR, or Japanese yen/franc?
+
+00:35:22.620 --> 00:35:24.110
+I relied on Frank.
+
+00:35:25.960 --> 00:35:29.110
+Don't buy Franks for $120.
+
+00:35:38.160 --> 00:35:44.250
+Historically, this happened after,
+but it wasn't the main factor.
+
+00:35:44.580 --> 00:35:47.350
+I was asked to give a talk.
+
+00:35:47.520 --> 00:35:50.410
+I offered to cover Java streams and Flux.
+
+00:35:51.080 --> 00:35:53.050
+Exchange rates were rising.
+
+00:35:53.100 --> 00:35:54.887
+What else could I talk about?
+
+00:35:54.937 --> 00:35:57.261
+What else interests us
+besides exchange rates?
+
+00:35:57.830 --> 00:35:59.143
+I check it periodically.
+
+00:35:59.193 --> 00:36:01.730
+By the way, sometimes I feel a bit unwell.
+
+00:36:02.360 --> 00:36:04.230
+Okay, let's not talk about it.
+
+00:36:05.945 --> 00:36:07.915
+The next report will be in this format.
+
+00:36:08.160 --> 00:36:10.890
+Let's do something, maybe we can start.
+
+00:36:10.983 --> 00:36:12.801
+Let's examine the working mechanism.
+
+00:36:12.920 --> 00:36:17.570
+So, I have these requests
+here, as you can see.
+
+00:36:17.780 --> 00:36:20.490
+They requested it, they asked for it.
+
+00:36:20.540 --> 00:36:23.743
+Two random numbers are given,
+and they are multiplied together.
+
+00:36:23.793 --> 00:36:25.611
+And here we see such an application.
+
+00:36:25.661 --> 00:36:29.550
+We, thousands of us, probably won't wait
+long; it will take a very long time.
+
+00:36:29.600 --> 00:36:33.050
+I put a delay of 1 second in there using
+
+00:36:33.100 --> 00:36:38.050
+my cool method
+so that it would be more visible.
+
+00:36:38.160 --> 00:36:39.650
+Here’s the code.
+
+00:36:40.040 --> 00:36:42.930
+So, it's basically random-random and slip.
+
+00:36:43.060 --> 00:36:45.770
+What does sleep do? It pauses the thread
+
+00:36:45.820 --> 00:36:48.650
+for 1,000 milliseconds. That’s one second.
+
+00:36:49.940 --> 00:36:56.770
+Oh, okay, just a second,
+let me find the calculator,
+
+00:36:56.820 --> 00:37:01.130
+no, where is my app, it's here.
+
+00:37:02.740 --> 00:37:04.090
+Oh, great.
+
+00:37:06.220 --> 00:37:12.670
+Streams work a little differently.
+Say you have a collection.
+
+00:37:13.220 --> 00:37:18.850
+The collection can be used with functions.
+
+00:37:19.389 --> 00:37:22.268
+For example, you can use map,
+sort the data and so on.
+
+00:37:22.318 --> 00:37:23.675
+What we have already seen.
+
+00:37:23.725 --> 00:37:29.690
+But what if you don't know
+what will be coming in?
+
+00:37:30.340 --> 00:37:35.012
+Let's say I enjoy writing
+in a declarative style, but I don't have…
+
+00:37:35.062 --> 00:37:39.630
+For example, the input
+data can be a sample
+
+00:37:39.680 --> 00:37:43.890
+from a database, a file, or user input.
+
+00:37:43.940 --> 00:37:48.130
+And here, a similar structure
+called Flux is used.
+
+00:37:48.180 --> 00:37:53.310
+I see it as an extension of the idea
+behind CompletableFuture.
+
+00:37:53.360 --> 00:37:56.170
+Our demo class, CurrencyCalculator,
+
+00:37:56.220 --> 00:37:59.890
+has a method called getRatesFlux.
+
+00:37:59.940 --> 00:38:03.490
+Let's test it and see what it can do.
+
+00:38:06.120 --> 00:38:09.930
+Our currency calculator, getRatesFlux.
+
+00:38:11.140 --> 00:38:17.530
+What’s the API like?
+It’s very similar to the Stream API.
+
+00:38:17.800 --> 00:38:20.470
+The same methods, like map and filter.
+
+00:38:21.200 --> 00:38:25.970
+If you know how to use streams,
+you’ll have no trouble with Flux.
+
+00:38:30.080 --> 00:38:32.270
+Let’s subscribe to the result.
+
+00:38:32.903 --> 00:38:34.822
+Let's take an example with WebSockets.
+
+00:38:36.120 --> 00:38:41.070
+Copy, paste. We don’t
+
+00:38:41.120 --> 00:38:46.090
+need this anymore.
+
+00:38:46.140 --> 00:38:49.927
+Great, let’s run it!
+
+00:38:49.977 --> 00:38:53.590
+Something’s missing.
+
+00:38:53.640 --> 00:39:00.490
+Nobody’s put anything into this Flux.
+
+00:39:00.550 --> 00:39:04.490
+Remember how we don’t know
+
+00:39:04.540 --> 00:39:10.090
+what the input will be?
+
+00:39:10.140 --> 00:39:14.262
+Let’s feed it some data.
+
+00:39:14.312 --> 00:39:18.350
+Let's copy this code for clarity:
+
+00:39:18.400 --> 00:39:22.390
+the getRates method
+
+00:39:22.440 --> 00:39:28.170
+in the currency calculator.
+
+00:39:28.220 --> 00:39:32.950
+What does this method do?
+
+00:39:33.000 --> 00:39:37.090
+Let’s look inside.
+
+00:39:37.140 --> 00:39:42.027
+Here’s the sink. One second.
+
+00:39:42.077 --> 00:39:48.470
+Think of it as the input to Flux.
+
+00:39:48.520 --> 00:39:54.530
+We put our request into the sink.
+
+00:39:54.800 --> 00:39:57.430
+tryEmitNext. Let’s run it.
+
+00:39:57.549 --> 00:39:58.963
+Let’s see how it works.
+
+00:40:01.767 --> 00:40:02.688
+[Hums]
+
+00:40:05.000 --> 00:40:06.890
+It's not working at all. Why?
+
+00:40:11.660 --> 00:40:14.950
+Right, we need forEach here.
+
+00:40:19.900 --> 00:40:23.970
+Who knows when a stream
+
+00:40:24.020 --> 00:40:27.130
+starts processing data?
+
+00:40:28.000 --> 00:40:29.970
+Let's break this down in more detail.
+
+00:40:32.040 --> 00:40:36.870
+Yes, we have it all here,
+this is what we are declaring will happen.
+
+00:40:37.140 --> 00:40:40.650
+Here, the terminal operation
+toList starts the processing.
+
+00:40:40.876 --> 00:40:43.503
+If we return everything as it was,
+
+00:40:43.553 --> 00:40:45.950
+there will be absolutely no change.
+
+00:40:46.500 --> 00:40:51.630
+It’s the same with forEach.
+That terminal operation kicks things off.
+
+00:40:52.660 --> 00:40:57.290
+What about Flux? It’s much the same.
+
+00:40:57.340 --> 00:41:03.130
+Our Flux uses flatMap to call a service
+
+00:41:03.180 --> 00:41:05.450
+that requests exchange rates.
+
+00:41:07.120 --> 00:41:13.070
+And there, there's also some kind
+of multiplication happening, that's all.
+
+00:41:13.860 --> 00:41:17.390
+Nothing happens until
+we subscribe to the results.
+
+00:41:17.920 --> 00:41:22.410
+We also need a terminal
+operation to receive that data.
+
+00:41:23.100 --> 00:41:26.230
+Let’s use subscribe.
+There are other options too.
+
+00:41:26.520 --> 00:41:31.390
+Many of you have seen this.
+You use WebClient
+
+00:41:31.440 --> 00:41:36.190
+in a newer version of Spring
+and it returns a Mono.
+
+00:41:36.483 --> 00:41:37.998
+And you wonder what a Mono is.
+
+00:41:38.048 --> 00:41:39.512
+Don't you want to avoid this?
+
+00:41:39.562 --> 00:41:40.630
+You can call block.
+
+00:41:43.200 --> 00:41:49.719
+On Mono the method is called block.
+Here we have a Flux.
+
+00:41:49.769 --> 00:41:55.470
+Flux has blockLast.
+We can fetch the elements we need
+
+00:41:55.520 --> 00:41:59.925
+and turn a reactive stream
+into a blocking one.
+
+00:41:59.975 --> 00:42:04.090
+I don’t think that’s a great idea.
+
+00:42:04.140 --> 00:42:10.617
+It might work as a temporary fix.
+Then it’s worth learning
+
+00:42:10.667 --> 00:42:16.410
+reactive programming
+and making full use of it.
+
+00:42:16.460 --> 00:42:21.620
+Let’s try it. This isn’t
+quite going as planned.
+
+00:42:21.670 --> 00:42:25.270
+Here come the requests.
+
+00:42:25.320 --> 00:42:30.990
+It logs them and responds.
+
+00:42:31.040 --> 00:42:35.334
+Are we getting any responses?
+
+00:42:35.384 --> 00:42:38.250
+That can’t be right.
+
+00:42:40.020 --> 00:42:42.750
+But I’ve got log.info right here.
+
+00:42:46.280 --> 00:42:48.010
+Where did they disappear to?
+
+00:42:50.358 --> 00:42:51.278
+Oh.
+
+00:42:57.182 --> 00:42:58.102
+Just a moment.
+
+00:43:02.540 --> 00:43:06.730
+Let me tell you why I called
+
+00:43:06.780 --> 00:43:11.301
+this talk “From Streams to Flux”.
+
+00:43:11.351 --> 00:43:17.790
+Live coding doesn’t
+always work on the first try.
+
+00:43:17.840 --> 00:43:22.846
+What am I trying to show you?
+
+00:43:22.896 --> 00:43:26.270
+If colleagues are interested in learning
+
+00:43:26.320 --> 00:43:30.517
+about reactive programming, take a look.
+
+00:43:30.567 --> 00:43:33.910
+There is a stream to which you can apply
+
+00:43:33.960 --> 00:43:37.448
+map – it works the same way.
+
+00:43:37.498 --> 00:43:44.348
+There’s filter too. This is a big API.
+
+00:43:45.100 --> 00:43:50.825
+Compare it with streams.
+
+00:43:50.875 --> 00:43:56.570
+Streams have just a handful of methods.
+
+00:43:56.620 --> 00:44:03.360
+Here there are lots,
+including reduce and repeat.
+
+00:44:03.410 --> 00:44:09.747
+There’s collectList too.
+To cover everything…
+
+00:44:09.797 --> 00:44:12.970
+We’d have to scroll a long way.
+
+00:44:15.460 --> 00:44:19.230
+Let’s try to get this working.
+
+00:44:19.280 --> 00:44:22.706
+We don’t need getRates here.
+
+00:44:22.756 --> 00:44:26.970
+We need requestForRate.
+
+00:44:27.020 --> 00:44:31.050
+That method emits
+
+00:44:31.100 --> 00:44:36.434
+the next request.
+
+00:44:36.484 --> 00:44:41.430
+This should work now.
+Write the code instead
+
+00:44:41.480 --> 00:44:46.051
+of copying and pasting.
+They say it helps. Look!
+
+00:44:46.101 --> 00:44:52.390
+The requests are coming through.
+We have results!
+
+00:44:52.440 --> 00:44:57.690
+You might wonder how this differs
+
+00:44:57.740 --> 00:45:03.615
+from a parallel stream.
+
+00:45:03.665 --> 00:45:08.990
+You can call parallel on a stream
+
+00:45:09.040 --> 00:45:15.478
+and just like that,
+it’s parallel. Who knows
+
+00:45:15.528 --> 00:45:22.378
+what the problem is?
+Right, a single thread pool.
+
+00:45:23.140 --> 00:45:28.489
+When we call stream.parallel(),
+
+00:45:28.539 --> 00:45:32.110
+you could use up all the threads.
+Your application
+
+00:45:32.160 --> 00:45:36.085
+might end up working
+on your parallel stream alone.
+
+00:45:36.135 --> 00:45:42.310
+I think StreamEx lets you choose
+
+00:45:42.360 --> 00:45:48.130
+which thread pool to run
+the operations in.
+
+00:45:48.180 --> 00:45:53.150
+That’s what puts me off using parallel.
+
+00:45:53.200 --> 00:45:58.290
+It makes me reluctant to try it.
+What’s happening?
+
+00:46:06.900 --> 00:46:13.750
+By default everything
+goes to the same pool.
+
+00:46:15.261 --> 00:46:19.410
+StreamEx lets you configure that.
+
+00:46:19.460 --> 00:46:24.244
+The standard Stream API doesn’t.
+
+00:46:24.294 --> 00:46:28.670
+Look, the app stopped. It made 256
+
+00:46:28.720 --> 00:46:32.730
+requests, or 255, and that was it.
+
+00:46:32.780 --> 00:46:38.251
+Strange, isn’t it?
+That’s what I thought. I said
+
+00:46:38.301 --> 00:46:42.810
+we should have a thousand requests.
+
+00:46:42.860 --> 00:46:46.530
+What happened? Let’s go over it again.
+
+00:46:46.580 --> 00:46:52.199
+We take a stream
+and feed it through a sink.
+
+00:46:52.249 --> 00:46:57.390
+We feed Flux random requests
+
+00:46:57.440 --> 00:47:01.919
+with the amount in rubles
+
+00:47:01.969 --> 00:47:07.170
+that we want to exchange. We want to make
+
+00:47:07.220 --> 00:47:11.497
+a thousand requests, but we only get 256.
+
+00:47:11.547 --> 00:47:16.190
+There’s something called backpressure.
+
+00:47:16.240 --> 00:47:22.320
+I’m not sure I’m pronouncing it right.
+
+00:47:22.370 --> 00:47:27.410
+The default limit here is 256.
+
+00:47:27.460 --> 00:47:32.533
+Looks like a power of two.
+
+00:47:32.583 --> 00:47:37.330
+We can configure
+onBackpressureBuffer here.
+
+00:47:37.380 --> 00:47:41.143
+Let’s make the buffer a little bigger.
+
+00:47:41.193 --> 00:47:45.310
+Keep that in mind when tuning
+
+00:47:45.360 --> 00:47:50.098
+your application’s performance.
+You might be
+
+00:47:50.148 --> 00:47:53.310
+feeding data into the stream too fast.
+
+00:47:57.060 --> 00:47:59.246
+Okay, and things are getting started.
+
+00:47:59.296 --> 00:48:01.266
+Requests started coming in immediately.
+
+00:48:01.316 --> 00:48:04.144
+I’m sure we’ll get past
+256 requests this time.
+
+00:48:06.260 --> 00:48:07.230
+This is a story.
+
+00:48:09.200 --> 00:48:14.890
+What happens if you throw
+an exception inside a stream’s lambda?
+
+00:48:16.260 --> 00:48:17.810
+Have you heard about this?
+
+00:48:17.900 --> 00:48:21.990
+Look, we’re past 256 and still going.
+
+00:48:23.740 --> 00:48:28.410
+You can’t throw a checked
+exception from this kind of lambda.
+
+00:48:28.460 --> 00:48:31.086
+If you throw an unchecked exception,
+
+00:48:31.136 --> 00:48:36.130
+like a NullPointerException,
+it propagates up the call stack.
+
+00:48:36.180 --> 00:48:40.764
+Who handles it? The stream or the method
+
+00:48:40.814 --> 00:48:42.210
+that runs it?
+
+00:48:42.709 --> 00:48:44.123
+That raises a few questions.
+
+00:48:44.232 --> 00:48:48.171
+As for not throwing checked exceptions,
+I suppose everyone already knows that.
+
+00:48:48.221 --> 00:48:51.810
+Here. What I found
+particularly interesting.
+
+00:48:52.480 --> 00:48:58.530
+You can specify how to handle
+exceptions in subscribe.
+
+00:48:59.340 --> 00:49:05.290
+Right here you can handle the exception
+
+00:49:05.340 --> 00:49:10.210
+and log it with log.error.
+
+00:49:13.040 --> 00:49:16.290
+The library creators have already set up
+
+00:49:16.340 --> 00:49:19.490
+a place where your exceptions
+will be logged.
+
+00:49:20.460 --> 00:49:23.410
+Isn't this great?
+I think it's just amazing.
+
+00:49:23.916 --> 00:49:26.593
+And also, what should
+be done if all this ends?
+
+00:49:26.643 --> 00:49:31.930
+At some point the Flux may finish.
+That’s when it sends an onComplete signal.
+
+00:49:32.280 --> 00:49:33.450
+Flux completed.
+
+00:49:34.203 --> 00:49:35.820
+You can say "completely".
+
+00:49:36.360 --> 00:49:38.090
+Right here, complete.
+
+00:49:38.840 --> 00:49:43.650
+Here we can say what to do on completion.
+
+00:49:43.700 --> 00:49:46.850
+We could log it, for example.
+
+00:49:49.140 --> 00:49:53.730
+No, let's just complete
+it completely, yes, great!
+
+00:49:54.560 --> 00:49:59.610
+The entire application
+logic runs sequentially:
+
+00:49:59.660 --> 00:50:05.607
+messages arrive, and functions
+are executed on them.
+
+00:50:05.657 --> 00:50:06.919
+Implement business logic.
+
+00:50:07.160 --> 00:50:09.030
+We know where the exceptions are,
+
+00:50:09.080 --> 00:50:11.923
+so we can catch them
+and handle them accordingly.
+
+00:50:11.973 --> 00:50:14.397
+Here, it is sufficient
+to use a lambda function.
+
+00:50:16.860 --> 00:50:18.710
+I almost succeeded.
+
+00:50:19.300 --> 00:50:22.470
+So, I need to write some code,
+implement some logic,
+
+00:50:22.520 --> 00:50:25.410
+decide what to do, whether
+to restart or something else.
+
+00:50:26.040 --> 00:50:28.930
+We know what to do when it's finished.
+
+00:50:28.980 --> 00:50:31.710
+I also need to write some logic here.
+
+00:50:32.760 --> 00:50:36.510
+And we do all this with a familiar API,
+
+00:50:36.560 --> 00:50:40.090
+very much like the Stream API.
+
+00:50:42.980 --> 00:50:44.730
+One second – I'll check the plan.
+
+00:50:51.140 --> 00:50:52.490
+That’s all I had planned.
+
+00:50:52.743 --> 00:50:55.521
+Another useful method is retry.
+
+00:50:56.880 --> 00:50:58.850
+What if something goes wrong?
+
+00:50:59.220 --> 00:51:05.590
+I would like Ilya Baychuk to talk
+about this and about Resilience.
+
+00:51:06.220 --> 00:51:09.950
+And it would also be good
+to shed some light on this topic.
+
+00:51:10.260 --> 00:51:14.350
+It's not as straightforward
+as that, but it still allows
+
+00:51:14.400 --> 00:51:18.530
+you to handle some exceptional
+situations and errors.
+
+00:51:21.140 --> 00:51:22.790
+Let's show the last slide.
+
+00:51:23.184 --> 00:51:25.507
+Ah, yes, yes, that's
+the most important thing.
+
+00:51:25.557 --> 00:51:27.072
+I wanted to show this project.
+
+00:51:27.122 --> 00:51:30.610
+If you don't believe that someone
+is actually using Flux
+
+00:51:30.660 --> 00:51:35.010
+with my project's handle method,
+and they are using web sockets directly.
+
+00:51:35.085 --> 00:51:37.711
+WebSockets are a non-blocking
+technology that allows
+
+00:51:37.761 --> 00:51:40.750
+messages to be sent
+and received as streams of data.
+
+00:51:41.220 --> 00:51:44.730
+Some kind of Flux has arrived.
+"do first" is a method that allows
+
+00:51:44.780 --> 00:51:49.230
+you to perform an action at the beginning,
+and it's called that.
+
+00:51:49.420 --> 00:51:53.030
+First, send an authentication message,
+
+00:51:53.080 --> 00:51:56.330
+then run plo.testex, log in, and use log.
+
+00:51:56.900 --> 00:52:01.010
+Time out allows us to throw
+an exception if we don't
+
+00:52:01.060 --> 00:52:04.710
+receive a message from the Flux
+within a certain time,
+
+00:52:04.760 --> 00:52:09.035
+and specifies what to do during the error
+and what to send as a message.
+
+00:52:09.085 --> 00:52:13.130
+In this case, it's a flat map handle
+message, and the business logic
+
+00:52:13.180 --> 00:52:17.558
+and reverse zip are handled accordingly,
+assuming that Flux is also involved.
+
+00:52:17.608 --> 00:52:22.730
+which is going in the opposite
+direction, that's exactly
+
+00:52:22.780 --> 00:52:27.834
+when it sends a message like that.
+In addition, for example
+
+00:52:27.884 --> 00:52:32.610
+Browsers support reactive
+execution. Previously,
+
+00:52:32.660 --> 00:52:38.619
+there were no non-blocking
+drivers for databases.
+
+00:52:38.669 --> 00:52:41.282
+Not so long ago, queues started to appear.
+
+00:52:41.332 --> 00:52:44.770
+The first thing that comes to mind
+regarding your non-blocking
+
+00:52:44.820 --> 00:52:47.958
+reactive approach is whether
+you have some kind of pipe.
+
+00:52:48.008 --> 00:52:51.890
+I think this concept
+is very well-suited for you,
+
+00:52:51.940 --> 00:52:55.701
+and I'm sure it will be very helpful.
+
+00:52:55.751 --> 00:52:57.850
+And all the kids.
+
+00:53:02.220 --> 00:53:03.810
+Questions or suggestions?
+
+00:53:04.477 --> 00:53:06.042
+A question about back-for-sure.
+
+00:53:06.092 --> 00:53:10.630
+I still haven't understood:
+do I need to think about this constantly?
+
+00:53:10.680 --> 00:53:15.210
+I'll buy a thousand, but he
+offers me for under 156 thousand.
+
+00:53:15.920 --> 00:53:18.710
+Look, here you are… Yes, you have…
+
+00:53:18.760 --> 00:53:21.030
+This all seems like some kind of…
+
+00:53:21.080 --> 00:53:22.570
+Or onto the conveyor belt.
+
+00:53:22.800 --> 00:53:25.210
+Your conveyor has a capacity.
+
+00:53:25.260 --> 00:53:27.670
+By default, it is set to 256 messages.
+
+00:53:27.900 --> 00:53:32.210
+Let's say you have some kind
+of web interface, and messages
+
+00:53:32.260 --> 00:53:37.410
+from the web store are also being
+sent to it via the same interface.
+
+00:53:38.040 --> 00:53:42.290
+They, here's 256 – this is
+probably the default buffer.
+
+00:53:42.760 --> 00:53:44.824
+And what if a thousand people come?
+
+00:53:44.874 --> 00:53:46.793
+Maybe you should think about this.
+
+00:53:47.020 --> 00:53:49.910
+And they must be processed in time.
+
+00:53:49.960 --> 00:53:53.910
+It's not just that you're
+limited to 256 messages.
+
+00:53:53.960 --> 00:53:56.410
+If messages are not being processed
+
+00:53:56.460 --> 00:53:59.950
+and therefore do not reach
+their destination.
+
+00:54:00.280 --> 00:54:02.810
+They accumulate what
+is called "backpressure,"
+
+00:54:02.860 --> 00:54:06.050
+and they accumulate because
+everything starts at once.
+
+00:54:06.100 --> 00:54:10.890
+I tried it out, and then I went to see
+how to use this kind of cheat here.
+
+00:54:10.940 --> 00:54:14.847
+I was mainly just demonstrating
+how it works.
+
+00:54:14.897 --> 00:54:17.450
+If I send all the messages at once,
+
+00:54:17.500 --> 00:54:20.206
+he'll see that there are many
+and will block me.
+
+00:54:20.256 --> 00:54:26.630
+There are other strategies
+for managing this,
+
+00:54:26.680 --> 00:54:32.483
+but they are not covered
+in this presentation.
+
+00:54:32.533 --> 00:54:39.150
+Yes, web socket clients have default
+
+00:54:39.200 --> 00:54:45.203
+limitations on message length.
+
+00:54:45.253 --> 00:54:48.957
+We encountered some
+kilobytes during our project.
+
+00:54:49.007 --> 00:54:54.412
+A message arrives: "The item
+has arrived." This is an action.
+
+00:54:54.462 --> 00:54:58.250
+"It just didn't fit in your storage space.
+So you start increasing it,
+
+00:54:58.300 --> 00:55:02.160
+like, let's make it a megabyte,
+and then live with that."
+
+00:55:02.210 --> 00:55:06.638
+then let's say 5, then 10,
+this is already called dad.
+
+00:55:06.688 --> 00:55:11.290
+In practice, it is impossible
+to guarantee that the data
+
+00:55:11.340 --> 00:55:15.794
+provider will correctly send
+messages without a contract.
+
+00:55:15.844 --> 00:55:19.682
+If you haven't agreed on something,
+and this is all happening in such a way…
+
+00:55:19.732 --> 00:55:23.470
+Eventually, I will have to find out
+about this and do something about it.
+
+00:55:23.520 --> 00:55:30.370
+I also make and use
+
+00:55:30.700 --> 00:55:37.135
+various load balancers.
+
+00:55:37.185 --> 00:55:42.490
+You start horizontally.
+
+00:55:42.540 --> 00:55:46.890
+Scalability. This means that all issues
+are clearly defined and understood,
+
+00:55:46.940 --> 00:55:52.530
+and they are resolved in a way
+that anticipates future questions.
+
+00:55:53.000 --> 00:55:59.230
+What to do if some data
+
+00:55:59.280 --> 00:56:04.476
+could not be retrieved
+
+00:56:04.526 --> 00:56:10.030
+save, and the rest
+
+00:56:10.080 --> 00:56:16.930
+can be processed further?
+
+00:56:17.040 --> 00:56:21.250
+You can find methods
+like "do on error" there,
+
+00:56:21.300 --> 00:56:26.816
+as well as information about donors
+and their completion status, etc.
+
+00:56:26.866 --> 00:56:31.370
+There are some methods, because
+you need to look at the API.
+
+00:56:31.420 --> 00:56:35.361
+I'm saying this so that I can show
+you how to get started with it.
+
+00:56:35.411 --> 00:56:40.510
+How to experiment, how to start eating?
+There isn't some API that already
+
+00:56:40.560 --> 00:56:45.763
+solves this question, but of course,
+some code will need to be written.
+
+00:56:45.813 --> 00:56:49.490
+What if everything broke down?
+We would do something bad,
+
+00:56:49.540 --> 00:56:53.550
+but it's still possible
+to implement it, I think.
+
+00:56:58.100 --> 00:57:02.830
+But look, you can, for example,
+
+00:57:02.880 --> 00:57:06.939
+do something like this with these data.
+
+00:57:06.989 --> 00:57:10.676
+Which ones you haven't saved, and which
+you have a problem with – in case
+
+00:57:10.726 --> 00:57:14.817
+of an error, you need to send them, for
+example, "again," or something like that.
+
+00:57:14.867 --> 00:57:18.750
+Let's put them aside for now
+and think about what to do next.
+
+00:57:21.700 --> 00:57:23.370
+Probably, exactly like this.
+
+00:57:23.420 --> 00:57:27.630
+I want to re-examine the data, but I can.
+
+00:57:31.097 --> 00:57:32.017
+Yes.
+
+00:57:37.080 --> 00:57:40.730
+Yes. That's exactly what
+I was talking about – a strategy
+
+00:57:40.780 --> 00:57:44.390
+with retracements is very
+interesting because we don't
+
+00:57:44.440 --> 00:57:48.177
+live in an ideal world
+and we need to understand that.
+
+00:57:48.227 --> 00:57:50.095
+Sometimes the system may malfunction.
+
+00:57:50.420 --> 00:57:55.730
+If we don't understand this now, then
+we will definitely understand it someday.
+
+00:57:55.915 --> 00:57:58.844
+But the question of whether
+we are prepared or not already
+
+00:57:58.894 --> 00:58:01.830
+has something in place
+to anticipate certain scenarios.
+
+00:58:02.180 --> 00:58:04.553
+There is also a large
+library – Resilience4j.
+
+00:58:04.603 --> 00:58:08.037
+Here's how I said it: this is the topic
+for a separate presentation.
+
+00:58:09.320 --> 00:58:10.710
+Yes, I want one too.
+
+00:58:15.700 --> 00:58:19.790
+[Inaudible]
+
+00:58:31.500 --> 00:58:37.290
+Here, conceptually, it's more
+or less true, but one needs
+
+00:58:37.340 --> 00:58:43.038
+to understand that these are different
+things for different situations.
+
+00:58:43.088 --> 00:58:46.219
+First of all, they differ
+fundamentally in their architecture.
+
+00:58:46.311 --> 00:58:47.231
+But in general…
+
+00:58:47.281 --> 00:58:51.534
+Flux is not a replacement for streaming.
+
+00:58:51.584 --> 00:58:55.473
+No, no, that's not right. Don't think
+of Flux as a replacement for streaming.
+
+00:58:55.654 --> 00:58:57.927
+Absolutely correct comment, because…
+
+00:58:58.500 --> 00:59:02.299
+Yes-yes-yes. I'm saying that…
+
+00:59:02.349 --> 00:59:05.683
+It's simply important to understand
+that this is not a replacement
+
+00:59:05.733 --> 00:59:07.803
+for live streams, and conceptually it is.
+
+00:59:12.800 --> 00:59:17.230
+Usually, it happens that if your data
+source, for example, a web client,
+
+00:59:17.280 --> 00:59:21.369
+is already sending some Flux or Mon,
+then you start to think about…
+
+00:59:21.419 --> 00:59:22.783
+What can be done with this?
+
+00:59:22.833 --> 00:59:26.115
+And my answer: work with it in the same
+way as in the Stream API.
+
+00:59:26.165 --> 00:59:28.388
+Then, after delving into the topic,
+
+00:59:28.438 --> 00:59:31.468
+you will realize that there is
+nothing complicated about it.
+
+00:59:32.640 --> 00:59:35.890
+Everything is clear in the Stream API.
+
+00:59:36.296 --> 00:59:38.063
+Does anyone here write modern Java?
+
+00:59:38.300 --> 00:59:42.490
+[Quiet question from the audience]
+
+00:59:47.606 --> 00:59:49.980
+We are not discussing
+replacing the Stream API.
+
+00:59:50.030 --> 00:59:53.514
+Yes, this is a development of the idea
+of a complex futures contract.
+
+00:59:59.440 --> 01:00:00.730
+The lights went out.
+
+01:00:02.640 --> 01:00:04.870
+Good question. So far, nothing.
+
+01:00:06.840 --> 01:00:09.090
+We'll think about it.
+
+01:00:14.360 --> 01:00:15.810
+Regarding graceful shutdown?
+
+01:00:15.980 --> 01:00:19.557
+Listen, about Graceful,
+what exactly is it about…?
+
+01:00:19.607 --> 01:00:20.667
+Will it be graceful?
+
+01:00:20.717 --> 01:00:21.930
+The main question.
+
+01:00:22.723 --> 01:00:25.602
+Or will your instance crash,
+and everything will be over?
+
+01:00:27.875 --> 01:00:30.046
+If the instance doesn't
+crash, it's stable.
+
+01:00:31.892 --> 01:00:32.812
+Yes.
+
+01:00:34.980 --> 01:00:38.330
+If an exception occurs in the stream,
+
+01:00:38.380 --> 01:00:42.230
+the messages will remain in the queue.
+
+01:00:43.520 --> 01:00:46.190
+In the cell. Guys, further into the cell.
+
+01:00:46.764 --> 01:00:48.077
+Do you have any questions?
+
+01:00:50.368 --> 01:00:51.479
+Great, thank you all.
+
+01:00:51.529 --> 01:00:52.449
+Thank you.
+
+01:01:01.960 --> 01:01:07.870
+Okay, wait a minute, let him go,
+and then we'll call him back.
+
+01:01:07.920 --> 01:01:14.712
+That was a great presentation, thank you
+very much, Dmitry, and again, applause.
+
+01:01:14.762 --> 01:01:19.350
+Judging by the questions and comments,
+
+01:01:19.400 --> 01:01:23.350
+many people in this room understood
+
+01:01:23.400 --> 01:01:28.180
+that I was not just giving a presentation.
+
+01:01:28.230 --> 01:01:31.470
+We were approaching his final
+stage, but this is the first
+
+01:01:31.520 --> 01:01:36.130
+meetup organized by the Java community.
+It's the first meetup
+
+01:01:36.180 --> 01:01:39.730
+in this format on such a technical
+topic, and it's happening on Steam.
+
+01:01:39.780 --> 01:01:44.110
+"Previously, we've
+also covered lighter topics,
+
+01:01:44.160 --> 01:01:50.428
+so a huge thank you to Ivan and Dmitry
+for organizing this – come on guys!"
+
+01:01:50.478 --> 01:01:56.630
+In essence, the pioneers deserve applause:
+people without relevant experience
+
+01:01:56.680 --> 01:02:03.530
+in public speaking took on this challenge
+and demonstrated courage.
+
+01:02:03.865 --> 01:02:07.070
+this heavy load
+and they handled it perfectly.
+
+01:02:07.500 --> 01:02:11.150
+And in return, they receive a good bonus.
+
+01:02:12.432 --> 01:02:13.352
+Car.
+
+01:02:14.620 --> 01:02:17.470
+Almost. Vitalik, come here.
+
+01:02:17.660 --> 01:02:23.250
+And Vitalik, the person who started
+the Java community in our company,
+
+01:02:23.300 --> 01:02:29.110
+is handing out the first ones – these
+are just promotional items for friends.
+
+01:02:29.160 --> 01:02:32.850
+No, no, turn it over again, see,
+
+01:02:32.900 --> 01:02:37.670
+look at the first Java community t-shirts.
+
+01:02:37.780 --> 01:02:40.945
+So, if you want, watch it again
+– now there's a one-minute ad.
+
+01:02:40.995 --> 01:02:43.823
+If you want, come to us as speakers.
+
+01:02:43.873 --> 01:02:48.810
+Prepare your presentations and you'll
+have the same wonderful t-shirts.
+
+01:02:48.860 --> 01:02:53.690
+Guys, thanks! You were all wonderful.
+
+01:02:53.740 --> 01:02:58.310
+Thank you to everyone who
+participated in our meetups
+
+01:02:58.360 --> 01:03:02.487
+and received t-shirts. Everyone is free.
+
+01:03:02.537 --> 01:03:05.930
+Thank you very much
+to everyone who is watching us.
+
+01:03:05.980 --> 01:03:10.443
+If you are coming to the office,
+please come, fly in, or travel to Moscow.
+
+01:03:10.493 --> 01:03:15.710
+Come by the office, and maybe we'll
+even go on a trip for a meeting soon.
+
+01:03:16.100 --> 01:03:20.070
+And to everyone who is here,
+until further notice.
+
+01:03:20.540 --> 01:03:21.970
+That’s it, Zhenya.
+
