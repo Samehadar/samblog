@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, extname, join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
@@ -8,11 +8,7 @@ const listPath =
   process.env.SAMBLOG_CONFIDENTIAL_NAMES ||
   join(homedir(), ".config", "samblog", "confidential-names.txt");
 
-const TEXT = new Set([
-  ".astro", ".css", ".csv", ".htm", ".html", ".js", ".json", ".md", ".mdx", ".mjs",
-  ".svg", ".toml", ".ts", ".tsx", ".txt", ".vtt", ".vue", ".webmanifest", ".xml",
-  ".yaml", ".yml",
-]);
+const MAX_BYTES = 8 * 1024 * 1024;
 const SKIP_DIRS = new Set(["node_modules"]);
 const KEEP_DOT_DIRS = new Set([".github"]);
 const WORD = "[\\p{L}\\p{N}]";
@@ -83,9 +79,12 @@ for (const target of targets) {
   for (const file of files) {
     const shown = relative(root, file);
     test(shown, `${quiet ? `${dirname(shown)}/…` : shown} (file name)`);
-    if (!TEXT.has(extname(file).toLowerCase())) continue;
+    if (statSync(file).size > MAX_BYTES) continue;
+    const bytes = readFileSync(file);
+    if (bytes.subarray(0, 8192).includes(0)) continue;
     scanned += 1;
-    readFileSync(file, "utf8")
+    bytes
+      .toString("utf8")
       .split("\n")
       .forEach((line, index) => test(line, `${shown}:${index + 1}`));
   }

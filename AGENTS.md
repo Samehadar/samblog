@@ -77,7 +77,7 @@ The site, the media server and this repository are public. Names of the employer
 - The list of names is deliberately not in this repository. It is a local file on the owner's machine, `~/.config/samblog/confidential-names.txt` (another path: `SAMBLOG_CONFIDENTIAL_NAMES`). Never copy the list or a name from it into the repository, a commit message, a pull request, an issue or a CI log.
 - `npm run check:names` (`scripts/check-confidential-names.mjs`) checks every text file and file name in the working tree, the built `dist/` included, against the list. It also runs after every `npm run build` and fails the build on a match. Run it before each commit.
 - Without the list file (CI, a fresh machine) the check prints `SKIPPED` and passes. That is not a clean result: get the list from the owner before publishing new content.
-- The check reads text and file names only. Screenshots, slides, diagrams, PDFs, audio and video are checked by eye and ear. A recording goes public only in the version the owner has cleared.
+- The check reads text files and file names only (binary files and files over 8 MB are skipped). Screenshots, slides, diagrams, PDFs, audio and video are checked by eye and ear. A recording goes public only in the version the owner has cleared.
 - When source material (a transcript, a recording, slides, an internal page) uses such a name, write a generic description instead ("a product team", "a partner programme"). Do not transliterate, abbreviate or hint at the name, and do not link to copies that still show it (unedited recordings, old OneDrive, Wayback or YouTube links).
 - A name that looks internal but is not on the list: stop and ask the owner.
 
