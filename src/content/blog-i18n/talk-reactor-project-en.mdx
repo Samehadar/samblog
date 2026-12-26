@@ -1,0 +1,58 @@
+---
+postId: "talk-reactor-project"
+locale: "en"
+title: "Project Reactor: reactive programming in Java"
+description: "A talk about Project Reactor — an implementation of Reactive Streams for the JVM. Why Reactor is needed, how it differs from RxJava, how Flux and Mono work, and why callback hell is a thing of the past."
+---
+
+I found my old, anime-style, really nicely designed deck from my time at Raiffeisen. I like it so much that I decided to post it here, regardless of what the talk itself was about :^)
+
+[Presentation (OneDrive)](https://1drv.ms/p/c/d67353f9c21d3521/IQA8iDUtTyvcQ4sonIWg3U1JAfOi8Il5haRzmnMKG5oWCk0?e=2U7NeJ)
+
+---
+
+## What Reactor is
+
+![Reactive Streams JVM](/images/projectreactoranime.gif)
+
+Reactor Core is an implementation of the Reactive Streams JVM specification and of part of the ReactiveX operators. The jar itself has nothing to do with Spring — it is an atomic library built on two classes: Mono and Flux.
+
+![Java 9 Flow API](/images/blog/talk-reactor-project/slide5.png)
+
+Reactive programming is programming with asynchronous data streams. Event buses, button click events — these are all examples of asynchronous event streams. Reactivity squeezes the most out of this idea: streams can be created from anything — variables, user input, a cache, data structures.
+
+## Why Reactor when there is RxJava
+
+![Why users want Reactor?](/images/blog/talk-reactor-project/callback-hell.png)
+
+RxJava belongs to a commercial company, Netflix. They are tied to backward compatibility and have to support the Java 6 API, because 70% of the users are Android developers.
+
+Reactor is developed by Pivotal together with the Java community. The history: the first version of streams was fast but did not comply with the Reactive Streams manifesto. The second version complied but flopped. After an existential crisis and a collaboration with the Cloud Foundry Java Client and Spring 5, Reactor 3 appeared.
+
+![Benchmark: Reactor vs RxJava vs Java Streams](/images/blog/talk-reactor-project/slide15.png)
+
+## Problems with callbacks and Futures
+
+The two main ways to write asynchronous code in Java:
+
+- **Callbacks** — a method with no return value that takes a lambda to be called after an event. They compose poorly and quickly turn into callback hell.
+- **Futures** — an object that promises to return a value in the future. It can block to wait for the result, but that is not enough for complex chains.
+
+An example: show the user the top 5 memes, and if there are none, go to the suggestions service. Three services, an 800 ms timeout, a fallback to the cache. In Reactor it is just a chain of `timeout` and `onErrorResume` operators.
+
+## Flux and Mono
+
+**Flux** is a Publisher implementation, a sequence of 0..N elements. Three signals: onNext, onComplete, onError — all optional. `Flux.interval()` is an infinite sequence of ticks.
+
+![Flux diagram](/images/blog/talk-reactor-project/flux.png)
+
+**Mono** is a Publisher implementation with at most 1 element. It can be empty (`Mono.empty()`) or be used as a fire-and-forget task (`Mono<Void>`). If you know RxJava, it is a cocktail of Single + Maybe.
+
+![Mono diagram](/images/blog/talk-reactor-project/mono.png)
+
+## Links
+
+- [Project Reactor](https://projectreactor.io/)
+- [Reactive Streams JVM](https://github.com/reactive-streams/reactive-streams-jvm)
+- [ReactiveX Operators](http://reactivex.io/documentation/operators.html)
+- [Talk by Pivotal](https://www.youtube.com/watch?v=ctZGFTI3XI8&t=225s)

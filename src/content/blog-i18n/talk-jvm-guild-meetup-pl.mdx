@@ -1,0 +1,74 @@
+---
+postId: "talk-jvm-guild-meetup"
+locale: "pl"
+title: "Meetup Java Guild: T-Shape i programowanie reaktywne"
+description: "Nagranie meetupu JVM Guild (Community of Practice). Dwa wystąpienia: Ivan Samoylov o specjalistach T-Shape i Dmitry Rudopysov o przejściu od Stream API do Project Reactor."
+---
+
+import TalkVideo from "../../components/TalkVideo.astro";
+
+<TalkVideo slug="talk-jvm-guild-meetup" title="Meetup Java Guild: T-Shape i programowanie reaktywne" />
+
+Meetup JVM Guild — Community of Practice, które założyłem w Dats.team. Wystąpiło dwóch programistów z moich zespołów.
+
+[Kopia zapasowa (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQB3H1MLSMguS7CyEkomtOXQAaZdHtj_SZE28w_db3o05rA?e=DbeiMg) · [Kopia zapasowa (Wayback Machine)](https://web.archive.org/web/20260407072821/https://www.youtube.com/watch?v=vfi-iRi7yLI)
+
+---
+
+## Wystąpienie 1. Ivan Samoylov — „Praktyka T-Shape”
+
+Wystąpienie z obszaru soft skills o koncepcji specjalistów T-Shape i o tym, po co rozwijać pokrewne kompetencje.
+
+Koncepcja pojawiła się w 1991 roku w firmie projektowej IDEO na potrzeby rekrutacji. I-Shape to wąski specjalista z głęboką ekspertyzą w jednej dziedzinie; generalista — szerokie horyzonty bez głębi; **T-Shape** — połączenie: głęboka ekspertyza + szerokie horyzonty w pokrewnych dziedzinach.
+
+Zespoły złożone wyłącznie ze specjalistów I-Shape lepiej pasują do waterfallu i wymagają silnego zarządzania z góry. T-Shape jest bardziej elastyczny i lepiej sprawdza się w agile.
+
+### Zalety T-Shape
+
+- Szybkość dostarczania, mniej przestojów
+- Wysoki bus factor (zespół jest odporny na wypadnięcie jednej osoby)
+- Możliwości rozwoju pracowników
+
+### Wady
+
+- Nie dla każdego
+- Tacy specjaliści są drożsi
+- Wąska specjalizacja wciąż jest uzasadniona w złożonych projektach
+
+### Rozwój koncepcji
+
+**P-Shape** — dwie głębokie ekspertyzy (na przykład fullstack albo SDET), **M-Shape / Comb-Shape** („człowiek-grzebień”) — kilka głębokich ekspertyz.
+
+### Jak się rozwijać
+
+- Pracować w elastycznym zespole, w którym można włączać się w pokrewne zadania
+- Tworzyć całym zespołem **mapę kompetencji (Star Map)**, żeby widzieć potrzeby i chęci rozwoju
+- Szukać mentora albo społeczności
+
+---
+
+## Wystąpienie 2. Dmitry Rudopysov — „Od streamów do fluxów”
+
+Techniczny kick-off o programowaniu reaktywnym w Javie dla tych, którzy znają Stream API, ale nie znają Project Reactor.
+
+### Stream API → Flux
+
+Stream API (Java 8) daje styl deklaratywny: `filter`, `sorted`, `map`, `collect` — kod czyta się niemal jak angielski. Ale streamy działają na gotowej kolekcji. Gdy dane przychodzą asynchronicznie — z bazy danych, przez WebSocket, od użytkownika — potrzebny jest **Flux** (Project Reactor).
+
+API Fluxa jest celowo podobne do streamów (`map`, `filter`, `flatMap`, `reduce`), więc przejście jest stosunkowo proste. Ale Flux nie zastępuje streamów — to inna koncepcja dla innej klasy zadań.
+
+### Live coding
+
+Na projekcie demo Currency Calculator: tworzenie Fluxa przez `sink`, `tryEmitNext`, subskrypcja przez `subscribe`. Bez operacji terminalnej — tak jak w streamach — nic się nie uruchomi.
+
+### Backpressure
+
+Kluczowa różnica względem streamów. Na demo aplikacja „utknęła” na 256 żądaniach (domyślny bufor). Można stroić rozmiar bufora albo stosować strategie sterowania, gdy producent jest szybszy od konsumenta.
+
+### Równoległość
+
+`parallelStream()` ma jedną wspólną pulę wątków na całą aplikację — to niebezpieczne. We Fluxie można elastycznie wskazać scheduler.
+
+### Przykład z życia
+
+Obsługa wiadomości WebSocket przez Flux z `doFirst` (uwierzytelnianie), `timeout`, `flatMap` dla logiki biznesowej i strumieniem zwrotnym przez `sink`. Dziś reaktywne sterowniki istnieją dla baz danych, kolejek, przeglądarek — ekosystem dojrzał.

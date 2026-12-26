@@ -1,0 +1,54 @@
+---
+postId: "talk-testing-tbd"
+locale: "en"
+title: "How to improve testing quality with TBD practices"
+description: "Recording of a talk at the Dats.team conference in Bishkek. On trunk-based development and how it affects testing quality."
+---
+
+import TalkVideo from "../../components/TalkVideo.astro";
+
+<TalkVideo slug="talk-testing-tbd" title="How to improve testing quality with TBD practices" />
+
+Dats.team conference, Bishkek. October 7, 2022. Ololo coworking centre, 64B Erkindik Boulevard. About 30 people on-site + 30 online. Time slot: 18:00–18:40.
+
+[Video backup (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQAvJdbOxGaNS74DUXo_FBPlATOxwS9IRFH1wFA2yGWFTo4?e=db2G0c) · [Video backup (Wayback Machine)](https://web.archive.org/web/20260406102622/https://www.youtube.com/watch?v=duAvzJTh4nw) · [Presentation (OneDrive)](https://1drv.ms/p/c/d67353f9c21d3521/IQCnpI4w1rDNT6Jj1865GwhNAf4u6hmIDr4NT82JxJTmov8?e=rQgYrb)
+
+---
+
+A talk about **Trunk-Based Development (TBD)** — an approach where all development happens in a single branch and master is always ready to deploy.
+
+## The problem with long-lived branches
+
+I started with a story from my own project: the team estimated a refactoring at one month for two people and ended up with a monstrous branch that lived for 3.5 months and then took weeks to merge.
+
+Parallel features are tested separately, but what ships to production is their merged combination — that is, not at all what was tested. Merging brings conflicts (and it is the "last one in" who gets to resolve them), nobody ever carries a refactoring across all the branches, and continuous integration is effectively absent.
+
+## What TBD is
+
+All development happens in one branch — `master`, which is always ready to deploy. Release branches are created only as cut-off points, with no development in them. If a bug is found in a release, we fix it in master and cherry-pick it into the release branch (not the other way round), so that the fix does not get lost.
+
+**Benefits:** fewer merges and conflicts, small frequent commits, transparent progress, easier refactoring, a master that is always stable.
+
+## How to get there
+
+- Small release-ready commits
+- **Feature Toggles** for unfinished work (release, experiment, permission, ops). Best practices: the fewer toggles the better, keep them higher up in the logic layers, remember to remove them, collect telemetry
+- **Shift Left / Push Quality Upstream** — catch problems as early as possible: code review, static analysis (SonarQube), unit and integration tests, vulnerability scanners. You need a proper testing pyramid (many unit tests, few manual ones) — otherwise TBD will simply kill your testers
+- **Safe Deployment Techniques**: Canary Releases (rolling out to loyal users first — like canaries in a coal mine), Dark Launches (separating deploy from release — the code can be in production but "switched off" by a toggle), Automated Release Gates in the pipeline
+
+**The main point:** TBD demands serious automation of testing and deployment, but in return it gives you a stable master and fast delivery of changes to production.
+
+## Other talks that day
+
+- **Dmitry Rudopysov** — "Integration test infrastructure in Java" (18:40–19:10).
+  [YouTube](https://www.youtube.com/watch?v=tywOrottxGo) · [Video backup (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQCfDWX8nyBPQK8U4ui0jAwFAfYeQsiEnX238vB6zJSfctM?e=Rlm6Nz) · [Video backup (Wayback Machine)](https://web.archive.org/web/20260407073914/https://www.youtube.com/watch?v=tywOrottxGo)
+
+- **Ivan Samoylov** — Battle "Is a test automation engineer a developer: yes or no?" (19:25–20:40).
+  [YouTube](https://www.youtube.com/watch?v=M5ech3WS0qU) · [Video backup (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQA4DLRERP8CRoalO3XgMXtnAcoKv7zyD6dGdiTRpqh499Q?e=FOVfXU) · [Video backup (Wayback Machine)](https://web.archive.org/web/20260407073907/https://www.youtube.com/watch?v=M5ech3WS0qU)
+
+## Links
+
+- [Trunk Based Development](https://trunkbaseddevelopment.com/)
+- [Feature Toggles — Martin Fowler](https://martinfowler.com/articles/feature-toggles.html)
+- [LaunchDarkly](https://launchdarkly.com/)
+- [SonarQube](https://www.sonarqube.org/)

@@ -1,0 +1,54 @@
+---
+postId: "talk-testing-tbd"
+locale: "pl"
+title: "Jak poprawić jakość testowania za pomocą praktyk TBD"
+description: "Nagranie wystąpienia z konferencji Dats.team w Biszkeku. O trunk-based development i jego wpływie na jakość testowania."
+---
+
+import TalkVideo from "../../components/TalkVideo.astro";
+
+<TalkVideo slug="talk-testing-tbd" title="Jak poprawić jakość testowania za pomocą praktyk TBD" />
+
+Konferencja Dats.team, Biszkek. 7 października 2022. Centrum coworkingowe „Ololo”, bulwar Erkindik 64B. Około 30 osób na miejscu + 30 online. Godziny: 18:00–18:40.
+
+[Kopia zapasowa (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQAvJdbOxGaNS74DUXo_FBPlATOxwS9IRFH1wFA2yGWFTo4?e=db2G0c) · [Kopia zapasowa (Wayback Machine)](https://web.archive.org/web/20260406102622/https://www.youtube.com/watch?v=duAvzJTh4nw) · [Prezentacja (OneDrive)](https://1drv.ms/p/c/d67353f9c21d3521/IQCnpI4w1rDNT6Jj1865GwhNAf4u6hmIDr4NT82JxJTmov8?e=rQgYrb)
+
+---
+
+Wystąpienie o **Trunk-Based Development (TBD)** — podejściu, w którym cały rozwój odbywa się w jednej gałęzi, a master jest zawsze gotowy do wdrożenia.
+
+## Problem długo żyjących gałęzi
+
+Zacząłem od historii z własnego projektu: zespół oszacował refaktoryzację na miesiąc pracy dwóch osób, a skończyło się monstrualną gałęzią, która żyła 3,5 miesiąca i którą potem tygodniami mergowano.
+
+Równoległe funkcje testuje się osobno, a na produkcję trafia ich połączona kombinacja — czyli zupełnie nie to, co testowano. Przy mergowaniu pojawiają się konflikty (a rozwiązuje je „ten, kto przyszedł ostatni”), refaktoryzacji nikt nigdy nie przenosi na wszystkie gałęzie, a continuous integration w praktyce nie istnieje.
+
+## Istota TBD
+
+Cały rozwój odbywa się w jednej gałęzi — `master`, która jest zawsze gotowa do wdrożenia. Gałęzie release’owe tworzy się wyłącznie jako punkty odcięcia, bez prac rozwojowych. Jeśli w wydaniu znaleziono błąd, poprawiamy go w masterze i robimy cherry-pick do gałęzi release’owej (a nie odwrotnie), żeby poprawka nie zginęła.
+
+**Zalety:** mniej merge’y i konfliktów, małe i częste commity, przejrzysty postęp, łatwiejsza refaktoryzacja, master jest zawsze stabilny.
+
+## Jak do tego dojść
+
+- Małe commity gotowe do wydania (release-ready)
+- **Feature Toggles** dla niedokończonej pracy (release’owe, eksperymentalne, permission, ops). Dobre praktyki: im mniej toggli, tym lepiej; trzymać je wyżej w warstwach logiki; nie zapominać o ich usuwaniu; zbierać telemetrię
+- **Shift Left / Push Quality Upstream** — wyłapywać problemy jak najwcześniej: code review, analiza statyczna (SonarQube), testy jednostkowe i integracyjne, skanery podatności. Potrzebna jest prawidłowa piramida testów (dużo testów jednostkowych, mało ręcznych) — inaczej przy TBD testerzy po prostu padną
+- **Safe Deployment Techniques**: Canary Releases (wdrożenie najpierw dla lojalnych użytkowników — analogia do kanarków w kopalni), Dark Launches (rozdzielenie wdrożenia i wydania — kod może być na produkcji, ale „wyłączony” togglem), Automated Release Gates w pipeline’ie
+
+**Główna myśl:** TBD wymaga poważnej automatyzacji testowania i wdrożeń, ale w zamian daje stabilny master i szybkie dostarczanie zmian na produkcję.
+
+## Inne wystąpienia tego dnia
+
+- **Dmitry Rudopysov** — „Infrastruktura testów integracyjnych w Javie” (18:40–19:10).
+  [YouTube](https://www.youtube.com/watch?v=tywOrottxGo) · [Kopia zapasowa (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQCfDWX8nyBPQK8U4ui0jAwFAfYeQsiEnX238vB6zJSfctM?e=Rlm6Nz) · [Kopia zapasowa (Wayback Machine)](https://web.archive.org/web/20260407073914/https://www.youtube.com/watch?v=tywOrottxGo)
+
+- **Ivan Samoylov** — Battle „Czy tester automatyzujący jest programistą: tak czy nie?” (19:25–20:40).
+  [YouTube](https://www.youtube.com/watch?v=M5ech3WS0qU) · [Kopia zapasowa (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQA4DLRERP8CRoalO3XgMXtnAcoKv7zyD6dGdiTRpqh499Q?e=FOVfXU) · [Kopia zapasowa (Wayback Machine)](https://web.archive.org/web/20260407073907/https://www.youtube.com/watch?v=M5ech3WS0qU)
+
+## Linki
+
+- [Trunk Based Development](https://trunkbaseddevelopment.com/)
+- [Feature Toggles — Martin Fowler](https://martinfowler.com/articles/feature-toggles.html)
+- [LaunchDarkly](https://launchdarkly.com/)
+- [SonarQube](https://www.sonarqube.org/)

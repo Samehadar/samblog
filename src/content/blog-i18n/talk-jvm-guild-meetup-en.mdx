@@ -1,0 +1,74 @@
+---
+postId: "talk-jvm-guild-meetup"
+locale: "en"
+title: "Java Guild meetup: T-Shape and reactive programming"
+description: "Recording of a JVM Guild (Community of Practice) meetup. Two talks: Ivan Samoylov on T-shaped specialists and Dmitry Rudopysov on moving from the Stream API to Project Reactor."
+---
+
+import TalkVideo from "../../components/TalkVideo.astro";
+
+<TalkVideo slug="talk-jvm-guild-meetup" title="Java Guild meetup: T-Shape and reactive programming" />
+
+A meetup of the JVM Guild — a Community of Practice I founded at Dats.team. Two developers from my teams gave talks.
+
+[Video backup (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQB3H1MLSMguS7CyEkomtOXQAaZdHtj_SZE28w_db3o05rA?e=DbeiMg) · [Video backup (Wayback Machine)](https://web.archive.org/web/20260407072821/https://www.youtube.com/watch?v=vfi-iRi7yLI)
+
+---
+
+## Talk 1. Ivan Samoylov — "The T-Shape practice"
+
+A soft-skills talk about the concept of T-shaped specialists and why it is worth developing adjacent competencies.
+
+The concept appeared in 1991 at the design company IDEO, as a hiring tool. I-Shape is a narrow specialist with deep expertise in one area; a generalist has a broad outlook without depth; **T-Shape** is the combination: deep expertise + a broad outlook across adjacent areas.
+
+Teams made up purely of I-shaped specialists suit waterfall better and need strong management from above. T-Shape is more flexible and better for agile.
+
+### Pros of T-Shape
+
+- Delivery speed, less idle time
+- A high bus factor (the team is resilient to losing a person)
+- Growth opportunities for employees
+
+### Cons
+
+- Not for everyone
+- Such specialists cost more
+- Narrow specialisation is still justified for complex projects
+
+### How the concept evolved
+
+**P-Shape** — two deep areas of expertise (for example, fullstack or SDET); **M-Shape / Comb-Shape** (a "comb-shaped person") — several deep areas of expertise.
+
+### How to grow
+
+- Work in a flexible team where you can pitch in on adjacent tasks
+- Draw up a **competency map (Star Map)** as a team to see the needs and where people want to grow
+- Look for a mentor or a community
+
+---
+
+## Talk 2. Dmitry Rudopysov — "From streams to fluxes"
+
+A technical kick-off on reactive programming in Java for those who know the Stream API but not Project Reactor.
+
+### Stream API → Flux
+
+The Stream API (Java 8) gives you a declarative style: `filter`, `sorted`, `map`, `collect` — the code reads almost like English. But streams work with a ready-made collection. When data arrives asynchronously — from a database, over WebSocket, from a user — you need **Flux** (Project Reactor).
+
+The Flux API is deliberately similar to streams (`map`, `filter`, `flatMap`, `reduce`), so the transition is relatively easy. But Flux is not a replacement for streams; it is a different concept for a different class of problems.
+
+### Live coding
+
+On a Currency Calculator demo project: creating a Flux via `sink`, `tryEmitNext`, subscribing via `subscribe`. Without a terminal operation — just like with streams — nothing runs.
+
+### Backpressure
+
+The key difference from streams. In the demo the application "got stuck" at 256 requests (the default buffer). You can tune the buffer size or apply control strategies for when the producer is faster than the consumer.
+
+### Parallelism
+
+`parallelStream()` has one shared thread pool for the whole application — dangerous. With Flux you can flexibly specify the scheduler.
+
+### A real-world example
+
+Processing WebSocket messages through Flux with `doFirst` (authentication), `timeout`, `flatMap` for the business logic and a return stream via `sink`. Today there are reactive drivers for databases, queues and browsers — the ecosystem has matured.

@@ -1,0 +1,121 @@
+---
+postId: "talk-teamlead-responsibility"
+locale: "en"
+title: "The theory of a team lead's fundamental responsibility for their team's minds"
+description: "Recording of a talk at the Dats.team Workshop. On why a team lead's main responsibility is not code or processes but what goes on in the heads of the people on the team."
+---
+
+import TalkVideo from "../../components/TalkVideo.astro";
+
+<TalkVideo slug="talk-teamlead-responsibility" title="The theory of a team lead's fundamental responsibility for their team's minds" start={4001} />
+
+Dats.team Workshop. February 17, 2023. About 30 people on-site + 15 online. Timecode: 03:05–51:55.
+
+[Video backup (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQAZvguJ1cSDSYDFJqXlZwnnAeHYyFWMo7Bqv4AeZrya_m8?e=MST1Ut) · [Video backup (Wayback Machine)](https://web.archive.org/web/20260406102551/https://www.youtube.com/watch?v=7qHB1d72uXo) · [Presentation (OneDrive)](https://1drv.ms/p/c/d67353f9c21d3521/IQAa1aOvKyecQZX5Ib3ZuHiHAcboKTlgGx4w8RLpZAAEtzY?e=VJZ2cF)
+
+---
+
+The idea is simple: I want to give you a **model** of how the brains of the people on your team work. One thing that fits in your head and that you can actually apply without opening Excel.
+
+## First, about models themselves
+
+A good model should be:
+
+- **Predictive** — it lets you predict what happens next.
+- **Usefully durable** — and not one second ahead, but a minute, an hour, a day. The further the prediction holds, the more useful the model.
+- **Cheap / easy to reason over** — it has to be easy to use. If you have heard of Maxim Dorofeev and his "thinking fuel", that is roughly where the idea comes from. The resource in our heads is limited, and the model has to fit in there whole.
+
+And the customary reminder from George Box (1978):
+
+> All models are wrong, but some are useful.
+
+## Part 1. Why we need a brain at all
+
+A bit of biology — I am not a biologist, but I did leaf through *A Thousand Brains*.
+
+In our heads there is the **brain stem** — ~3% of the brain's mass, sitting at the back of the head and doing the most important things: heartbeat, breathing, blood pressure, digestion. The things you do not think about, and thank goodness.
+
+And there is the **neocortex** — >75% of the mass, the "newest" part, the one that sets us apart from other species. It does exactly two things:
+
+1. Builds models of the world.
+2. Predicts the future based on those models.
+
+**Model part #1:** the human brain is built to do just two things — *keep the lights on* and predict the future through models of the past and the present.
+
+## Part 2. Who we hire and what it costs
+
+Who are we looking for in interviews? Smart people. Skilled people. And who are they?
+
+Dig a little deeper and these are people who are **good at building models and know how to apply them**. And the models come in different kinds:
+
+- A **software engineer** is good at modelling how to make computers work together without people involved.
+- A **person with high EQ** is good at modelling how people will react to the words they hear.
+- A **gymnast at the Olympics** is good at modelling how her body will behave in a specific fraction of a second. Yet for some reason she gets asked "how much did you train?" rather than "how did you get so good at building this model?". Though in essence it is the same question.
+
+### But intelligence has a price
+
+And that price is **anxiety**. Anxiety comes with two hormones: adrenaline (fight or flight — that one is clear) and **cortisol**. Cortisol is the stress hormone, and it does one unpleasant thing: it switches off "non-essential" functions. Reasoning — the ability to build and apply models — ends up among the non-essential ones.
+
+In short: in a moment of stress a person cannot do exactly the work you hired them for and pay them for.
+
+**Model part #2:**
+
+> Anxiety is the price of intelligence, and all anxiety comes from model invalidation.
+
+Anxiety happens when one of our models gets invalidated. And how severe the stress is depends on which model broke.
+
+**A model of the future** — the easiest case. I am running 10 minutes late for a friend's birthday → I text "I'll be 10 minutes late" → a new model is built, the stress drops to zero.
+
+**A model of the present** — harder. I am driving to that same birthday and my car stalls. First I have to deal with what is happening now, and only then fix the plan for the future.
+
+**A model of the past** — the scariest. Example: you are 30 and today you found out you were adopted. It is not the future or the present that collapses — it is the whole foundation you built yourself on. A model of the past usually does not recover without a specialist.
+
+The takeaway: if you want a person to work with their head, do not break their models. And if the models break on their own, help rebuild them.
+
+## Part 3. What the team lead has to do with it
+
+**Model part #3:**
+
+> The job of a leader is to lower anxiety by making it easy for people to successfully predict the future.
+
+### Why a centralised team lead is bad
+
+We are engineers, so let's use an analogy with distributed systems. You can build a team as a system with a **central node**: every decision goes through the team lead. And that setup has exactly the same problems as centralised systems:
+
+- **Latency** — the time it takes to reach the main node, and the time it takes to answer.
+- **Throughput** — one person's capacity is finite; sooner or later we hit the ceiling.
+- **Brittleness** — the team lead is on holiday → everything stops.
+
+In distributed systems this problem was solved with algorithms long ago. With people it is a bit harder, because people need **agency** — the ability to explore the world and draw conclusions on their own.
+
+### So what is the right way
+
+Instead of being the central node and handing out answers, the team lead hands out **principles** and makes their own decision-making system transparent.
+
+1. Formulate durable principles that apply everywhere and always.
+2. Define the team's business goals clearly, in measurable terms.
+3. Actively and visibly — in word and deed — show that you follow these principles yourself.
+4. **Spend 90%+ of your time explaining "why", not "how".** This is the most important one.
+5. The team lead keeps: principles, goals, incentives and tie-breaking. Everything else moves to the edge.
+
+> It's not your job to predict the future. It is your job to teach people how you will make decisions, and therefore make it easier for them to predict how you will decide.
+
+## And what do you do when a developer makes a bad decision?
+
+If you slap a person's hand the moment they start doing something wrong, their anxiety shoots up instantly, and the desire to try anything goes with it. Next time they will come to you with every little thing. Congratulations, you have become the central node.
+
+The right way is to make **mistakes cheap**. Let them write the unfortunate solution, review it, explain why it does not fit. The person learns, the desire to experiment stays, and you have still steered them.
+
+> You don't fail by failing. You fail by failing to notice. You can make lots of wrong decisions if the cost of your mistakes is low, so spend all your time figuring out how to notice quickly and adjust.
+
+## TL;DR
+
+1. The brain exists to keep us alive and to predict the future through models of the past and the present.
+2. Anxiety is the price of intelligence, and all anxiety comes from model invalidation.
+3. A leader's job is to lower the team's anxiety by making the future predictable for them.
+
+## Links
+
+- [A Thousand Brains — Jeff Hawkins](https://numenta.com/a-thousand-brains-by-jeff-hawkins)
+- [Maxim Dorofeev — Jedi Techniques (in Russian)](https://www.mann-ivanov-ferber.ru/books/dzhedajskie-texniki/)
+- [George Box — "All models are wrong"](https://en.wikipedia.org/wiki/All_models_are_wrong)
