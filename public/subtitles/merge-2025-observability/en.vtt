@@ -1,0 +1,1723 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.616
+Today I'll talk about observability.
+
+00:00:02.666 --> 00:00:08.190
+How to set it up in your applications,
+what it is and why it matters.
+
+00:00:08.720 --> 00:00:11.489
+This talk is aimed at junior developers.
+
+00:00:11.539 --> 00:00:16.835
+If you've got it all figured out,
+it might be less interesting.
+
+00:00:16.885 --> 00:00:18.790
+But let's see.
+
+00:00:21.140 --> 00:00:22.930
+What is observability?
+
+00:00:24.580 --> 00:00:30.530
+Here's a quote from the people I'd
+call ambassadors of observability.
+
+00:00:30.580 --> 00:00:35.780
+That's Grafana Labs.
+They describe observability as a process
+
+00:00:35.830 --> 00:00:41.093
+that makes the internal state
+of a system more transparent.
+
+00:00:41.143 --> 00:00:46.927
+Systems become observable
+through the data they produce.
+
+00:00:46.977 --> 00:00:49.090
+Why do we need it?
+
+00:00:49.140 --> 00:00:52.210
+First, it cuts the cost of downtime.
+
+00:00:52.260 --> 00:00:57.410
+If a company earns revenue,
+every minute of downtime costs it money.
+
+00:00:57.460 --> 00:01:03.614
+Reducing downtime and limiting
+the impact of failures
+
+00:01:03.664 --> 00:01:07.210
+saves us money too.
+
+00:01:07.680 --> 00:01:09.930
+Less praying, more confidence.
+
+00:01:10.240 --> 00:01:15.790
+Does this feel familiar?
+You deploy something to production
+
+00:01:15.840 --> 00:01:21.740
+and start praying that no one
+from support messages you.
+
+00:01:21.790 --> 00:01:25.470
+You might have an observability problem.
+
+00:01:26.004 --> 00:01:27.887
+Fixing issues proactively.
+
+00:01:27.937 --> 00:01:32.810
+Observability lets you spot
+problems before your customers do.
+
+00:01:32.860 --> 00:01:36.610
+Maybe even before you
+deploy to production.
+
+00:01:37.180 --> 00:01:39.710
+And a better user experience.
+
+00:01:42.360 --> 00:01:46.350
+Nobody likes a slow system,
+
+00:01:46.400 --> 00:01:51.110
+when pages take ages to load
+and requests take forever to complete.
+
+00:01:53.840 --> 00:01:56.770
+Ah, the slides are in the wrong order.
+
+00:01:56.820 --> 00:02:00.550
+Oh, I see.
+
+00:02:02.380 --> 00:02:08.270
+Today we have three
+pillars of observability.
+
+00:02:08.320 --> 00:02:09.556
+First, logging.
+
+00:02:09.980 --> 00:02:16.780
+You probably know how it works,
+but I'll touch on it briefly.
+
+00:02:17.880 --> 00:02:22.846
+Metrics are our main
+tool for collecting data.
+
+00:02:22.896 --> 00:02:27.350
+Without them, you're basically blind.
+
+00:02:27.740 --> 00:02:33.025
+Tracing is more advanced.
+It lets you look inside your application
+
+00:02:33.075 --> 00:02:37.450
+and see how the whole system works.
+
+00:02:38.400 --> 00:02:39.890
+First up, logs.
+
+00:02:40.280 --> 00:02:42.398
+The GIFs aren't playing. That's sad.
+
+00:02:44.860 --> 00:02:46.350
+As you probably know,
+
+00:02:46.400 --> 00:02:49.283
+logging means collecting
+text data from services.
+
+00:02:49.340 --> 00:02:52.850
+We use logs to investigate
+issues once we've found them.
+
+00:02:52.900 --> 00:02:58.670
+If you're using logs to check
+whether your system is healthy,
+
+00:02:58.720 --> 00:03:02.430
+don't. It's inefficient.
+
+00:03:04.060 --> 00:03:10.860
+I'll keep this brief.
+Here are the key points about logs.
+
+00:03:11.280 --> 00:03:14.970
+First, write your logs in JSON.
+
+00:03:15.020 --> 00:03:18.170
+It's a good structured format.
+
+00:03:18.220 --> 00:03:22.646
+You can log plenty of information,
+build indexes
+
+00:03:22.696 --> 00:03:26.030
+and run whatever analysis you need.
+
+00:03:26.700 --> 00:03:29.250
+You need centralized logging.
+
+00:03:29.300 --> 00:03:33.950
+There are tools like Kibana,
+Grafana and so on.
+
+00:03:34.000 --> 00:03:40.800
+Grepping logs on your servers
+is old school. Don't do that.
+
+00:03:42.920 --> 00:03:46.271
+I thought I'd mention correlation IDs too.
+
+00:03:46.321 --> 00:03:51.104
+The idea is to tag each
+message with an ID,
+
+00:03:51.154 --> 00:03:54.863
+say, the ID of an incoming request.
+
+00:03:54.913 --> 00:04:01.170
+That ID travels through the chain
+of services and into every log.
+
+00:04:01.720 --> 00:04:04.985
+Some people reinvent the wheel.
+You can enable tracing
+
+00:04:05.035 --> 00:04:10.570
+and it'll do it for you. More on that
+later. It doesn't always work well.
+
+00:04:11.220 --> 00:04:14.190
+And choose your log levels carefully.
+
+00:04:15.880 --> 00:04:21.230
+Get used to the idea
+that if you log an ERROR,
+
+00:04:21.280 --> 00:04:23.810
+someone needs to act on it.
+
+00:04:24.280 --> 00:04:28.610
+Here's a real chart from our services.
+
+00:04:28.660 --> 00:04:31.970
+We have a service where,
+for historical reasons,
+
+00:04:32.020 --> 00:04:37.090
+logging errors is normal.
+
+00:04:37.140 --> 00:04:39.390
+If the errors stop, something's wrong.
+
+00:04:39.440 --> 00:04:41.990
+The metric turns red.
+
+00:04:42.280 --> 00:04:43.398
+Don't do that.
+
+00:04:44.260 --> 00:04:48.946
+Tools for collecting,
+storing and analyzing logs centrally.
+
+00:04:48.996 --> 00:04:53.328
+I've listed a few.
+There are loads of them.
+
+00:04:53.378 --> 00:04:56.730
+Use whichever one you like.
+
+00:04:58.000 --> 00:05:00.630
+These are full-featured tools.
+
+00:05:00.680 --> 00:05:05.870
+Besides logs, they offer
+analytics and let you view traces.
+
+00:05:05.980 --> 00:05:10.634
+It's useful to have one tool
+for both logs and traces.
+
+00:05:10.684 --> 00:05:12.970
+The two are closely related.
+
+00:05:14.296 --> 00:05:16.355
+Why did I pick these?
+
+00:05:16.405 --> 00:05:20.410
+Vector and Datadog. I haven't used them,
+but they're popular.
+
+00:05:20.880 --> 00:05:23.430
+Loki, Grafana, Promtail.
+
+00:05:24.340 --> 00:05:30.570
+I love everything Grafana does.
+They have a special place in my heart.
+
+00:05:30.620 --> 00:05:32.910
+So you'll see them on every slide.
+
+00:05:33.200 --> 00:05:39.130
+ELK stands for Elasticsearch,
+Logstash and Kibana.
+
+00:05:41.320 --> 00:05:44.890
+Our infrastructure team loves ELK.
+
+00:05:44.940 --> 00:05:49.930
+They say it's the only tool that can
+handle virtually any volume of logs.
+
+00:05:49.980 --> 00:05:54.253
+My colleagues say we generate
+500 terabytes of logs
+
+00:05:54.303 --> 00:05:57.890
+in two weeks, I think.
+
+00:05:57.940 --> 00:05:59.850
+And ELK works well.
+
+00:05:59.960 --> 00:06:04.490
+As much as I like Loki,
+it didn't really cope.
+
+00:06:04.540 --> 00:06:07.530
+Maybe that's just what our ops team likes.
+
+00:06:09.580 --> 00:06:12.230
+That's it for logs. Next up, metrics.
+
+00:06:12.280 --> 00:06:15.280
+There were dancing cats here.
+Use your imagination.
+
+00:06:16.945 --> 00:06:20.945
+Metrics involve continuously gathering
+numerical data from services.
+
+00:06:20.995 --> 00:06:26.270
+We want to detect
+problems before users do.
+
+00:06:27.560 --> 00:06:34.360
+Trend analysis.
+Spot rising demand and scale up in time.
+
+00:06:34.920 --> 00:06:41.490
+Or do the opposite and trim resources
+if you're paying for more than you use.
+
+00:06:42.300 --> 00:06:47.930
+What kinds are there? I had nice
+emoji here, but they've shifted.
+
+00:06:48.720 --> 00:06:52.696
+I'd single out two types,
+counters and gauges.
+
+00:06:52.746 --> 00:06:56.170
+Everything else builds on those two.
+
+00:06:56.220 --> 00:06:58.450
+But I've included four types here.
+
+00:06:59.140 --> 00:07:01.250
+Let's quickly go through them.
+
+00:07:02.220 --> 00:07:05.770
+A counter increases monotonically.
+
+00:07:05.820 --> 00:07:07.290
+Usually by one.
+
+00:07:07.340 --> 00:07:11.796
+For instance,
+we count how often something happens
+
+00:07:11.846 --> 00:07:13.964
+per second or over a given interval.
+
+00:07:14.014 --> 00:07:16.210
+Here's a familiar example.
+
+00:07:16.260 --> 00:07:20.030
+Reading a water meter.
+
+00:07:20.280 --> 00:07:22.930
+We check our usage once a month.
+
+00:07:22.980 --> 00:07:25.930
+We can estimate our daily consumption.
+
+00:07:26.100 --> 00:07:28.210
+It's exactly the same idea.
+
+00:07:28.740 --> 00:07:35.310
+A gauge is like the needle
+on a speedometer. It goes up and down.
+
+00:07:35.460 --> 00:07:41.921
+It's useful for checking the state
+of something at the time you sample it.
+
+00:07:41.971 --> 00:07:45.560
+Say, the size of a queue
+that's backing up,
+
+00:07:45.610 --> 00:07:48.830
+or the size of a connection pool.
+
+00:07:49.680 --> 00:07:55.550
+It's not very precise. You can't
+see what happens between samples.
+
+00:07:55.600 --> 00:07:57.310
+But it's still very useful.
+
+00:07:59.100 --> 00:08:02.830
+There was a talk on Prometheus yesterday.
+
+00:08:02.880 --> 00:08:05.630
+I forget who gave it. It's worth a look.
+
+00:08:05.680 --> 00:08:07.445
+They covered this too.
+
+00:08:07.920 --> 00:08:09.273
+Next, timers.
+
+00:08:09.323 --> 00:08:10.853
+Basically, two counters.
+
+00:08:10.903 --> 00:08:15.910
+With each call,
+we add the method's execution time
+
+00:08:16.280 --> 00:08:21.150
+to the first counter
+instead of adding one.
+
+00:08:21.200 --> 00:08:25.050
+The other counts calls to the method.
+
+00:08:25.540 --> 00:08:29.205
+Divide one by the other and you get
+
+00:08:29.255 --> 00:08:34.530
+an estimate of the average
+execution time for that method.
+
+00:08:36.260 --> 00:08:41.410
+A timer isn't very precise.
+It gives you an average.
+
+00:08:41.680 --> 00:08:47.950
+A histogram is a set
+of timers grouped into ranges.
+
+00:08:48.000 --> 00:08:53.660
+Say you take all the method calls
+that took 50 to 100 milliseconds
+
+00:08:53.710 --> 00:08:57.612
+and put them in one bucket, one timer.
+
+00:08:57.662 --> 00:09:02.750
+Calls taking 100 to 150
+go in another, and so on.
+
+00:09:02.800 --> 00:09:06.670
+Then you can plot all
+of that as a nice histogram.
+
+00:09:07.680 --> 00:09:09.680
+Very handy if you need precision.
+
+00:09:10.720 --> 00:09:12.191
+Some examples of metrics.
+
+00:09:13.660 --> 00:09:19.310
+Here's how we issue commands to Redis.
+
+00:09:19.360 --> 00:09:22.150
+This is the number of calls.
+
+00:09:22.200 --> 00:09:26.110
+I used PromQL to plot it.
+
+00:09:26.160 --> 00:09:30.704
+I expect other tools
+have a similar interface.
+
+00:09:30.754 --> 00:09:34.402
+Plot the raw metric and all you
+see is a steadily rising line.
+
+00:09:34.452 --> 00:09:36.217
+That doesn't look very useful.
+
+00:09:36.267 --> 00:09:40.190
+But wrap it in the increase function
+
+00:09:40.240 --> 00:09:44.070
+and it calculates the difference
+
+00:09:44.120 --> 00:09:48.076
+over a given interval.
+
+00:09:48.126 --> 00:09:50.185
+Now we can see the number of calls.
+
+00:09:50.235 --> 00:09:54.070
+Per minute in this case, I think.
+
+00:09:54.120 --> 00:09:56.690
+That's not ideal.
+
+00:09:56.800 --> 00:09:58.650
+I wanted calls per second.
+
+00:09:59.020 --> 00:10:03.076
+The rate function gives
+you a per-second value.
+
+00:10:03.126 --> 00:10:08.410
+You can see that the two
+charts look exactly the same,
+
+00:10:08.460 --> 00:10:10.650
+but the units are different.
+
+00:10:11.920 --> 00:10:15.232
+Now for the timer. We record two metrics.
+
+00:10:15.282 --> 00:10:20.470
+Again, we use increase to get
+the change between data points.
+
+00:10:20.780 --> 00:10:25.050
+Divide one by the other.
+Here's how the average varies.
+
+00:10:25.600 --> 00:10:27.306
+It's not a very pretty chart.
+
+00:10:28.380 --> 00:10:31.472
+Let's wrap that in an averaging function
+
+00:10:31.522 --> 00:10:34.615
+to see how long this
+command took on average
+
+00:10:34.665 --> 00:10:38.550
+across all services.
+Here I'm grouping by service.
+
+00:10:39.540 --> 00:10:45.290
+Pretty simple. You can set up a lot
+of monitoring with just these examples.
+
+00:10:45.680 --> 00:10:51.190
+In fact,
+most of our metrics are based on them.
+
+00:10:51.860 --> 00:10:56.850
+A gauge is probably
+the easiest metric to plot.
+
+00:10:56.900 --> 00:11:01.730
+Just plot the value. It jumps up and down.
+
+00:11:01.780 --> 00:11:06.910
+There's a plateau here because
+we have a little problem.
+
+00:11:06.960 --> 00:11:09.810
+It stalls Redis and spoils everything.
+
+00:11:09.860 --> 00:11:12.213
+We know about it. We'll fix it someday.
+
+00:11:13.300 --> 00:11:15.710
+Here's another example.
+
+00:11:16.020 --> 00:11:21.407
+Notice the duplicates
+in the command label.
+
+00:11:21.457 --> 00:11:23.634
+There are too many identical lines.
+
+00:11:23.684 --> 00:11:27.270
+We run several instances of one service.
+
+00:11:27.320 --> 00:11:32.990
+Each records its own metric,
+so the same command appears several times.
+
+00:11:33.260 --> 00:11:36.470
+Want the maximum across all services?
+
+00:11:36.520 --> 00:11:40.510
+Use max. It takes values
+from all the instances.
+
+00:11:40.560 --> 00:11:42.443
+A nice chart with no duplicates.
+
+00:11:43.600 --> 00:11:44.890
+How can we use this?
+
+00:11:44.940 --> 00:11:49.730
+I just picked the first chart I found.
+
+00:11:49.780 --> 00:11:52.610
+Two metrics on one chart.
+
+00:11:52.660 --> 00:11:55.450
+One shows how many bytes
+the service received.
+
+00:11:55.500 --> 00:12:01.010
+The other shows bytes sent over
+the network as a negative value.
+
+00:12:01.060 --> 00:12:05.230
+That shows us how much
+bandwidth the service uses,
+
+00:12:05.280 --> 00:12:11.090
+so we can react to anomalies
+if it starts acting up.
+
+00:12:11.940 --> 00:12:17.810
+Here's another one I really like.
+We have lots of these charts.
+
+00:12:18.260 --> 00:12:24.350
+We look at the number
+of messages we send to Kafka.
+
+00:12:24.400 --> 00:12:29.870
+If a Kafka topic isn't receiving messages,
+
+00:12:29.920 --> 00:12:33.330
+something's wrong with the service.
+We mark it in red.
+
+00:12:33.620 --> 00:12:36.210
+Even one message turns it green.
+
+00:12:36.260 --> 00:12:40.590
+This is a special case.
+It's our dev environment.
+
+00:12:40.640 --> 00:12:45.910
+Every half hour,
+tests run through all the features.
+
+00:12:45.960 --> 00:12:48.390
+That's when everything turns green.
+
+00:12:48.660 --> 00:12:52.010
+That's good enough for dev.
+
+00:12:52.060 --> 00:12:53.970
+In production, it's all green.
+
+00:12:54.400 --> 00:12:59.350
+There are plenty of other
+things you can plot.
+
+00:12:59.400 --> 00:13:04.350
+You can make some beautiful
+and useful charts.
+
+00:13:04.400 --> 00:13:08.350
+These are from the web.
+I don't know what they're measuring.
+
+00:13:08.400 --> 00:13:13.350
+A histogram and a heat map.
+It's essentially the same histogram,
+
+00:13:13.400 --> 00:13:16.350
+just drawn a little differently.
+
+00:13:16.400 --> 00:13:21.350
+At the top right we have gauges.
+I think one shows
+
+00:13:21.400 --> 00:13:24.580
+how much memory was in use
+at the last reading.
+
+00:13:24.630 --> 00:13:27.330
+You can also use a pie chart.
+
+00:13:27.380 --> 00:13:32.195
+And other charts too. I'm not keen
+on all the bells and whistles.
+
+00:13:32.245 --> 00:13:33.657
+I just use these.
+
+00:13:34.220 --> 00:13:37.510
+What tools can we use for this?
+
+00:13:37.560 --> 00:13:40.870
+We use Grafana. I love Grafana,
+so Grafana it is.
+
+00:13:41.300 --> 00:13:43.890
+Grafana handles visualization.
+
+00:13:43.940 --> 00:13:47.010
+It can use different data sources,
+
+00:13:47.480 --> 00:13:49.990
+like Prometheus or VictoriaMetrics.
+
+00:13:50.859 --> 00:13:53.683
+Prometheus is a classic.
+As for VictoriaMetrics,
+
+00:13:53.733 --> 00:13:57.086
+our ops team says it works better.
+That's why we use it.
+
+00:13:57.136 --> 00:14:03.290
+Other tools include Kibana,
+Datadog, Netdata and Zabbix.
+
+00:14:03.340 --> 00:14:06.130
+Each probably has its strengths.
+
+00:14:06.180 --> 00:14:11.704
+I know our ops team
+uses Zabbix and Netdata.
+
+00:14:11.754 --> 00:14:18.390
+Support also uses Kibana for some reason,
+though Grafana has that feature too.
+
+00:14:19.200 --> 00:14:25.350
+Here's roughly how metrics
+hook into services.
+
+00:14:25.900 --> 00:14:30.748
+Our services are on the left.
+They need to expose one endpoint
+
+00:14:30.798 --> 00:14:33.970
+with data in a specific text format.
+
+00:14:34.020 --> 00:14:36.810
+It just lists all the values.
+
+00:14:36.860 --> 00:14:41.837
+Every few seconds Prometheus
+queries the application,
+
+00:14:41.887 --> 00:14:45.470
+reads the metrics and stores them.
+
+00:14:45.520 --> 00:14:52.210
+When someone opens Grafana,
+it queries the database, Prometheus.
+
+00:14:52.620 --> 00:14:57.730
+That's the pull model. There's also push,
+
+00:14:57.780 --> 00:15:02.090
+where the application sends
+metrics whenever it feels like it.
+
+00:15:02.140 --> 00:15:07.190
+I've never seen anyone do that, though.
+
+00:15:08.040 --> 00:15:10.217
+This is probably the simplest option.
+
+00:15:10.980 --> 00:15:12.275
+What should we record?
+
+00:15:12.780 --> 00:15:17.332
+If you're starting from scratch,
+begin with the hardware and platform
+
+00:15:17.382 --> 00:15:22.221
+you're running on. CPU,
+memory, Kubernetes metrics,
+
+00:15:22.271 --> 00:15:27.510
+garbage collector stats
+from your app, and so on.
+
+00:15:27.780 --> 00:15:31.090
+You can record lots of metrics.
+They're all useful…
+
+00:15:31.140 --> 00:15:33.730
+Well, not all, but many of them.
+
+00:15:34.500 --> 00:15:39.510
+Once you've got the basics,
+move on to more advanced metrics.
+
+00:15:39.560 --> 00:15:46.360
+Anything to do with storage.
+Connections to the database or Redis,
+
+00:15:46.700 --> 00:15:49.510
+query execution times. Very useful.
+
+00:15:49.560 --> 00:15:51.190
+It helps us a lot.
+
+00:15:51.740 --> 00:15:55.131
+We spotted a huge number of problems
+
+00:15:55.181 --> 00:15:59.910
+once we started timing each SQL query.
+
+00:16:01.180 --> 00:16:05.290
+Incoming requests, requests per second,
+processing time and so on.
+
+00:16:06.460 --> 00:16:08.770
+Message brokers and logs.
+
+00:16:08.820 --> 00:16:13.530
+It's also useful to count
+the log entries you write.
+
+00:16:13.720 --> 00:16:18.290
+That makes it easy to set
+up an alert and wake up
+
+00:16:18.340 --> 00:16:21.250
+every time there's even a single error.
+
+00:16:21.900 --> 00:16:28.700
+Some of our teams derive metrics
+from logs in Kibana and Elasticsearch.
+
+00:16:29.940 --> 00:16:33.770
+They count the logs that
+actually reach Elasticsearch.
+
+00:16:33.820 --> 00:16:37.101
+That seems a bit convoluted to me.
+
+00:16:37.151 --> 00:16:41.110
+It's more natural to use metrics directly.
+
+00:16:41.466 --> 00:16:43.525
+Once you have technical metrics,
+
+00:16:43.575 --> 00:16:47.850
+it helps to add business metrics.
+
+00:16:47.900 --> 00:16:52.790
+Completed transactions,
+orders, logins on the website.
+
+00:16:52.840 --> 00:16:55.130
+Whatever your service does.
+
+00:16:55.400 --> 00:16:58.930
+That helps you spot issues in your code
+
+00:16:58.980 --> 00:17:03.590
+and in the systems you integrate with.
+
+00:17:03.880 --> 00:17:07.770
+For instance,
+banks in Russia had an issue recently.
+
+00:17:07.820 --> 00:17:14.620
+For a while,
+they weren't processing transactions.
+
+00:17:15.520 --> 00:17:19.470
+Our metrics showed a drop in orders.
+
+00:17:19.530 --> 00:17:22.060
+We checked.
+Everything was fine on our end.
+
+00:17:22.110 --> 00:17:25.699
+Then we read in the news that
+the banks were having problems.
+
+00:17:28.380 --> 00:17:30.630
+Why collect metrics at all?
+
+00:17:31.120 --> 00:17:35.210
+To plot charts and set up monitoring.
+
+00:17:35.720 --> 00:17:40.770
+Monitoring means using the metrics
+you collect to track system health.
+
+00:17:40.820 --> 00:17:45.030
+That includes automatic notifications,
+or alerting.
+
+00:17:45.105 --> 00:17:48.753
+The goal is to detect issues
+automatically while you're asleep
+
+00:17:48.803 --> 00:17:52.710
+or when you have too many
+services to keep an eye on.
+
+00:17:54.200 --> 00:17:59.597
+Very modest of me. This is my dashboard.
+I think it's very good.
+
+00:17:59.647 --> 00:18:04.243
+When I open it,
+I see the key metrics right away.
+
+00:18:04.293 --> 00:18:10.170
+I can tell if things are running well
+or if something went wrong earlier.
+
+00:18:10.220 --> 00:18:14.362
+If I see an anomaly,
+I can use this dashboard
+
+00:18:14.412 --> 00:18:17.506
+to inspect every part of the system.
+
+00:18:17.556 --> 00:18:23.670
+We've got charts for just about
+every metric we can collect.
+
+00:18:24.200 --> 00:18:28.916
+Building a dashboard like this is hard.
+That's a downside of metrics.
+
+00:18:28.966 --> 00:18:33.683
+But Grafana has lots of ready-made
+dashboards on its website.
+
+00:18:33.733 --> 00:18:37.390
+Download one and you've
+got a starting point.
+
+00:18:37.440 --> 00:18:43.550
+Still, be careful.
+If a metric looks wrong,
+
+00:18:43.600 --> 00:18:48.790
+it may well be. Check how it's collected.
+
+00:18:49.580 --> 00:18:52.458
+We had a great example of this.
+
+00:18:52.508 --> 00:18:58.070
+There's an official dashboard for Hikari.
+
+00:18:58.120 --> 00:19:00.754
+It's a Java connection pool.
+
+00:19:00.804 --> 00:19:03.682
+Several metrics on that
+dashboard were wrong.
+
+00:19:03.732 --> 00:19:07.586
+We were reading them incorrectly.
+
+00:19:07.636 --> 00:19:14.330
+I think it was the average time
+to acquire a lock on a connection.
+
+00:19:15.180 --> 00:19:17.610
+By the time we spotted the mistake,
+
+00:19:17.660 --> 00:19:21.890
+that panel was on every
+dashboard in the company.
+
+00:19:23.360 --> 00:19:24.460
+Alerts.
+
+00:19:25.240 --> 00:19:27.829
+They're easy to set up in Grafana.
+
+00:19:28.020 --> 00:19:33.750
+Write a query that draws
+a chart and set up a trigger.
+
+00:19:33.800 --> 00:19:37.290
+It runs at an interval you specify.
+It's all configurable.
+
+00:19:37.900 --> 00:19:41.550
+Set the upper or lower limit
+you don't want to cross.
+
+00:19:41.600 --> 00:19:45.942
+When it fires,
+you can use any channel you've configured.
+
+00:19:45.992 --> 00:19:52.792
+Telegram, SMS, carrier pigeon,
+whatever you like.
+
+00:19:53.300 --> 00:19:57.430
+A notification goes out
+and someone responds.
+
+00:19:57.500 --> 00:20:02.664
+For example, our Kafka consumer
+lag suddenly started growing,
+
+00:20:02.714 --> 00:20:05.750
+and we got a Telegram notification.
+
+00:20:07.080 --> 00:20:11.510
+Of course, we also have a monitoring team.
+
+00:20:11.560 --> 00:20:13.270
+They watch the alerts.
+
+00:20:13.320 --> 00:20:19.850
+If an alert fires, they call us
+in the middle of the night to fix it.
+
+00:20:21.140 --> 00:20:22.770
+Some tips on metrics.
+
+00:20:23.320 --> 00:20:25.379
+More metrics are better than fewer.
+
+00:20:26.300 --> 00:20:28.967
+Metrics are extremely lightweight.
+
+00:20:29.017 --> 00:20:31.194
+One service can record thousands.
+
+00:20:31.244 --> 00:20:34.148
+In our dev environment,
+one service returns
+
+00:20:34.198 --> 00:20:39.790
+10,000 to 20,000 metrics every
+time Prometheus scrapes it.
+
+00:20:41.400 --> 00:20:43.890
+And nobody complains there are too many.
+
+00:20:45.180 --> 00:20:47.850
+Collect metrics on everything.
+
+00:20:47.940 --> 00:20:52.210
+Anything that might go
+wrong or looks suspicious,
+
+00:20:52.920 --> 00:20:55.476
+measure it even if you don't need it yet.
+
+00:20:55.526 --> 00:20:57.585
+When you need to plot a chart,
+
+00:20:57.635 --> 00:21:03.321
+you'll already have historical data
+
+00:21:03.371 --> 00:21:08.150
+and you'll see what the values used to be.
+
+00:21:10.200 --> 00:21:14.650
+Know the typical values on your dashboard.
+
+00:21:14.900 --> 00:21:19.970
+Then you can spot anomalies
+at a glance and respond right away.
+
+00:21:20.580 --> 00:21:25.370
+For the main charts I showed you,
+
+00:21:25.420 --> 00:21:28.310
+I have a good idea of what's normal.
+
+00:21:30.507 --> 00:21:32.684
+Compare the numbers before and after.
+
+00:21:32.734 --> 00:21:37.530
+A lot of developers skip this step.
+
+00:21:37.580 --> 00:21:42.490
+I've seen it on my own team too.
+
+00:21:42.540 --> 00:21:47.310
+A developer decides
+something needs optimizing.
+
+00:21:47.360 --> 00:21:50.450
+Something about the code looks off.
+
+00:21:50.580 --> 00:21:54.970
+He optimizes it. Then we compare
+the numbers before and after.
+
+00:21:55.020 --> 00:21:58.490
+Turns out nothing has changed.
+
+00:21:58.540 --> 00:22:03.610
+We dug deeper.
+He really did speed up one part,
+
+00:22:03.660 --> 00:22:08.310
+but another part got slower. Much slower.
+
+00:22:08.440 --> 00:22:11.250
+That wiped out all his gains.
+
+00:22:11.300 --> 00:22:14.230
+We ended up reverting the merge request.
+
+00:22:15.140 --> 00:22:16.870
+We spent a lot of time on it.
+
+00:22:17.460 --> 00:22:18.560
+Alerts.
+
+00:22:18.780 --> 00:22:21.150
+Fewer, better alerts.
+
+00:22:21.200 --> 00:22:28.000
+If there's a metric you
+absolutely have to monitor,
+
+00:22:29.540 --> 00:22:34.870
+one you can't do without, add an alert.
+
+00:22:34.920 --> 00:22:38.770
+If you can do without it, leave it out.
+
+00:22:39.200 --> 00:22:44.090
+Alerts shouldn't keep firing.
+
+00:22:44.140 --> 00:22:45.890
+There are two possibilities.
+
+00:22:45.940 --> 00:22:50.110
+Either things keep breaking…
+
+00:22:50.160 --> 00:22:53.270
+In which case, my condolences.
+
+00:22:53.580 --> 00:22:57.562
+Or your alerts are misconfigured
+
+00:22:57.612 --> 00:22:59.318
+and don't need a response.
+
+00:22:59.368 --> 00:23:01.250
+In that case, just delete them.
+
+00:23:01.300 --> 00:23:03.130
+Otherwise you get so much noise
+
+00:23:03.180 --> 00:23:06.610
+that everyone stops responding.
+
+00:23:08.100 --> 00:23:10.490
+There was an animation there.
+
+00:23:11.420 --> 00:23:12.520
+Traces.
+
+00:23:12.960 --> 00:23:16.608
+Tracing follows a request as it
+travels through microservices.
+
+00:23:17.120 --> 00:23:22.710
+I mentioned this when I talked
+about correlation IDs in logs.
+
+00:23:22.960 --> 00:23:28.970
+One thing tracing does is add
+an identifier to the logs.
+
+00:23:29.020 --> 00:23:35.370
+That one value lets you find
+log entries across every service
+
+00:23:35.700 --> 00:23:37.583
+that relate to the same request.
+
+00:23:38.960 --> 00:23:45.470
+Tracing also collects
+a wealth of extra information
+
+00:23:45.520 --> 00:23:47.330
+that can help you.
+
+00:23:47.380 --> 00:23:48.535
+What for?
+
+00:23:48.585 --> 00:23:50.585
+Investigating performance issues.
+
+00:23:50.635 --> 00:23:55.630
+You can't monitor your system
+with it the way you can with metrics,
+
+00:23:55.680 --> 00:23:58.570
+but it's still very useful.
+
+00:23:59.800 --> 00:24:01.830
+Second, finding bottlenecks.
+
+00:24:02.040 --> 00:24:06.390
+Suppose a metric tells
+you something is slow.
+
+00:24:06.440 --> 00:24:11.630
+Tracing tells you exactly
+which part is slow.
+
+00:24:11.940 --> 00:24:14.710
+You can also find what's
+blocking a process.
+
+00:24:14.760 --> 00:24:19.350
+If a request never reaches
+a link in the chain,
+
+00:24:19.400 --> 00:24:22.870
+the trace shows how far it
+got and where it stopped.
+
+00:24:25.360 --> 00:24:27.610
+Just two terms to learn.
+
+00:24:27.660 --> 00:24:31.370
+A trace is the full path of a request.
+
+00:24:31.420 --> 00:24:35.590
+It's made up of spans arranged in a tree.
+
+00:24:36.320 --> 00:24:39.010
+A span is one processing step.
+
+00:24:39.840 --> 00:24:42.930
+The pictures might make this clearer.
+
+00:24:43.060 --> 00:24:45.670
+On the left is the trace tree.
+
+00:24:45.720 --> 00:24:50.530
+On the right is how
+tracing tools display it.
+
+00:24:51.040 --> 00:24:54.930
+The horizontal bars are spans.
+Together they form a trace.
+
+00:24:56.220 --> 00:24:58.730
+Here's what it looks like in Grafana.
+
+00:25:01.040 --> 00:25:04.170
+Just like the previous slide.
+
+00:25:04.540 --> 00:25:05.790
+You see each step.
+
+00:25:05.840 --> 00:25:10.130
+Each service has its own color.
+You can see the timings
+
+00:25:11.380 --> 00:25:14.190
+and a count of something else.
+
+00:25:14.620 --> 00:25:15.870
+A lot of it.
+
+00:25:15.960 --> 00:25:22.730
+For example, traces helped
+us find an N+1 query problem.
+
+00:25:22.780 --> 00:25:24.930
+Say you're using Hibernate.
+
+00:25:24.980 --> 00:25:26.490
+And under the hood?
+
+00:25:26.540 --> 00:25:29.190
+It loads the whole database in a loop.
+
+00:25:30.660 --> 00:25:33.550
+This second example is from Kibana.
+
+00:25:34.400 --> 00:25:36.530
+Traces collect a lot of information.
+
+00:25:36.580 --> 00:25:39.690
+Besides this chart with the bars,
+
+00:25:39.900 --> 00:25:46.700
+you can plot a distribution of request
+processing times, for instance.
+
+00:25:48.095 --> 00:25:49.195
+It's up top.
+
+00:25:49.245 --> 00:25:51.570
+There's plenty more.
+
+00:25:51.820 --> 00:25:53.690
+A service map, for instance.
+
+00:25:53.760 --> 00:25:58.570
+A trace tells us which services
+a request passed through
+
+00:25:58.620 --> 00:26:01.552
+and how long it spent in each one.
+
+00:26:01.602 --> 00:26:05.970
+So tools like Kibana can
+draw a map like this.
+
+00:26:06.020 --> 00:26:10.450
+Very useful for auditing your system.
+
+00:26:11.320 --> 00:26:13.130
+How do we set it up?
+
+00:26:14.080 --> 00:26:19.790
+Set up a service to collect and analyze
+traces, like Tempo or Kibana APM.
+
+00:26:20.220 --> 00:26:26.390
+Attach an agent to your application,
+say OpenTelemetry.
+
+00:26:26.440 --> 00:26:33.240
+Tools like Jaeger and Zipkin
+also have native options.
+
+00:26:34.580 --> 00:26:36.470
+There may be others.
+
+00:26:36.840 --> 00:26:39.070
+And it just works.
+
+00:26:39.120 --> 00:26:41.550
+Here's the basic setup.
+
+00:26:41.600 --> 00:26:45.650
+Unlike metrics, this uses a push model.
+
+00:26:46.000 --> 00:26:49.310
+You attach a component to your app
+
+00:26:49.360 --> 00:26:52.130
+that instruments your code
+
+00:26:52.200 --> 00:26:53.839
+and your libraries,
+
+00:26:53.889 --> 00:26:56.242
+and sends traces to storage.
+
+00:26:56.292 --> 00:26:58.550
+The UI reads the stored data
+
+00:26:58.600 --> 00:27:00.870
+and lets you analyze it.
+
+00:27:01.460 --> 00:27:03.050
+What tools are available?
+
+00:27:03.100 --> 00:27:04.530
+Again, there are lots.
+
+00:27:04.580 --> 00:27:09.875
+Here are a few that came to mind.
+
+00:27:09.925 --> 00:27:11.025
+Grafana Tempo.
+
+00:27:11.075 --> 00:27:13.130
+Again, I love Grafana.
+
+00:27:13.640 --> 00:27:17.210
+It's a cool tool,
+but it didn't work that well for us.
+
+00:27:17.560 --> 00:27:18.890
+Kibana APM.
+
+00:27:19.720 --> 00:27:21.250
+It runs on Elasticsearch.
+
+00:27:21.400 --> 00:27:25.850
+It worked a bit better for us.
+Also a great tool.
+
+00:27:26.600 --> 00:27:32.190
+I haven't used Jaeger or Zipkin.
+They're built specifically for traces.
+
+00:27:32.240 --> 00:27:38.690
+That's less convenient for me.
+Unlike Grafana or Kibana,
+
+00:27:38.760 --> 00:27:42.670
+they don't let me see logs
+and traces side by side
+
+00:27:42.800 --> 00:27:48.230
+and use all that data to put
+together the full picture.
+
+00:27:48.840 --> 00:27:53.590
+These diagrams come
+from the tools' official websites.
+
+00:27:53.800 --> 00:27:59.090
+They all work much the same
+way as on the previous slide.
+
+00:27:59.140 --> 00:28:02.428
+We have an application
+and attach an agent to it.
+
+00:28:02.478 --> 00:28:08.050
+The agent sends data to storage,
+where the UI reads it.
+
+00:28:09.020 --> 00:28:11.130
+It's really easy to set up.
+
+00:28:12.760 --> 00:28:16.870
+Let me show you a case where
+tracing really helped us.
+
+00:28:17.060 --> 00:28:21.964
+These charts aren't pretty
+because they're synthetic.
+
+00:28:22.014 --> 00:28:28.670
+I reproduced the issue in our dev
+environment under a test load.
+
+00:28:29.140 --> 00:28:34.650
+That spike is where I started the tests.
+We're interested in the right side.
+
+00:28:35.957 --> 00:28:37.193
+Here's what happened.
+
+00:28:37.243 --> 00:28:41.310
+We spotted a request on our charts
+
+00:28:41.360 --> 00:28:44.470
+that we expected to be really fast.
+
+00:28:44.520 --> 00:28:46.590
+Everything was cached.
+
+00:28:46.640 --> 00:28:50.430
+We only made two database queries.
+
+00:28:50.480 --> 00:28:54.910
+But here, for example,
+it takes around 10 milliseconds.
+
+00:28:54.960 --> 00:28:57.830
+That's slow for this particular request.
+
+00:28:57.880 --> 00:29:03.410
+Worse still,
+the peak jumped to half a second.
+
+00:29:03.940 --> 00:29:06.050
+The metrics didn't tell us why.
+
+00:29:06.177 --> 00:29:08.413
+We investigated and added more metrics
+
+00:29:08.463 --> 00:29:12.470
+where we thought the problem was.
+
+00:29:12.760 --> 00:29:15.790
+These are some of the resulting charts.
+
+00:29:15.840 --> 00:29:19.190
+It turned out that the parts we suspected
+
+00:29:19.240 --> 00:29:22.110
+took just a few microseconds.
+
+00:29:22.160 --> 00:29:24.570
+Nowhere near half a second.
+
+00:29:25.020 --> 00:29:27.830
+After a long search, we enabled tracing.
+
+00:29:27.880 --> 00:29:31.337
+This was the first trace we saw.
+
+00:29:31.387 --> 00:29:33.887
+It's an actual trace from that endpoint.
+
+00:29:33.937 --> 00:29:36.687
+The request goes through two gateways,
+
+00:29:36.737 --> 00:29:39.855
+calls the cache twice
+and queries the database twice.
+
+00:29:39.905 --> 00:29:44.170
+That's 10 milliseconds in total,
+including all network delays.
+
+00:29:44.820 --> 00:29:47.472
+That wasn't it. We kept looking.
+
+00:29:47.522 --> 00:29:50.419
+We found a trace with a cache miss.
+
+00:29:50.469 --> 00:29:54.717
+It's not in the screenshot.
+I think it took 50 milliseconds.
+
+00:29:54.767 --> 00:29:57.450
+Still well under half a second.
+Fine by us.
+
+00:29:57.880 --> 00:30:02.595
+In Kibana,
+we selected the latency range we wanted,
+
+00:30:02.645 --> 00:30:05.450
+the slowest requests.
+
+00:30:05.600 --> 00:30:10.770
+And we saw this gap
+between two cache calls.
+
+00:30:10.820 --> 00:30:15.730
+We checked the code. Just two
+consecutive lines, two cache calls.
+
+00:30:16.900 --> 00:30:21.770
+We dug deeper.
+The cached object was so big
+
+00:30:21.820 --> 00:30:25.170
+that deserializing it
+took 100 milliseconds.
+
+00:30:27.100 --> 00:30:32.670
+That's how a trace narrowed
+the problem down to two lines of code.
+
+00:30:33.140 --> 00:30:36.810
+How we fixed it is another story.
+
+00:30:36.860 --> 00:30:37.960
+We didn't.
+
+00:30:39.560 --> 00:30:40.660
+A few tips.
+
+00:30:40.900 --> 00:30:43.650
+Traces are fairly heavyweight.
+
+00:30:43.700 --> 00:30:46.510
+They collect more data than logs,
+
+00:30:46.560 --> 00:30:51.336
+which can slow down your application
+
+00:30:51.386 --> 00:30:55.230
+and put a strain on storage.
+
+00:30:55.500 --> 00:30:58.030
+Use sampling in production.
+
+00:30:58.080 --> 00:31:02.530
+Sampling means choosing a strategy
+
+00:31:02.580 --> 00:31:05.463
+for how many traces to keep
+and how many to skip.
+
+00:31:05.820 --> 00:31:11.890
+Random sampling is simplest. Each trace
+has, say, a 1% chance of being recorded.
+
+00:31:11.940 --> 00:31:13.190
+We skip the rest.
+
+00:31:14.300 --> 00:31:20.549
+You won't see the full picture,
+but you'll catch some cases.
+
+00:31:20.599 --> 00:31:24.011
+In dev, it's better to record
+everything without sampling.
+
+00:31:24.061 --> 00:31:28.730
+Testers may find a case you'll
+never be able to reproduce yourself.
+
+00:31:28.780 --> 00:31:34.970
+The traces show the whole scenario,
+every request. It's great.
+
+00:31:35.760 --> 00:31:37.410
+Don't add unnecessary spans.
+
+00:31:40.340 --> 00:31:44.090
+Adding a span is easy.
+All it takes is an annotation.
+
+00:31:44.140 --> 00:31:50.270
+It's just as easy to clutter your traces.
+They'll take up a lot of space.
+
+00:31:51.300 --> 00:31:55.010
+Only add extra spans
+to investigate a specific issue.
+
+00:31:55.740 --> 00:32:00.830
+Once it's in place,
+check its impact on production.
+
+00:32:00.880 --> 00:32:05.270
+It can affect both memory and CPU usage.
+
+00:32:05.320 --> 00:32:09.510
+It creates a lot of objects
+and instruments your code.
+
+00:32:09.700 --> 00:32:11.870
+So there can be problems.
+
+00:32:13.025 --> 00:32:14.125
+To sum up,
+
+00:32:14.175 --> 00:32:17.090
+tracing shows you what's under the hood.
+
+00:32:17.940 --> 00:32:22.610
+It's easy to set up and easy to use.
+
+00:32:22.760 --> 00:32:24.990
+It really takes just 5 to 10 minutes.
+
+00:32:25.360 --> 00:32:30.450
+Try it. You'll be surprised how
+many issues you spot right away.
+
+00:32:32.100 --> 00:32:33.510
+Almost done.
+
+00:32:34.460 --> 00:32:36.530
+Let's wrap up.
+
+00:32:36.580 --> 00:32:39.986
+Get good at working with logs.
+Centralized collection,
+
+00:32:40.036 --> 00:32:43.330
+analysis and good tools.
+
+00:32:43.680 --> 00:32:45.970
+Put metrics everywhere. They're cheap.
+
+00:32:46.920 --> 00:32:49.710
+They tell you a lot. They're a must.
+
+00:32:50.320 --> 00:32:53.970
+Improve monitoring
+and alerting at your company.
+
+00:32:55.140 --> 00:32:58.270
+Roll out tracing.
+
+00:33:00.920 --> 00:33:03.710
+There's a GIF here. He goes like this.
+
+00:33:04.080 --> 00:33:05.210
+Questions?
+
+00:33:07.920 --> 00:33:12.510
+By the way,
+we have a company representative here.
+
+00:33:12.740 --> 00:33:17.190
+She brought a couple of prizes
+for the best question.
+
+00:33:17.240 --> 00:33:19.929
+I'll pick a winner, entirely subjectively.
+
+00:33:19.979 --> 00:33:22.570
+They'll get a T-shirt and a notebook.
+
+00:33:23.120 --> 00:33:24.220
+Now, questions.
+
+00:33:33.700 --> 00:33:35.930
+– Hi!
+
+00:33:36.260 --> 00:33:39.990
+I have a question. Do you index your logs?
+
+00:33:40.040 --> 00:33:43.730
+If so, how do you do it?
+
+00:33:44.720 --> 00:33:48.450
+– We do. We use the ELK stack.
+
+00:33:48.500 --> 00:33:50.730
+Kibana, Elasticsearch.
+
+00:33:51.020 --> 00:33:54.110
+We write the logs to Elasticsearch.
+
+00:33:54.160 --> 00:34:00.010
+Elasticsearch automatically
+applies its own rules
+
+00:34:01.140 --> 00:34:02.350
+to build indexes.
+
+00:34:02.400 --> 00:34:05.010
+Because we log in JSON,
+
+00:34:05.493 --> 00:34:08.258
+we get a good index.
+We can find lots of things
+
+00:34:08.308 --> 00:34:09.710
+very easily.
+
+00:34:10.040 --> 00:34:11.990
+Unlike with Loki.
+
+00:34:12.040 --> 00:34:15.990
+Loki doesn't index log content.
+It searches through it like grep.
+
+00:34:16.040 --> 00:34:18.670
+So it has its limitations.

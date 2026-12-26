@@ -1,0 +1,88 @@
+---
+postId: "helping-engineers-speak"
+locale: "en"
+title: "How I helped engineers on my team become speakers"
+description: "How a grime clash inspired a debate in Bishkek, a Java Guild chat turned into a talk, and Nikita and I used our one-to-ones to prepare for MERGE."
+---
+
+import TalkVideo from "../../components/TalkVideo.astro";
+
+At **05:30** in the recording from Bishkek, the audience gets instructions on how to cheer for their team. One side is supposed to clap. The other gets to boo. Four engineers are on stage arguing over whether someone who automates tests counts as a software developer.
+
+I’d joined the conference remotely and had already given [my talk on testing](/en/blog/talk-testing-tbd/). The idea for the showdown came from another part of my life.
+
+## How grime made its way to Bishkek
+
+I run [Grime Over Here](/en/things/goh/), a project devoted to a genre of music that came out of the UK. In a grime *clash*, two MCs take turns on the mic. You can come prepared with a great verse, only for your opponent to say something that makes you rethink your reply on the spot. The crowd can tell whether you were listening.
+
+I wanted to try this with engineers. Developers and testers had been debating the boundary between their jobs for years. I suggested a clash and helped the teams prepare their arguments. We worked on a format that would give the speakers a reason to listen to each other and the audience a chance to weigh in.
+
+[In Bishkek on 7 October 2022](https://devkg.com/ru/meropriyatie-battl-konferentsiya-razrabotchik-li-tester-avtomatizator-da-ili-net-1373), our host, Dina Izmailova, introduced the two sides as if they were in opposite corners of a boxing ring. Ivan Samoylov and Arsen represented the developers. By then Ivan had worked as a tester, a business analyst, a systems analyst and a Java developer. Here he was, about to draw a line he’d crossed several times himself.
+
+## Ivan and the question of starting from scratch
+
+At **07:03** in the [recording of the debate](/en/blog/talk-testing-tbd/#other-talks-that-day), Ivan gives an example. You can use a tool to record a user’s actions and turn them into an automated test without writing a line of code. Does that make you a developer?
+
+The testers turn the question around. An experienced developer can go weeks without writing code and still do valuable work for the team. Do they stop being a developer during those weeks?
+
+At **14:25** Ivan tries another angle. Who’s ever started a project from scratch, set up the build and sorted out the dependencies? The other side points out that plenty of developers spend their whole careers joining existing projects. Dina sees a way to test both assumptions. She puts the question to the people in the room and those watching online.
+
+By **16:54** the two sides are reading the chart together. People in both groups had started projects from scratch. That’s my favourite turn in the debate. Ivan could prepare his argument. What happened to it two minutes later depended on who showed up that evening.
+
+## Dmitry and the flickering screen
+
+A little over four months earlier, on 27 May, I’d organised the [first Java Guild meetup](/en/blog/talk-jvm-guild-meetup/) at Dats.Team. I encouraged engineers on my team to speak and helped them with their material. Ivan talked about who would take over testing when the team’s tester went on holiday. Dmitry Rudopysov went second. He used a currency calculator to demonstrate the move from the Java Stream API to Flux.
+
+In Bishkek, Dmitry spoke right after my remote presentation. At **01:38** in [his recording](/en/blog/talk-testing-tbd/#other-talks-that-day), he picks up on a point I’d made about writing integration tests. Then the screen starts flickering. A message appears promising that the session will resume shortly.
+
+While someone sorts out the equipment, Dmitry gets to the part that means the most to me. At **02:06** he explains where his topic came from. People in our Java Guild chat had been discussing why it was so hard to set up objects for a test. That conversation grew into a conference talk on integration test infrastructure in Java.
+
+At **03:57** Dina tells the audience that I started the community and that Dmitry had become a regular speaker. When I set up the guild, I wanted people to have someone to turn to with questions from their day-to-day work. Now one of those questions had found an audience in another city.
+
+Once the screen was working again, Dmitry showed how many things a single object could be connected to in a real application. Then he pared it down to a user with a first name, a surname and a cat. With a model that small, you could see how to set up the test data and how to tell someone exactly which field had caused a test to fail.
+
+## Nikita and the gap between two lines of code
+
+Nikita Gordeev and I set aside part of our regular one-to-ones to work on his talk together. As his manager, I wanted the preparation to have a place on my calendar too. On 26 April 2025 he gave a talk in Russian, [How to Look Under the Hood on the Move](https://tatarstan2025.mergeconf.ru/speakers/development/backend/gordeev), at MERGE in Innopolis. The programme lists it as a junior-level session. Nikita opens by explaining that he’s speaking to people just getting started with observability.
+
+<TalkVideo slug="merge-2025-observability" title="Nikita Gordeev. Observability, or How to Look Under the Hood on the Move" subtitles="en" />
+
+The talk is in Russian. English subtitles are on by default. You can switch to Russian or turn them off in the player.
+
+[Video backup (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQB3JB-F1YunQror9jOkNV5eATjwCQhytD3NMxh9G0KndT0?e=UEeNYM)
+
+<details>
+<summary>Talk chapters</summary>
+
+- **00:00** — Nikita speaks to people who are just starting out
+- **01:07** — How to tell that everything works after a release
+- **03:42** — One request ID across several services
+- **06:09** — What you can ask your metrics
+- **07:02** — How a water meter differs from a speedometer
+- **09:10** — Metric examples on Redis commands
+- **12:11** — A Kafka message flow on a graph
+- **19:15** — What happened to an error on the monitoring dashboard
+- **23:11** — How to follow a request across services
+- **28:12** — A slow request and reproducing it on a test stand
+- **29:25** — Finding the delay in a trace
+- **30:05** — The gap between two calls to the cache
+- **32:34** — Summary
+- **33:04** — A question from the audience
+
+</details>
+
+How do you explain the difference between two kinds of metrics? Nikita starts with a water meter. Take a reading today and another in a month. Subtract the first from the second and you know how much water you used. That’s a *counter*. Now look at a speedometer. The needle moves both ways. Glance at it twice during a drive and you could easily miss your top speed. That’s a *gauge*.
+
+At **28:12** in my copy of the recording, Nikita describes a delay his team investigated. A request that usually completed quickly would sometimes take nearly half a second. The developers added measurements at the points they suspected. Those operations took microseconds. Where had the rest of the time gone?
+
+They filtered for slow requests and followed one through the system. The trace showed a gap between two calls to the cache. In the code, the calls were on consecutive lines. It turned out the application was spending time reconstructing a large object from the data it had read from the cache.
+
+At **30:36** Nikita admits they still hadn’t fixed it. I’m glad he left it there. The team could already show how they’d narrowed the search down to two lines of code. That was enough for a good talk.
+
+## What I can do before someone takes the stage
+
+If an engineer told me today that they wanted to speak but didn’t have a topic, I’d ask them to open the team chat. Which question had taken them the longest to answer lately? What had they ended up drawing or showing their colleague?
+
+I’d ask them to walk me through it at our next one-to-one. If the listener immediately objects, maybe they should get a microphone too. If they get lost in the first diagram, it might be time to try again with a user and a cat.
+
+And if the engineer thinks it’s too soon to give a talk because the ticket is still open, I’ll remember Nikita’s two lines of code.

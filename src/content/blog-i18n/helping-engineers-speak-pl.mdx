@@ -1,0 +1,88 @@
+---
+postId: "helping-engineers-speak"
+locale: "pl"
+title: "Jak pomagałem inżynierom z mojego zespołu zostać prelegentami"
+description: "Jak z grime’u narodził się pomysł na debatę w Biszkeku, z rozmowy na czacie Java Guild powstała prezentacja, a na spotkaniach z Nikitą przygotowywaliśmy się do MERGE."
+---
+
+import TalkVideo from "../../components/TalkVideo.astro";
+
+W nagraniu z Biszkeku (**05:30**) publiczność dostaje instrukcję, jak kibicować swojej drużynie. Jedni mają klaskać, drudzy buczeć. Na scenie czterech inżynierów spiera się o to, czy kogoś, kto automatyzuje testy, można nazwać programistą.
+
+W konferencji uczestniczyłem zdalnie. [Swoje wystąpienie o testowaniu](/pl/blog/talk-testing-tbd/) miałem już za sobą. Pomysł na taki pojedynek zaczerpnąłem z zupełnie innej dziedziny życia.
+
+## Jak grime trafił do Biszkeku
+
+Prowadzę [Grime Over Here](/pl/things/goh/), projekt poświęcony muzyce grime, która narodziła się w Wielkiej Brytanii. W tej kulturze jest coś takiego jak *clash*. Dwóch MC na zmianę bierze do ręki mikrofon. Możesz przygotować świetną zwrotkę, a potem przeciwnik powie coś, co zmusi cię do wymyślenia odpowiedzi na poczekaniu. Publiczność od razu usłyszy, czy go słuchałeś.
+
+Chciałem tego spróbować z inżynierami. Programiści i testerzy od dawna spierali się o to, gdzie przebiega granica między ich zawodami. Zaproponowałem pojedynek i pomagałem uczestnikom przygotować argumenty. Wspólnie zastanawialiśmy się, jak poprowadzić dyskusję, żeby uczestnicy mieli powód słuchać siebie nawzajem, a publiczność mogła się wtrącić.
+
+[7 października 2022 roku w Biszkeku](https://devkg.com/ru/meropriyatie-battl-konferentsiya-razrabotchik-li-tester-avtomatizator-da-ili-net-1373) prowadząca spotkanie Dina Izmaiłowa przedstawiła obie drużyny jak zawodników w przeciwnych narożnikach ringu. Programistów reprezentowali Ivan Samoylov i Arsen. Ivan zdążył już pracować jako tester, analityk biznesowy, analityk systemowy i programista Javy. Teraz miał wyznaczyć granicę, którą sam kilka razy przekroczył.
+
+## Ivan i projekt od zera
+
+Ivan podaje przykład, który można usłyszeć w [nagraniu debaty](/pl/blog/talk-testing-tbd/#inne-wystąpienia-tego-dnia) (**07:03**). Wystarczy użyć narzędzia, które rejestruje czynności użytkownika, żeby stworzyć automatyczny scenariusz testowy bez napisania choćby jednej linijki kodu. Czy to wystarczy, żeby nazwać się programistą?
+
+Testerzy odwracają pytanie. Doświadczony programista też potrafi całymi tygodniami nie pisać kodu, a mimo to robić dla zespołu coś bardzo pożytecznego. Czy na ten czas przestaje być programistą?
+
+Ivan proponuje inne kryterium (**14:25**). Kto choć raz stworzył projekt od zera, sam skonfigurował proces budowania aplikacji i poradził sobie z zależnościami? Pada kontrargument, że wielu programistów przez całą karierę dołącza do już istniejących projektów. Dina wpada na pomysł, jak sprawdzić oba przypuszczenia. Zaprasza do głosowania osoby na sali i widzów transmisji.
+
+Dwie minuty później obie strony już wspólnie analizują wykres (**16:54**). W obu grupach znaleźli się ludzie, którzy zakładali projekty od zera. Bardzo lubię ten moment. Ivan mógł przygotować argument. To, co się z nim stanie dwie minuty później, zależało od tego, kto tego wieczoru przyszedł na spotkanie.
+
+## Dmitry i migający ekran
+
+Nieco ponad cztery miesiące wcześniej, 27 maja, zorganizowałem w Dats.Team [pierwszy meetup Java Guild](/pl/blog/talk-jvm-guild-meetup/). Zachęcałem inżynierów z mojego zespołu do wystąpień i pomagałem im przygotować materiały. Ivan opowiadał wtedy o tym, kto przejmie testowanie, kiedy tester pójdzie na urlop. Jako drugi wystąpił Dmitry Rudopysov. Na przykładzie kalkulatora walut pokazał, jak przejść od Stream API w Javie do Fluxa.
+
+W Biszkeku Dmitry wystąpił zaraz po mnie. Na [nagraniu jego prezentacji](/pl/blog/talk-testing-tbd/#inne-wystąpienia-tego-dnia) (**01:38**) nawiązuje do mojej uwagi, że dobrze byłoby pisać testy integracyjne. W tym momencie ekran zaczyna migać. Pojawia się komunikat, że za chwilę wracamy.
+
+Zanim udaje się rozwiązać problem ze sprzętem, Dmitry opowiada o tym, co dla mnie najciekawsze. Wyjaśnia (**02:06**), skąd wziął się temat wystąpienia. Na czacie naszej Java Guild toczyła się dyskusja o tym, dlaczego tak trudno przygotować obiekty do testu. Z tej rozmowy powstała prezentacja o infrastrukturze testów integracyjnych w Javie.
+
+Chwilę później (**03:57**) Dina opowiada publiczności, że to ode mnie zaczęła się historia społeczności, a Dmitry jest już jednym z jej stałych prelegentów. Kiedy zakładałem gildię, zależało mi, żeby każdy miał do kogo się zwrócić z pytaniem, które pojawiło się w pracy. Teraz jedno z tych pytań zainteresowało ludzi w innym mieście.
+
+Gdy ekran wreszcie zadziałał, Dmitry pokazał, ile powiązań może mieć pojedynczy obiekt w prawdziwej aplikacji. A potem na slajdzie został użytkownik, który ma imię, nazwisko i kota. Na tak małym modelu łatwo pokazać, jak przygotować dane i jak wskazać człowiekowi dokładnie to pole, przez które test się nie powiódł.
+
+## Nikita i przerwa między dwiema linijkami kodu
+
+Z Nikitą regularnie spotykaliśmy się w cztery oczy. Część tego czasu przeznaczyliśmy na wspólne przygotowanie jego wystąpienia. Jako szef chciałem, żeby w moim kalendarzu też znalazł się na to czas. 26 kwietnia 2025 roku na konferencji MERGE w Innopolis Nikita Gordeev wygłosił po rosyjsku prelekcję [Jak zajrzeć pod maskę w trakcie jazdy](https://tatarstan2025.mergeconf.ru/speakers/development/backend/gordeev). W programie oznaczono ją jako Junior. Nikita od razu mówi, że kieruje ją do osób, które dopiero poznają obserwowalność systemów.
+
+<TalkVideo slug="merge-2025-observability" title="Nikita Gordeev. Observability, czyli jak zajrzeć pod maskę w trakcie jazdy" subtitles="en" />
+
+Prelekcja jest po rosyjsku. Domyślnie włączone są napisy angielskie. W menu odtwarzacza można wybrać napisy rosyjskie lub wyłączyć napisy.
+
+[Kopia zapasowa (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQB3JB-F1YunQror9jOkNV5eATjwCQhytD3NMxh9G0KndT0?e=UEeNYM)
+
+<details>
+<summary>Rozdziały prelekcji</summary>
+
+- **00:00** — Nikita zwraca się do początkujących
+- **01:07** — Jak sprawdzić, czy po wdrożeniu wszystko działa
+- **03:42** — Jeden identyfikator żądania w kilku usługach
+- **06:09** — O co można zapytać metryki
+- **07:02** — Czym wodomierz różni się od prędkościomierza
+- **09:10** — Przykłady metryk na poleceniach Redisa
+- **12:11** — Przepływ wiadomości w Kafce na wykresie
+- **19:15** — Co się stało z błędem na panelu monitoringu
+- **23:11** — Jak prześledzić drogę żądania przez usługi
+- **28:12** — Wolne żądanie i odtworzenie problemu na środowisku testowym
+- **29:25** — Szukanie opóźnienia w śladzie żądania
+- **30:05** — Przerwa między dwoma odwołaniami do pamięci podręcznej
+- **32:34** — Podsumowanie
+- **33:04** — Pytanie z sali
+
+</details>
+
+Jak wytłumaczyć różnicę między dwoma rodzajami metryk? Nikita zaczyna od wodomierza. Odczytujesz stan licznika dziś i za miesiąc. Odejmujesz jedną wartość od drugiej i już wiesz, ile wody zużyłeś. Tak działa *counter*. A teraz spójrz na prędkościomierz. Wskazówka porusza się w obie strony. Jeśli spojrzysz na nią dwa razy podczas jazdy, łatwo przegapisz moment, w którym jechałeś najszybciej. To *gauge*.
+
+Pod koniec nagrania, które zachowałem, Nikita opowiada, jak jego zespół szukał przyczyny opóźnienia (**28:12**). Obsługa żądania zwykle trwała krótko, ale czasem zajmowała prawie pół sekundy. Programiści dodali pomiary tam, gdzie podejrzewali problem. Te operacje trwały mikrosekundy. Gdzie się podziała reszta czasu?
+
+Wybrali najwolniejsze żądania i prześledzili krok po kroku drogę jednego z nich. Na wykresie między dwoma odczytami z pamięci podręcznej widniała przerwa. W kodzie te wywołania stały w sąsiednich linijkach. Okazało się, że aplikacja potrzebowała czasu na odtworzenie dużego obiektu z odczytanych danych.
+
+Chwilę później (**30:36**) Nikita przyznaje, że do dnia wystąpienia nie rozwiązali problemu. Cieszę się, że na tym zakończył tę historię. Zespół potrafił już pokazać, jak zawęził poszukiwania do dwóch linijek kodu. To wystarczyło na dobrą prezentację.
+
+## W czym mogę pomóc przed wystąpieniem
+
+Gdyby dziś przyszedł do mnie inżynier, który chciałby wystąpić, ale nie wie, o czym mówić, poprosiłbym go, żeby otworzył czat zespołu. Odpowiedź na które pytanie zajęła mu ostatnio najwięcej czasu? Co w końcu narysował albo pokazał koledze?
+
+Zaproponowałbym, żeby na naszym następnym spotkaniu spróbował wyjaśnić to mnie. Jeśli słuchacz od razu ma kontrargument, może warto dać mu mikrofon. Jeśli gubi się już na pierwszym schemacie, można spróbować jeszcze raz z użytkownikiem i jego kotem.
+
+A kiedy inżynier powie, że na wystąpienie jest za wcześnie, bo zadanie wciąż jest otwarte, przypomnę sobie dwie sąsiednie linijki kodu Nikity.
