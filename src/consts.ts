@@ -19,6 +19,7 @@ export const publishedTalkVideos: string[] = [
   "talk-cop-aeilus",
   "talk-testing-tbd",
   "talk-teamlead-responsibility",
+  "talk-java-guild-interview",
   "talk-jvm-guild-meetup",
   "talk-english-through-music",
 ];

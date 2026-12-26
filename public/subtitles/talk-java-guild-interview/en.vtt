@@ -1,0 +1,753 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.810
+– Hi!
+– Hi, everyone!
+
+00:00:01.850 --> 00:00:03.660
+I'm Dina Izmailova.
+
+00:00:03.700 --> 00:00:09.460
+I work on employee onboarding,
+training and development at Dats.team.
+
+00:00:09.500 --> 00:00:12.810
+We're holding a meetup
+here at the office today.
+
+00:00:12.850 --> 00:00:16.510
+Our Java community organised it.
+
+00:00:16.550 --> 00:00:19.210
+We're also presenting diplomas
+
+00:00:19.250 --> 00:00:22.410
+to graduates of our team lead course.
+
+00:00:22.450 --> 00:00:28.210
+So today I'm interviewing
+one of our team leads.
+
+00:00:28.250 --> 00:00:31.960
+He's one of the organisers
+of the Java community
+
+00:00:32.000 --> 00:00:34.810
+and of today's meetup.
+
+00:00:34.850 --> 00:00:36.410
+Vitaly Lyutarevich.
+
+00:00:36.450 --> 00:00:37.960
+Hi, everyone!
+
+00:00:38.000 --> 00:00:43.210
+Yes, this is the first meetup we've
+put on with our Java community.
+
+00:00:43.250 --> 00:00:45.710
+Let's see how it goes.
+
+00:00:45.750 --> 00:00:47.310
+I'm optimistic.
+
+00:00:47.350 --> 00:00:52.410
+Speaking of the Java community,
+
+00:00:52.450 --> 00:00:56.660
+you're the one who got it all started.
+
+00:00:56.700 --> 00:01:00.260
+What made you want to do that?
+
+00:01:00.300 --> 00:01:03.310
+Yes, it started with me.
+
+00:01:03.350 --> 00:01:06.960
+Before we had the community, I noticed
+
+00:01:07.000 --> 00:01:09.210
+how disconnected we all were.
+
+00:01:09.250 --> 00:01:15.410
+People worked in small teams and
+only talked to their teammates.
+
+00:01:15.450 --> 00:01:20.960
+We didn't even know how many Java
+developers we had in the company.
+
+00:01:21.000 --> 00:01:23.960
+We didn't know what technology they used.
+
+00:01:24.000 --> 00:01:28.210
+We had no way to share our experience.
+We couldn't do any of that.
+
+00:01:28.250 --> 00:01:34.310
+It was easier to talk
+to people in Telegram chats
+
+00:01:34.350 --> 00:01:40.510
+than to ask a colleague what
+technology they used on their project.
+
+00:01:40.550 --> 00:01:46.010
+So my team and I joined forces.
+
+00:01:46.050 --> 00:01:51.710
+We started building this community
+and inviting people to join.
+
+00:01:51.750 --> 00:01:57.410
+Now we've put together our first meetup
+with speakers from the Java community.
+
+00:01:57.450 --> 00:01:59.860
+We came up with a design.
+
+00:01:59.900 --> 00:02:02.060
+We've got 50 people already.
+
+00:02:02.100 --> 00:02:04.360
+The office is packed today.
+
+00:02:04.400 --> 00:02:06.410
+They're all here for the Java community.
+
+00:02:06.450 --> 00:02:08.560
+Yes, more people came than we expected.
+
+00:02:08.600 --> 00:02:11.760
+To be honest, we have mixed feelings.
+
+00:02:11.800 --> 00:02:14.910
+We're thrilled.
+Such a crowd is unusual for us.
+
+00:02:14.950 --> 00:02:16.460
+It's a real joy.
+
+00:02:16.500 --> 00:02:19.650
+Now, the logo. I've seen it.
+
+00:02:20.500 --> 00:02:23.660
+The first word out of my mouth was “Wow!”
+
+00:02:23.700 --> 00:02:26.160
+It's brilliant. I love it.
+
+00:02:26.200 --> 00:02:29.960
+Who came up with the concept?
+
+00:02:30.000 --> 00:02:32.510
+Obviously you had a designer.
+
+00:02:32.550 --> 00:02:35.560
+Did they consult you? How did it work?
+
+00:02:35.600 --> 00:02:40.960
+Did they ask for key words
+or associations? How did it go?
+
+00:02:41.000 --> 00:02:45.510
+Blood, sweat and tears
+went into that logo.
+
+00:02:45.550 --> 00:02:51.260
+At first, we just wanted a profile
+picture for our Telegram chat.
+
+00:02:51.300 --> 00:02:54.310
+Then we realised we'd
+need merchandise too.
+
+00:02:54.350 --> 00:02:56.960
+We wanted our community to stand out.
+
+00:02:57.000 --> 00:03:02.560
+Maybe we'd put the logo up at our
+meetups or use it somewhere else.
+
+00:03:02.600 --> 00:03:06.960
+The idea went through so many changes
+
+00:03:07.000 --> 00:03:11.960
+that by the end the designer who
+was helping me was swearing at me.
+
+00:03:12.000 --> 00:03:14.960
+There were so many designs and variations.
+
+00:03:15.000 --> 00:03:18.210
+Eventually we ended up with what you see.
+
+00:03:18.250 --> 00:03:21.160
+It took about six weeks.
+
+00:03:21.200 --> 00:03:23.060
+That's quite something.
+
+00:03:23.100 --> 00:03:28.510
+I think we can name
+the designer and say hello.
+
+00:03:28.550 --> 00:03:29.710
+Hi, Zhanna!
+
+00:03:29.750 --> 00:03:33.410
+Great. Thank you so much.
+It's a fantastic design.
+
+00:03:33.450 --> 00:03:35.710
+Speaking of merchandise,
+
+00:03:35.750 --> 00:03:39.560
+will the people who join the community
+
+00:03:39.600 --> 00:03:42.460
+get some of that merchandise?
+
+00:03:42.500 --> 00:03:46.460
+Or is it like with Jehovah's Witnesses?
+
+00:03:46.500 --> 00:03:50.310
+Do you have to sign away everything
+you own to become a Witness
+
+00:03:50.350 --> 00:03:53.960
+and get your hands on
+this gorgeous merchandise?
+
+00:03:54.000 --> 00:03:56.960
+I want some too. Sign me up.
+
+00:03:57.000 --> 00:04:01.560
+We don't pick and choose who gets it.
+
+00:04:01.600 --> 00:04:04.960
+It's just that we spent
+so long working on it…
+
+00:04:05.000 --> 00:04:06.960
+We put in a lot of effort.
+
+00:04:07.000 --> 00:04:08.310
+Now nobody gets any!
+
+00:04:08.350 --> 00:04:11.160
+Right. We ran out of time
+to get it printed.
+
+00:04:11.200 --> 00:04:14.060
+We barely have any T-shirts
+or anything else yet.
+
+00:04:14.100 --> 00:04:16.410
+We'll have it all by the next meetup.
+
+00:04:16.450 --> 00:04:19.260
+And to get some next time, you need to…?
+
+00:04:19.300 --> 00:04:24.460
+I think you should be an active member
+of the community and contribute.
+
+00:04:24.500 --> 00:04:28.960
+So Dats.team employees need to be
+active in the Java community.
+
+00:04:29.000 --> 00:04:32.210
+And everyone else just has
+to get a job at Dats.team,
+
+00:04:32.250 --> 00:04:35.210
+join the community and
+get the merch. Great.
+
+00:04:35.250 --> 00:04:36.410
+Very simple, yes.
+
+00:04:36.450 --> 00:04:39.710
+By the way, how long have
+you been with the company?
+
+00:04:39.750 --> 00:04:42.810
+Almost two years now.
+
+00:04:42.850 --> 00:04:47.160
+It'll be two years on 20 July.
+
+00:04:47.200 --> 00:04:51.960
+I feel like I've done so
+much here in those two years
+
+00:04:52.000 --> 00:04:57.060
+and worked in so many areas.
+I'm really happy.
+
+00:04:57.100 --> 00:04:59.610
+I even got a hoodie.
+
+00:04:59.650 --> 00:05:03.810
+Ahead of schedule, right?
+The company gives these lovely
+
+00:05:03.850 --> 00:05:06.860
+branded hoodies to people who've
+been here for three years.
+
+00:05:06.900 --> 00:05:10.360
+Vitaly managed three years in two!
+
+00:05:10.400 --> 00:05:14.210
+Did you do so well they said,
+“You're amazing, we'll give you…”?
+
+00:05:14.250 --> 00:05:15.260
+That's not true.
+
+00:05:15.300 --> 00:05:16.460
+What happened then?
+
+00:05:16.500 --> 00:05:20.960
+My colleague Evgeny Pavlov (hi, Zhenya!)
+
+00:05:21.000 --> 00:05:23.160
+just gave me his hoodie.
+
+00:05:23.200 --> 00:05:26.060
+He said, “Go and pick it up
+in my place if you want.”
+
+00:05:26.100 --> 00:05:29.660
+I really wanted it. I talked him
+into it, so he let me have it.
+
+00:05:29.700 --> 00:05:32.710
+Oh, that's how it happened!
+Great. So the more…
+
+00:05:32.750 --> 00:05:34.910
+You give me too much credit.
+
+00:05:34.950 --> 00:05:39.610
+But hang on. You've won over
+your more experienced colleagues
+
+00:05:39.650 --> 00:05:44.110
+so much that they give you their
+company gear. That's a good sign.
+
+00:05:44.150 --> 00:05:48.710
+Yes. When I joined the team,
+I was surprised.
+
+00:05:48.750 --> 00:05:50.960
+It seemed to me… Well, it was true.
+
+00:05:51.000 --> 00:05:55.210
+Everyone had more skills,
+more experience. They knew the project.
+
+00:05:55.250 --> 00:05:58.960
+I spent my first month watching everyone,
+
+00:05:59.000 --> 00:06:01.960
+seeing what I could
+learn from each person.
+
+00:06:02.000 --> 00:06:05.960
+I think I grew enormously
+working with them.
+
+00:06:06.000 --> 00:06:10.560
+I'm still on very good
+terms with all of them.
+
+00:06:10.600 --> 00:06:15.960
+I had no idea that's how
+you felt when you joined.
+
+00:06:16.000 --> 00:06:19.460
+And you're a team lead.
+When you started here,
+
+00:06:19.500 --> 00:06:22.160
+did you join as a team lead?
+
+00:06:22.200 --> 00:06:23.260
+Yes.
+
+00:06:23.300 --> 00:06:26.960
+Then tell me more. How did that happen?
+
+00:06:27.000 --> 00:06:29.960
+You felt everyone around you
+was more… How do I put it?
+
+00:06:30.000 --> 00:06:33.510
+They hired you as team lead even
+though you felt less skilled?
+
+00:06:33.550 --> 00:06:38.560
+I'd come from a bank. You don't get
+that range of technologies there,
+
+00:06:38.600 --> 00:06:41.960
+at least on most projects.
+
+00:06:42.000 --> 00:06:45.310
+I do love the bank, of course. Hi, folks!
+
+00:06:45.350 --> 00:06:50.210
+But I didn't have enough experience.
+
+00:06:50.250 --> 00:06:54.960
+There were technologies I hadn't tried,
+databases I hadn't worked with,
+
+00:06:55.000 --> 00:06:59.060
+architectures I'd never implemented.
+
+00:06:59.100 --> 00:07:02.710
+All of that made me feel like an impostor.
+
+00:07:02.750 --> 00:07:08.160
+But thanks to my colleagues and
+my own eagerness to get involved
+
+00:07:08.200 --> 00:07:13.060
+and be on their level,
+I think I caught up.
+
+00:07:13.100 --> 00:07:18.260
+I did join as a team lead.
+I hadn't been one at my previous company.
+
+00:07:18.300 --> 00:07:20.660
+I really wanted to become one.
+
+00:07:20.700 --> 00:07:23.960
+I had a team lead there. Hi, Katya!
+
+00:07:24.000 --> 00:07:29.160
+She coached me a lot.
+I really wanted to become…
+
+00:07:29.200 --> 00:07:31.010
+Thanks for sending us Vitaly!
+
+00:07:31.050 --> 00:07:35.510
+Yes, I wanted to be someone who
+took responsibility, like her.
+
+00:07:35.550 --> 00:07:36.860
+That's great.
+
+00:07:36.900 --> 00:07:39.760
+To look after my team, my people.
+
+00:07:39.800 --> 00:07:43.110
+That's what I wanted.
+When I came in for the interview,
+
+00:07:43.150 --> 00:07:47.160
+I guess Marietta saw someone
+ready to lead a team.
+
+00:07:47.200 --> 00:07:48.260
+Hi, Marietta!
+
+00:07:48.300 --> 00:07:50.310
+Hi, Marietta! Thanks for Vitaly!
+
+00:07:50.350 --> 00:07:52.960
+Yes, I'm saying hi to everyone.
+
+00:07:53.000 --> 00:07:57.010
+And we got straight to work.
+
+00:07:57.050 --> 00:07:58.310
+Great.
+
+00:07:58.350 --> 00:08:03.460
+Were you comfortable working
+with a team whose skills exceeded yours
+
+00:08:03.500 --> 00:08:10.110
+while you were leading them?
+Did you all work well together?
+
+00:08:10.150 --> 00:08:13.610
+Yes. At first, honestly,
+it was a little awkward.
+
+00:08:13.650 --> 00:08:17.210
+You're managing people who are
+better than you at certain things,
+
+00:08:17.250 --> 00:08:19.360
+and you're unsure of yourself.
+
+00:08:19.400 --> 00:08:24.660
+Maybe that was just me.
+But I think I managed.
+
+00:08:24.700 --> 00:08:27.960
+You used a good term there.
+Impostor syndrome.
+
+00:08:28.000 --> 00:08:31.360
+As a learning specialist and
+business trainer, I can tell you
+
+00:08:31.400 --> 00:08:36.460
+that a lot of team leads
+experience impostor syndrome.
+
+00:08:36.500 --> 00:08:40.610
+Let's say something encouraging.
+Don't worry, you can get past it.
+
+00:08:40.650 --> 00:08:44.160
+What would you say
+to the team leads watching us
+
+00:08:44.200 --> 00:08:49.310
+or people who want to lead
+a team but doubt their abilities?
+
+00:08:49.350 --> 00:08:52.960
+I think it's normal to feel that way.
+
+00:08:53.000 --> 00:08:55.610
+What matters is doing something about it.
+
+00:08:55.650 --> 00:08:59.860
+I'd also suggest looking around.
+Nobody else is perfect either.
+
+00:08:59.900 --> 00:09:05.610
+If you think everyone around you
+knows everything and you know nothing,
+
+00:09:05.650 --> 00:09:08.960
+you're probably wrong.
+In fact, it's very likely.
+
+00:09:09.000 --> 00:09:12.960
+You see it from the inside.
+Other people see you from the outside.
+
+00:09:13.000 --> 00:09:16.210
+If everyone works with you and
+feels comfortable doing so,
+
+00:09:16.250 --> 00:09:17.560
+then you're doing fine.
+
+00:09:17.600 --> 00:09:21.260
+You just have doubts about what you know.
+
+00:09:21.300 --> 00:09:23.960
+But look around. Nobody else doubts you.
+
+00:09:24.000 --> 00:09:25.510
+So you're doing fine.
+
+00:09:25.550 --> 00:09:26.760
+Beautifully put.
+
+00:09:26.800 --> 00:09:31.110
+I was listening to how you put
+that message to team leads.
+
+00:09:31.150 --> 00:09:33.610
+I think the same goes for a community.
+
+00:09:33.650 --> 00:09:38.310
+A Java community,
+or any other professional community,
+
+00:09:38.350 --> 00:09:44.160
+can give you that support and
+an outside perspective too.
+
+00:09:44.200 --> 00:09:47.060
+That's something I wanted to ask you.
+
+00:09:47.100 --> 00:09:51.810
+Why join a Java community as a developer?
+What do you get out of it?
+
+00:09:51.850 --> 00:09:53.660
+That's true, yes.
+
+00:09:53.700 --> 00:09:59.960
+For a start, you can drop into the chat
+and see what people are talking about.
+
+00:10:00.000 --> 00:10:05.060
+We gave our chat a grand name, Java Guild.
+
+00:10:05.100 --> 00:10:10.560
+Just a way of adding a bit
+of gaming to the whole thing.
+
+00:10:10.600 --> 00:10:14.160
+You can go in and see what people discuss.
+
+00:10:14.200 --> 00:10:17.060
+You realise they don't
+know everything either.
+
+00:10:17.100 --> 00:10:20.060
+They're sharing what they've learned.
+
+00:10:20.100 --> 00:10:25.410
+That includes things like
+developing T-shaped skills.
+
+00:10:25.450 --> 00:10:27.660
+There's a talk on that today.
+
+00:10:27.700 --> 00:10:33.210
+Say you're a tester and you really
+want to become a Java developer.
+
+00:10:33.250 --> 00:10:37.510
+You could move into test automation
+and then into development,
+
+00:10:37.550 --> 00:10:42.160
+or take another route.
+You can join this community.
+
+00:10:42.200 --> 00:10:47.060
+And as long as the company's goals
+align with your own development,
+
+00:10:47.100 --> 00:10:49.810
+that's great.
+
+00:10:49.850 --> 00:10:53.210
+It's always good if you want
+to grow into a developer.
+
+00:10:53.250 --> 00:10:56.660
+The company will welcome it and
+the community will help you.
+
+00:10:56.700 --> 00:10:58.560
+It's all upside.
+
+00:10:58.600 --> 00:11:03.310
+That's for people who want to move
+on from where they are now.
+
+00:11:03.350 --> 00:11:06.610
+If you're already a developer,
+you can join the community
+
+00:11:06.650 --> 00:11:09.410
+and, shall we say, give your ego a boost.
+
+00:11:09.450 --> 00:11:11.210
+We all do it sometimes.
+
+00:11:11.250 --> 00:11:13.510
+Give the youngsters a pat on the head.
+
+00:11:13.550 --> 00:11:16.660
+Yes, pass on what you know.
+Teach someone something.
+
+00:11:16.700 --> 00:11:20.060
+It feels good, and you're
+helping people at the same time.
+
+00:11:20.100 --> 00:11:23.210
+That's just off the top of my head.
+
+00:11:23.250 --> 00:11:27.960
+Of course, everyone has their
+own motivation and so on.
+
+00:11:28.000 --> 00:11:33.210
+So, to put it plainly,
+that's how you can shape the community.
+
+00:11:33.250 --> 00:11:36.560
+You can propose your own solutions,
+help people grow,
+
+00:11:36.600 --> 00:11:40.660
+share what you know about different
+frameworks and technologies.
+
+00:11:40.700 --> 00:11:46.360
+And the best part is getting
+to know people you click with.
+
+00:11:46.400 --> 00:11:50.360
+You spend all your time with one team.
+
+00:11:50.400 --> 00:11:54.960
+Don't get me wrong.
+I really like working with my team.
+
+00:11:55.000 --> 00:11:57.960
+But I want to know more about my company.
+
+00:11:58.000 --> 00:12:02.310
+What other Java projects do we have?
+What do they use? What do they do?
+
+00:12:02.350 --> 00:12:06.160
+You can't do that without a community.
+
+00:12:06.200 --> 00:12:08.960
+And today we have a meetup.
+
+00:12:09.000 --> 00:12:11.410
+Lots of Java developers are here already.
+
+00:12:11.450 --> 00:12:14.010
+We'll listen to the talks
+
+00:12:14.050 --> 00:12:20.310
+and then head to the bar to talk
+through the juicier details.
+
+00:12:20.350 --> 00:12:21.910
+All upside!
+
+00:12:21.950 --> 00:12:25.960
+Yes, I think we'll wrap up there.
+
+00:12:26.000 --> 00:12:28.560
+We have to run and get
+ready for the meetup
+
+00:12:28.600 --> 00:12:32.210
+and the team lead graduation ceremony.
+
+00:12:32.250 --> 00:12:33.760
+Thanks for joining us!
+
+00:12:33.800 --> 00:12:37.560
+It's been fascinating.
+I still have so many questions.
+
+00:12:37.600 --> 00:12:42.300
+Maybe we'll do another
+interview to cover those.
+
+00:12:42.350 --> 00:12:44.310
+– Thank you!
+– Thank you!
+
+00:12:44.350 --> 00:12:46.520
+– Bye!
+– Bye, everyone!
