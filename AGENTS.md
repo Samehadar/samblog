@@ -30,7 +30,7 @@ Domain: `https://lyutarevich.com`. Deployed to GitHub Pages via GitHub Actions o
 | Fonts | `public/fonts/fira/` |
 | Static assets | `public/` (images, papers, robots.txt, CNAME, favicons) |
 | RSS feeds | `src/pages/rss.xml.ts`, `src/pages/[locale]/rss.xml.ts` |
-| Remark plugins | `src/plugins/remark-reading-time.mjs` |
+| Markdown and build plugins | `src/plugins/` (reading time, trailing slash in content links, canonical-only sitemap) |
 | Confidential names check | `scripts/check-confidential-names.mjs` (see "Confidential names") |
 
 ## Content collections

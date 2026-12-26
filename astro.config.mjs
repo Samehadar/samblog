@@ -7,17 +7,23 @@ import vue from "@astrojs/vue";
 import { unified } from "@astrojs/markdown-remark";
 import remarkReadingTime from "./src/plugins/remark-reading-time.mjs";
 import sitemapCanonicalOnly from "./src/plugins/sitemap-canonical-only.mjs";
+import rehypeInternalTrailingSlash from "./src/plugins/rehype-internal-trailing-slash.mjs";
+
+const locales = ["ru", "en", "pl"];
 
 export default defineConfig({
   site: "https://lyutarevich.com",
   compressHTML: true,
   i18n: {
     defaultLocale: "en",
-    locales: ["ru", "en", "pl"],
+    locales,
     routing: "manual",
   },
   markdown: {
-    processor: unified({ remarkPlugins: [remarkReadingTime] }),
+    processor: unified({
+      remarkPlugins: [remarkReadingTime],
+      rehypePlugins: [[rehypeInternalTrailingSlash, { locales }]],
+    }),
     shikiConfig: {
       themes: {
         light: "github-light",
