@@ -2,73 +2,92 @@
 postId: "talk-jvm-guild-meetup"
 locale: "en"
 title: "Java Guild meetup: T-Shape and reactive programming"
-description: "Recording of a JVM Guild (Community of Practice) meetup. Two talks: Ivan Samoylov on T-shaped specialists and Dmitry Rudopysov on moving from the Stream API to Project Reactor."
+description: "At the first Java Guild meetup at Dats.team, Ivan Samoylov mapped a team’s skills and Dmitry Rudopysov investigated missing requests in a Project Reactor demo."
 ---
 
 import TalkVideo from "../../components/TalkVideo.astro";
 
+At 1:02:16 the host calls me up to give Ivan Samoylov and Dmitry Rudopysov the very first Java Guild T-shirts. An hour earlier, she had asked everyone in the office to clap a little louder so people watching online could hear how full the room was. On 27 May 2022, the JVM Guild I founded at Dats.team held its first meetup. I helped organise the event. Two developers from my teams gave the talks.
+
 <TalkVideo slug="talk-jvm-guild-meetup" title="Java Guild meetup: T-Shape and reactive programming" />
 
-A meetup of the JVM Guild — a Community of Practice I founded at Dats.team. Two developers from my teams gave talks.
+## Chapters
 
-[Video backup (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQB3H1MLSMguS7CyEkomtOXQAaZdHtj_SZE28w_db3o05rA?e=DbeiMg) · [Video backup (Wayback Machine)](https://web.archive.org/web/20260407072821/https://www.youtube.com/watch?v=vfi-iRi7yLI)
+The recording is in Russian. Times include the opening sequence.
 
----
+- **0:01:17** — Welcome to the Java Guild
+- **0:02:35** — Ivan Samoylov on developing T-shaped skills
+- **0:04:08** — Depth and breadth of knowledge
+- **0:08:00** — Benefits and limitations of the T-shaped model
+- **0:10:22** — Two specialisms and the comb-shaped profile
+- **0:13:25** — How Ivan moved between roles
+- **0:16:47** — Who covers for the tester on holiday?
+- **0:17:28** — Mapping skills and finding people willing to teach
+- **0:19:05** — Mentors and communities of practice
+- **0:20:54** — Can you lose your core skills?
+- **0:24:53** — How the team fills in the map
+- **0:27:10** — Introducing the second speaker
+- **0:28:46** — Dmitry Rudopysov on moving from the Stream API to Flux
+- **0:30:22** — Two ways to select dishes from a menu
+- **0:36:55** — Currency Calculator demo
+- **0:38:30** — Subscribing to the results
+- **0:39:42** — Where the currency conversion requests come from
+- **0:44:52** — A comparison with parallelStream
+- **0:46:24** — Why the calculator stopped at 256 requests
+- **0:51:23** — A WebSocket example
+- **0:53:02** — Questions about load and error handling
+- **0:58:47** — When to use Flux
+- **1:01:25** — Looking back at the guild’s first meetup
+- **1:02:16** — I hand out the first Java Guild T-shirts
 
-## Talk 1. Ivan Samoylov — "The T-Shape practice"
+## From the announcement on 21 April to the meetup on 27 May
 
-A soft-skills talk about the concept of T-shaped specialists and why it is worth developing adjacent competencies.
+At our [April session on communities of practice](/en/blog/talk-cop-aeilus), I invited colleagues to join an empty guild chat and promised we would hold our first meetup in May. We already had a shortlist of topics. Five weeks later, reactive programming made it onto the programme.
 
-The concept appeared in 1991 at the design company IDEO, as a hiring tool. I-Shape is a narrow specialist with deep expertise in one area; a generalist has a broad outlook without depth; **T-Shape** is the combination: deep expertise + a broad outlook across adjacent areas.
+We opened with a question that any team could answer, even one where nobody writes Java. Who picks up a colleague’s work when they go on holiday? In the second half, we got to see what learning a related skill might look like. Dmitry took code that many Java developers would recognise and rewrote it step by step in front of the audience. Partway through the demo, the results stopped coming in.
 
-Teams made up purely of I-shaped specialists suit waterfall better and need strong management from above. T-Shape is more flexible and better for agile.
+## Who covers for the tester?
 
-### Pros of T-Shape
+At 16:47 Ivan Samoylov describes a project with a single tester. When the tester went on holiday, the analysts took on some of the checks. They had done testing before. Testers in turn helped write unit and integration tests for both the front end and the back end. Developers occasionally helped analysts write specifications.
 
-- Delivery speed, less idle time
-- A high bus factor (the team is resilient to losing a person)
-- Growth opportunities for employees
+That example captures what Ivan means by **T-shaped skills**. The vertical stroke represents the person’s specialism. The horizontal stroke represents skills that extend into neighbouring fields. The analyst knows the product well enough to describe how it should behave. With some testing experience, the same person can check whether it actually behaves that way. The team can now hand a specific piece of work to a second person.
 
-### Cons
+Sometimes a second specialism grows out of those assignments. When Ivan interviewed for an analyst job, he told his prospective employer that he wanted to learn software development. He went on to change roles several times as his interests lined up with what the team needed. Another route into development he had seen led from manual testing to test automation.
 
-- Not for everyone
-- Such specialists cost more
-- Narrow specialisation is still justified for complex projects
+At 20:54 someone asks whether learning new skills puts your main one at risk. Ivan acknowledges that several years away from a discipline can take their toll. In his previous job, people chose to work across two or three areas and kept using their core skills. That last detail matters if you are planning how a whole team will develop.
 
-### How the concept evolved
+## Reading a skills map
 
-**P-Shape** — two deep areas of expertise (for example, fullstack or SDET); **M-Shape / Comb-Shape** (a "comb-shaped person") — several deep areas of expertise.
+Ivan shows two versions of a skills map, also known as a Star Map. The first helps the team spot gaps in its experience and see who wants to learn. The second adds a useful symbol. People use it to indicate that they are willing to teach.
 
-### How to grow
+Imagine filling in the map for the team with just one tester. There is only one experienced person in the testing row. An analyst wants to learn how to check a change. If the tester is happy to teach, we have a pair for the next task. I would schedule their first joint check before the holiday, while the analyst still has someone to ask what they missed.
 
-- Work in a flexible team where you can pitch in on adjacent tasks
-- Draw up a **competency map (Star Map)** as a team to see the needs and where people want to grow
-- Look for a mentor or a community
+At 24:53 the discussion turns to who rates each person’s skills. Ivan’s colleagues had a week or two to fill in their own entries. A team lead or community lead could discuss a rating with them if needed. The most useful entry was what each person wanted to learn. Only they could supply that part.
 
----
+## From a restaurant menu to a currency calculator
 
-## Talk 2. Dmitry Rudopysov — "From streams to fluxes"
+Dmitry Rudopysov starts with a menu. Pick the low-calorie dishes, sort them and return their names. In the first version of the Java code, you have to keep track of loops and an intermediate collection. In the second, you can read the steps straight off the Stream API method names — `filter`, `sorted`, `map`, `collect`.
 
-A technical kick-off on reactive programming in Java for those who know the Stream API but not Project Reactor.
+Could you do it in a single loop? Dmitry concedes the point and suggests another test. Show the code to the analyst who helped write the requirements. How easily could they recognise the task?
 
-### Stream API → Flux
+The Currency Calculator demo changes one important condition. We had the entire menu up front. Currency conversion requests can arrive one at a time, with no way to tell when the next one will turn up. Dmitry has put a one-second delay in the exchange rate service so the audience can follow the calculations on screen.
 
-The Stream API (Java 8) gives you a declarative style: `filter`, `sorted`, `map`, `collect` — the code reads almost like English. But streams work with a ready-made collection. When data arrives asynchronously — from a database, over WebSocket, from a user — you need **Flux** (Project Reactor).
+In the Project Reactor version, Dmitry feeds requests through a `sink` and uses `flatMap` to look up a rate for each request. At 38:30 he examines what sets the calculation in motion. In the menu example we asked for a finished list. Here he calls `subscribe` to connect the calculation to a consumer that receives results as they become available. On the first run after subscribing, the screen stays blank. Dmitry spots the omission. He has yet to feed a single request into the stream.
 
-The Flux API is deliberately similar to streams (`map`, `filter`, `flatMap`, `reduce`), so the transition is relatively easy. But Flux is not a replacement for streams; it is a different concept for a different class of problems.
+## Why the calculator stopped at 256 requests
 
-### Live coding
+By 46:24 the application has made 256 requests and gone quiet. Dmitry was expecting a thousand. He goes back to the code that submits requests and changes the buffer size. The log starts moving again and the count passes 256.
 
-On a Currency Calculator demo project: creating a Flux via `sink`, `tryEmitNext`, subscribing via `subscribe`. Without a terminal operation — just like with streams — nothing runs.
+A crucial detail comes out during questions. For the demo, Dmitry had sent the entire batch before starting to process it. **The buffer in this particular example held 256 requests.** To predict what happens during the next burst, we need to know how much work the consumer can accept and what the sender will do when the buffer fills up. This brings us to backpressure, a way for the consumer to signal how much data it is ready to handle.
 
-### Backpressure
+At 51:23 Dmitry shows a WebSocket handler from his project. It sends an authentication message, processes incoming messages and sends replies. If the other end goes quiet for too long, a timeout fires. Someone in the audience raises a different problem. What if a message arrives but the application fails to save its data? Now we have to decide whether we can carry on processing the remaining messages and how to deal with the failed write.
 
-The key difference from streams. In the demo the application "got stuck" at 256 requests (the default buffer). You can tune the buffer size or apply control strategies for when the producer is faster than the consumer.
+## Five things I would try with a team
 
-### Parallelism
+1. Before the next holiday, find a task that only one person knows how to do.
+2. Record willingness to teach and interest in learning separately on the skills map.
+3. Set aside time to practise each person’s main specialism.
+4. Before choosing between the Stream API and Flux, find out how and when the data arrives.
+5. In a load test, compare requests sent with replies received. Account for each missing reply.
 
-`parallelStream()` has one shared thread pool for the whole application — dangerous. With Flux you can flexibly specify the scheduler.
-
-### A real-world example
-
-Processing WebSocket messages through Flux with `doFirst` (authentication), `timeout`, `flatMap` for the business logic and a return stream via `sink`. Today there are reactive drivers for databases, queues and browsers — the ecosystem has matured.
+As the meetup ends, the host invites people to prepare talks of their own. I like that we already had a question for a follow-up session. How do you save the remaining messages when processing one of them fails?

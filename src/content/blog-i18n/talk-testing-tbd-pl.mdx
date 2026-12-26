@@ -2,53 +2,114 @@
 postId: "talk-testing-tbd"
 locale: "pl"
 title: "Jak poprawić jakość testowania za pomocą praktyk TBD"
-description: "Nagranie wystąpienia z konferencji Dats.team w Biszkeku. O trunk-based development i jego wpływie na jakość testowania."
+description: "Testy w obu gałęziach przeszły pomyślnie. Co się stanie po scaleniu? Witalis Lutorowicz o Trunk-Based Development, poprawkach i testowaniu flag funkcji. Biszkek, 2022."
 ---
 
 import TalkVideo from "../../components/TalkVideo.astro";
 
+Wyobraźmy sobie, że każda z dwóch funkcji przeszła testy w osobnej gałęzi. Połączyliśmy zmiany i chcieliśmy wdrożyć nową wersję na produkcję. Czy ktoś przetestował tę konkretną wersję? To pytanie zadałem 7 października 2022 roku na konferencji Dats.team w Biszkeku. Pracowałem wtedy jako programista Javy i prowadziłem zespół. Wystąpiłem zdalnie. W przestrzeni coworkingowej Ololo przy bulwarze Erkindik 64B zebrało się około 30 osób, a kolejne 30 oglądało transmisję.
+
 <TalkVideo slug="talk-testing-tbd" title="Jak poprawić jakość testowania za pomocą praktyk TBD" />
 
-Konferencja Dats.team, Biszkek. 7 października 2022. Centrum coworkingowe „Ololo”, bulwar Erkindik 64B. Około 30 osób na miejscu + 30 online. Godziny: 18:00–18:40.
+## Rozdziały nagrania
+
+Wystąpienie jest po rosyjsku. Czas liczymy od początku nagrania.
+
+- **00:02** — otwarcie konferencji w Biszkeku.
+- **02:26** — łączę się z uczestnikami.
+- **03:07** — na czym polega praca w jednej gałęzi.
+- **04:18** — trzy i pół miesiąca refaktoryzacji.
+- **08:06** — osobna gałąź dla każdego zadania.
+- **11:05** — którą wersję przetestowaliśmy?
+- **14:11** — praca w gałęzi master.
+- **15:21** — jak przenieść poprawkę do wydania i jej nie zgubić.
+- **20:46** — jak podzielić pracę na małe zmiany.
+- **22:42** — tabela, wykres i flaga funkcji.
+- **29:36** — które kombinacje flag warto testować.
+- **30:22** — wczesne wykrywanie błędów i piramida testów.
+- **34:16** — stopniowe udostępnianie funkcji.
+- **36:26** — dyskusja z publicznością.
+- **40:30** — głos z sali w obronie niezależnych flag.
+- **41:34** — moja odpowiedź o tym, jak zmiany wpływają na siebie.
+
+## Miesiąc na refaktoryzację
+
+W jednym z projektów postanowiliśmy zastąpić dużą bibliotekę własnym modelem danych. Oszacowaliśmy, że dwóm programistom zajmie to mniej więcej miesiąc. Oni mieli zająć się refaktoryzacją w osobnej gałęzi, a reszta zespołu miała dalej dodawać funkcje w gałęzi `master`. Po miesiącu mieliśmy połączyć zmiany.
+
+Kilka razy musieliśmy oderwać kolegów od pracy, bo pojawiły się pilne zadania. Część prac zajęła więcej czasu, niż zakładaliśmy. Poza tym przy okazji przepisywania jednego fragmentu kodu zauważaliśmy obok kolejny, który też warto było poprawić. Kiedy wreszcie zabraliśmy się za scalanie, gałąź miała już około trzech i pół miesiąca.
+
+Przez cały ten czas tworzyliśmy funkcje oparte na starym modelu. W gałęzi, w której trwała refaktoryzacja, tego modelu już nie było. Nawet gdybyśmy regularnie pobierali zmiany z gałęzi `master`, część funkcji i tak trzeba by było napisać od nowa. O ile pamiętam, samo scalanie zajęło nam jeszcze tydzień lub dwa, a może nawet dłużej.
+
+## Którą wersję przetestowaliśmy?
+
+Zapytałem, kto na sali zakłada osobną gałąź dla każdego zadania. Prowadząca zaczęła liczyć podniesione ręce, a ja pokazałem na slajdzie prosty przykład. Dwie gałęzie, w każdej po kilka commitów.
+
+Załóżmy, że przetestowaliśmy obie gałęzie, a Git scalił je bez żadnego konfliktu. Mamy teraz trzy wersje aplikacji. Znamy wyniki testów pierwszych dwóch. Użytkownikom zamierzamy udostępnić trzecią.
+
+Jeśli przy scalaniu pojawi się konflikt, sprawa robi się jeszcze ciekawsza. Osoba, która scala zmiany jako ostatnia, musi zrozumieć zamysł drugiego programisty i zdecydować, jak pogodzić obie zmiany. Wynik tej decyzji też trafia do wydania. Kto go sprawdził?
+
+Możemy wcześniej przygotować gałąź wydania i przetestować wszystko razem. A jeśli tuż przed wdrożeniem zdecydujemy się odłożyć jedną funkcję na później? Wycofujemy kilka commitów albo od nowa składamy gałąź wydania. Testerzy znów dostają do sprawdzenia inną wersję.
+
+## Jak poprawka trafia do wydania
+
+W wariancie **Trunk-Based Development (TBD)**, który przedstawiłem w Biszkeku, programiści często wprowadzają niewielkie, zgodne ze sobą zmiany do wspólnej gałęzi `master`. Po każdym commicie powinniśmy móc wdrożyć działającą wersję aplikacji. Gałąź wydania pozwala ustalić, które zmiany weszły do danej wersji. Prace nad nowymi funkcjami nadal toczą się w gałęzi `master`.
+
+Na slajdzie utworzyliśmy gałąź dla wersji 1.0. W trakcie testów w gałęzi `master` pojawił się następny commit. Tymczasem w wersji 1.0 znaleźliśmy błąd. Jak wprowadzić do niej poprawkę, jeśli nowa funkcja ma poczekać do kolejnego wydania?
+
+Najpierw naprawiam błąd w gałęzi `master`. Następnie poleceniem `git cherry-pick` przenoszę do gałęzi 1.0 tylko commit z poprawką. Jeśli wykryjemy błąd już na produkcji, możemy utworzyć gałąź na pilną poprawkę od tego commita, z którego zbudowaliśmy wersję używaną przez klientów.
+
+Dlaczego zaczynam od gałęzi `master`? W kilku zespołach widziałem, jak usunięty błąd wracał wraz z następnym wydaniem. Naprawiliśmy go w gałęzi wydania, wdrożyliśmy poprawkę i zapomnieliśmy przenieść ją do gałęzi, z której przygotowaliśmy kolejną wersję.
+
+## Tabela czy wykres?
+
+Użytkownik widzi na ekranie tabelę. Chcemy przedstawić te same dane na wykresie. W jeden dzień tego nie zrobimy, a już jutro ktoś z zespołu może chcieć wdrożyć swoje zmiany.
+
+Na slajdzie narysowałem przełącznik. Gdy **flaga funkcji** jest wyłączona, aplikacja pokazuje tabelę. Możemy po kawałku dodawać kod wykresu do gałęzi `master`. Kiedy wykres będzie gotowy, wystarczy zmienić wartość flagi, żeby użytkownik go zobaczył.
+
+Umieściłbym warunek tam, gdzie aplikacja decyduje, co wyświetlić na ekranie. Jeśli powielimy go w API, w logice biznesowej i w zapytaniach do bazy danych, będziemy musieli odnaleźć wszystkie te miejsca dwukrotnie. Najpierw podczas testów, a potem przy usuwaniu flagi.
+
+Flagi pozwalają ukryć niedokończoną funkcję, przeprowadzić eksperyment na części użytkowników, zarządzać uprawnieniami lub wyłączyć konkretną operację. W eksperymencie potrzebujemy informacji zwrotnej. Ile osób w ogóle otworzyło wykres? Gdy zdecydujemy, że tabela jest już zbędna, możemy usunąć zarówno kod, który ją wyświetlał, jak i tymczasową flagę.
+
+## Co sprawdzić przed wydaniem
+
+Jeśli po każdym commicie w gałęzi `master` testerzy mają ręcznie sprawdzić całą aplikację, kolejka będzie rosła z każdą zmianą. Pokazałem dwa rysunki. Na pierwszym u podstawy piramidy było dużo szybkich testów jednostkowych, wyżej testy integracyjne, a na szczycie niewiele testów interfejsu. Na drugim większość pracy wykonywano ręcznie. Wyszedł z tego rożek z lodami.
+
+Co możemy sprawdzić od razu po zmianie kodu? Na tym polega podejście **shift left**. Chcemy jak najszybciej wykryć błąd i powiązać go z konkretną zmianą. Zaczynamy więc od przeglądu kodu, analizy statycznej i testów automatycznych. W razie potrzeby dodajemy skanowanie kodu pod kątem podatności. Ręcznie możemy sprawdzać na przykład ważne nowe scenariusze, które na razie trudno zautomatyzować.
+
+Podczas wystąpienia omówiłem stopniowe wdrażanie zmian na przykładzie **canary release**. Wróćmy do wykresu. Kod możemy wdrożyć w nocy, rano włączyć wykres małej grupie użytkowników, a potem sprawdzić, co się dzieje, zanim udostępnimy go szerzej. Zespół podejmuje tu dwie osobne decyzje. Kiedy kod ma trafić na produkcję? Kto pierwszy zobaczy nową funkcję?
+
+## Czy flagi mogą być niezależne?
+
+Po wystąpieniu jeden z uczestników opowiedział, że choć jego zespół się powiększał, testy ręczne nadal zajmowały zbyt dużo czasu. Inna uczestniczka wyjaśniła, że jej zespół testuje kilka systemów jednocześnie, bo zmiany w jednym wpływają na działanie pozostałych.
+
+Jeden ze słuchaczy zakwestionował moje podejście (**40:30**). Jeśli każda flaga steruje jedną małą, niezależną zmianą, powinno wystarczyć sprawdzenie jej w obu stanach. Po co w ogóle testować kombinacje? Może warto zmienić sam projekt flag, jeśli wpływają na siebie nawzajem?
+
+W odpowiedzi (**41:34**) wróciłem do dwóch gałęzi ze slajdu. Chętnie umówiłbym się z zespołem, że zmiany w tych gałęziach nigdy się nie przetną. Czy możemy to zagwarantować? Dwie funkcje mogą korzystać z tego samego fragmentu logiki, nawet jeśli każda ma własny przełącznik.
+
+Zaproponowałem, żeby na początek sprawdzić dwie konfiguracje. W jednej wszystkie flagi są wyłączone, w drugiej wszystkie są włączone. Następnie wybrałbym kombinacje istotne z punktu widzenia biznesu. Dzięki uwadze z sali przed napisaniem kolejnego testu można zadać sobie jeszcze jedno pytanie. Czy da się uprościć same flagi?
+
+## Sześć wskazówek dla zespołu
+
+1. Porównajcie wersję, którą przetestowaliście, z tą, którą planujecie wdrożyć.
+2. Podzielcie refaktoryzację na etapy tak, aby po każdym z nich aplikacja działała.
+3. Upewnijcie się, że pilna poprawka trafi również do kolejnego wydania.
+4. Wybierzcie jedno miejsce, w którym włączacie funkcję, i ustalcie, kiedy usunąć flagę.
+5. Zautomatyzujcie kontrole powtarzane po każdym commicie.
+6. Sprawdźcie ważne kombinacje flag, zanim udostępnicie funkcję wszystkim użytkownikom.
+
+## Materiały do wystąpienia
 
 [Kopia zapasowa (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQAvJdbOxGaNS74DUXo_FBPlATOxwS9IRFH1wFA2yGWFTo4?e=db2G0c) · [Kopia zapasowa (Wayback Machine)](https://web.archive.org/web/20260406102622/https://www.youtube.com/watch?v=duAvzJTh4nw) · [Prezentacja (OneDrive)](https://1drv.ms/p/c/d67353f9c21d3521/IQCnpI4w1rDNT6Jj1865GwhNAf4u6hmIDr4NT82JxJTmov8?e=rQgYrb)
 
----
+- [Trunk Based Development](https://trunkbaseddevelopment.com/)
+- [Feature Toggles (martinfowler.com)](https://martinfowler.com/articles/feature-toggles.html)
+- [LaunchDarkly](https://launchdarkly.com/)
+- [SonarQube](https://www.sonarqube.org/)
 
-Wystąpienie o **Trunk-Based Development (TBD)** — podejściu, w którym cały rozwój odbywa się w jednej gałęzi, a master jest zawsze gotowy do wdrożenia.
-
-## Problem długo żyjących gałęzi
-
-Zacząłem od historii z własnego projektu: zespół oszacował refaktoryzację na miesiąc pracy dwóch osób, a skończyło się monstrualną gałęzią, która żyła 3,5 miesiąca i którą potem tygodniami mergowano.
-
-Równoległe funkcje testuje się osobno, a na produkcję trafia ich połączona kombinacja — czyli zupełnie nie to, co testowano. Przy mergowaniu pojawiają się konflikty (a rozwiązuje je „ten, kto przyszedł ostatni”), refaktoryzacji nikt nigdy nie przenosi na wszystkie gałęzie, a continuous integration w praktyce nie istnieje.
-
-## Istota TBD
-
-Cały rozwój odbywa się w jednej gałęzi — `master`, która jest zawsze gotowa do wdrożenia. Gałęzie release’owe tworzy się wyłącznie jako punkty odcięcia, bez prac rozwojowych. Jeśli w wydaniu znaleziono błąd, poprawiamy go w masterze i robimy cherry-pick do gałęzi release’owej (a nie odwrotnie), żeby poprawka nie zginęła.
-
-**Zalety:** mniej merge’y i konfliktów, małe i częste commity, przejrzysty postęp, łatwiejsza refaktoryzacja, master jest zawsze stabilny.
-
-## Jak do tego dojść
-
-- Małe commity gotowe do wydania (release-ready)
-- **Feature Toggles** dla niedokończonej pracy (release’owe, eksperymentalne, permission, ops). Dobre praktyki: im mniej toggli, tym lepiej; trzymać je wyżej w warstwach logiki; nie zapominać o ich usuwaniu; zbierać telemetrię
-- **Shift Left / Push Quality Upstream** — wyłapywać problemy jak najwcześniej: code review, analiza statyczna (SonarQube), testy jednostkowe i integracyjne, skanery podatności. Potrzebna jest prawidłowa piramida testów (dużo testów jednostkowych, mało ręcznych) — inaczej przy TBD testerzy po prostu padną
-- **Safe Deployment Techniques**: Canary Releases (wdrożenie najpierw dla lojalnych użytkowników — analogia do kanarków w kopalni), Dark Launches (rozdzielenie wdrożenia i wydania — kod może być na produkcji, ale „wyłączony” togglem), Automated Release Gates w pipeline’ie
-
-**Główna myśl:** TBD wymaga poważnej automatyzacji testowania i wdrożeń, ale w zamian daje stabilny master i szybkie dostarczanie zmian na produkcję.
-
-## Inne wystąpienia tego dnia
+### Inne wystąpienia tego dnia
 
 - **Dmitry Rudopysov** — „Infrastruktura testów integracyjnych w Javie” (18:40–19:10).
   [YouTube](https://www.youtube.com/watch?v=tywOrottxGo) · [Kopia zapasowa (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQCfDWX8nyBPQK8U4ui0jAwFAfYeQsiEnX238vB6zJSfctM?e=Rlm6Nz) · [Kopia zapasowa (Wayback Machine)](https://web.archive.org/web/20260407073914/https://www.youtube.com/watch?v=tywOrottxGo)
 
 - **Ivan Samoylov** — Battle „Czy tester automatyzujący jest programistą: tak czy nie?” (19:25–20:40).
   [YouTube](https://www.youtube.com/watch?v=M5ech3WS0qU) · [Kopia zapasowa (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQA4DLRERP8CRoalO3XgMXtnAcoKv7zyD6dGdiTRpqh499Q?e=FOVfXU) · [Kopia zapasowa (Wayback Machine)](https://web.archive.org/web/20260407073907/https://www.youtube.com/watch?v=M5ech3WS0qU)
-
-## Linki
-
-- [Trunk Based Development](https://trunkbaseddevelopment.com/)
-- [Feature Toggles — Martin Fowler](https://martinfowler.com/articles/feature-toggles.html)
-- [LaunchDarkly](https://launchdarkly.com/)
-- [SonarQube](https://www.sonarqube.org/)

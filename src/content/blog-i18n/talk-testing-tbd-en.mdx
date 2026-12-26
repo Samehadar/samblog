@@ -2,53 +2,114 @@
 postId: "talk-testing-tbd"
 locale: "en"
 title: "How to improve testing quality with TBD practices"
-description: "Recording of a talk at the Dats.team conference in Bishkek. On trunk-based development and how it affects testing quality."
+description: "Two branches passed their tests. What happens when they merge? Vitaly Lyutarevich on Trunk-Based Development, release fixes and testing feature flags in Bishkek in 2022."
 ---
 
 import TalkVideo from "../../components/TalkVideo.astro";
 
+Suppose two features pass their tests on separate branches. We merge them and get ready to ship. Has anyone tested the build we’re about to put into production? That was the question I brought to the Dats.team conference in Bishkek on 7 October 2022. I was a Java developer and team lead at the time. I joined remotely, with about 30 people in the room at Ololo, 64B Erkindik Boulevard, and another 30 watching online.
+
 <TalkVideo slug="talk-testing-tbd" title="How to improve testing quality with TBD practices" />
 
-Dats.team conference, Bishkek. October 7, 2022. Ololo coworking centre, 64B Erkindik Boulevard. About 30 people on-site + 30 online. Time slot: 18:00–18:40.
+## Recording chapters
+
+The talk is in Russian. Times run from the start of the recording.
+
+- **00:02** — the conference opens in Bishkek.
+- **02:26** — I join the room remotely.
+- **03:07** — what it means to work on one branch.
+- **04:18** — a refactoring project that took three and a half months.
+- **08:06** — a branch for every task.
+- **11:05** — which build did we test?
+- **14:11** — working on master.
+- **15:21** — getting a fix into a release without losing it.
+- **20:46** — breaking work into small changes.
+- **22:42** — a table, a chart and a feature flag.
+- **29:36** — which flag combinations to test.
+- **30:22** — early checks and the test pyramid.
+- **34:16** — rolling out a feature in stages.
+- **36:26** — discussion with the audience.
+- **40:30** — an audience member makes the case for independent flags.
+- **41:34** — my reply on how changes interact.
+
+## A month of refactoring
+
+On one project we decided to replace a large library with our own data model. We estimated it would take two developers about a month. They would do the refactoring on a separate branch while the rest of us kept adding features to `master`. In a month we would merge the two branches.
+
+We kept pulling the two developers away to deal with urgent work. We had underestimated parts of the job, too. And while rewriting one piece of code, we would spot something else nearby that we wanted to fix. By the time we were ready to merge, the branch was about three and a half months old.
+
+Meanwhile, we had been building features against the old model. That model no longer existed on the refactoring branch. Even if we had pulled changes from `master` regularly, we would still have had to implement some of those features all over again. As I recall, the merge alone took another week or two, possibly longer.
+
+## Which build did we test?
+
+I asked who in the room used a separate branch for each task. As the moderator counted hands, I put a simple example on the screen. Two branches, just a few commits on each.
+
+Suppose we test both branches and Git merges them without a single conflict. We now have three builds. We have test results for the first two. We plan to ship the third.
+
+A merge conflict makes the question even more interesting. Whoever merges last has to work out what a colleague intended and decide how to make the two changes work together. That decision becomes part of the release. Who tested it?
+
+We could assemble a release branch in advance and test everything together. Now suppose we decide to hold back one feature just before launch. We revert some commits or put the branch together again. The testers have another build on their hands.
+
+## Getting a fix into a release
+
+In the version of **Trunk-Based Development (TBD)** I presented in Bishkek, developers frequently commit small, compatible changes to a shared branch called `master`. We aim to keep it ready to ship after every commit. A release branch records exactly which changes went into a build. Work on new features continues on `master`.
+
+On the slide, we cut a branch for version 1.0. While we were testing it, someone added another commit to `master`. Then we found a bug in 1.0. How do we get the fix into the release without taking the new feature along with it?
+
+I fix the bug on `master` first, then use `git cherry-pick` to bring just that commit over to the 1.0 branch. If we discover the bug in production, we can create a hotfix branch from the exact commit our users are running.
+
+Why start with `master`? I have seen the same bug come back in the very next release on several different teams. We fixed it on the release branch, shipped the fix and forgot to carry it over to the branch we would build the next version from.
+
+## A table or a chart?
+
+Our users see a table. We want to plot the same data on a chart. The chart will take more than a day to build, and tomorrow someone else may need to ship their work.
+
+I drew a switch on the slide. With the **feature flag** off, the application displays the table. We can add the chart code to `master` a piece at a time behind that flag. Once the chart is ready, we can make it visible by flipping the switch.
+
+I would put the condition where the interface decides what to draw. Duplicate it in the API, the business logic and the database queries, and you have to find every one of those places twice. First when you test the change, then when you remove the switch.
+
+Flags can hide unfinished work, run an experiment with a subset of users, control permissions or disable an operation. For an experiment, we need feedback. How many people actually opened the chart? Once we decide to retire the table, we can delete both the old code path and the temporary flag.
+
+## What to check before release
+
+If every commit to `master` triggers a full round of manual testing, the queue grows with every change. I showed two diagrams. One was a pyramid with plenty of fast unit tests at the base, integration tests above them and a smaller set of UI tests at the top. In the other, manual testing carried most of the load. It looked like an ice cream cone.
+
+How much can we check as soon as the code changes? That’s the idea behind **shift left**. We start with code review, static analysis and automated tests while the change is still fresh in the developer’s mind. We can add vulnerability scanning where the project calls for it. Manual testing still has a place, for instance when an important new scenario is difficult to automate.
+
+In the talk I used **canary releases** to illustrate how to roll out a change in stages. Think of the chart again. We can deploy the code overnight, enable the chart for a small group in the morning and see how it goes before widening access. The team gets to make two separate decisions. When should the code reach production? Who should see the feature first?
+
+## Can flags be independent?
+
+After the talk, one attendee described a growing team that still spent too much time on manual testing. Another explained how her team tested several systems together because a change in one could affect the others.
+
+At **40:30**, an audience member challenged my approach. If each flag controls one small, independent change, testing it on and off should be enough. Why test combinations at all? If two flags interact, perhaps we should rethink how we designed them.
+
+At **41:34**, I went back to the two branches on my slide. It would be great if we could agree in advance that the changes on those branches would never overlap. Could we guarantee it? Two features can touch the same logic even if each has its own switch.
+
+I suggested testing with all flags off and then with all flags on. Then I would pick the combinations that matter to the business. The objection from the floor adds a useful question to ask before writing another test. Could we simplify the flags themselves?
+
+## Six things to check as a team
+
+1. Compare the build you tested with the one you plan to ship.
+2. Break refactoring into steps that leave the application working after each change.
+3. Make sure a production fix will also ship in the next release.
+4. Choose one place to switch a feature on and decide when to remove the flag.
+5. Automate the checks you repeat with every commit.
+6. Test the flag combinations that matter before giving everyone access.
+
+## Talk materials
 
 [Video backup (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQAvJdbOxGaNS74DUXo_FBPlATOxwS9IRFH1wFA2yGWFTo4?e=db2G0c) · [Video backup (Wayback Machine)](https://web.archive.org/web/20260406102622/https://www.youtube.com/watch?v=duAvzJTh4nw) · [Presentation (OneDrive)](https://1drv.ms/p/c/d67353f9c21d3521/IQCnpI4w1rDNT6Jj1865GwhNAf4u6hmIDr4NT82JxJTmov8?e=rQgYrb)
 
----
+- [Trunk Based Development](https://trunkbaseddevelopment.com/)
+- [Feature Toggles (martinfowler.com)](https://martinfowler.com/articles/feature-toggles.html)
+- [LaunchDarkly](https://launchdarkly.com/)
+- [SonarQube](https://www.sonarqube.org/)
 
-A talk about **Trunk-Based Development (TBD)** — an approach where all development happens in a single branch and master is always ready to deploy.
-
-## The problem with long-lived branches
-
-I started with a story from my own project: the team estimated a refactoring at one month for two people and ended up with a monstrous branch that lived for 3.5 months and then took weeks to merge.
-
-Parallel features are tested separately, but what ships to production is their merged combination — that is, not at all what was tested. Merging brings conflicts (and it is the "last one in" who gets to resolve them), nobody ever carries a refactoring across all the branches, and continuous integration is effectively absent.
-
-## What TBD is
-
-All development happens in one branch — `master`, which is always ready to deploy. Release branches are created only as cut-off points, with no development in them. If a bug is found in a release, we fix it in master and cherry-pick it into the release branch (not the other way round), so that the fix does not get lost.
-
-**Benefits:** fewer merges and conflicts, small frequent commits, transparent progress, easier refactoring, a master that is always stable.
-
-## How to get there
-
-- Small release-ready commits
-- **Feature Toggles** for unfinished work (release, experiment, permission, ops). Best practices: the fewer toggles the better, keep them higher up in the logic layers, remember to remove them, collect telemetry
-- **Shift Left / Push Quality Upstream** — catch problems as early as possible: code review, static analysis (SonarQube), unit and integration tests, vulnerability scanners. You need a proper testing pyramid (many unit tests, few manual ones) — otherwise TBD will simply kill your testers
-- **Safe Deployment Techniques**: Canary Releases (rolling out to loyal users first — like canaries in a coal mine), Dark Launches (separating deploy from release — the code can be in production but "switched off" by a toggle), Automated Release Gates in the pipeline
-
-**The main point:** TBD demands serious automation of testing and deployment, but in return it gives you a stable master and fast delivery of changes to production.
-
-## Other talks that day
+### Other talks that day
 
 - **Dmitry Rudopysov** — "Integration test infrastructure in Java" (18:40–19:10).
   [YouTube](https://www.youtube.com/watch?v=tywOrottxGo) · [Video backup (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQCfDWX8nyBPQK8U4ui0jAwFAfYeQsiEnX238vB6zJSfctM?e=Rlm6Nz) · [Video backup (Wayback Machine)](https://web.archive.org/web/20260407073914/https://www.youtube.com/watch?v=tywOrottxGo)
 
 - **Ivan Samoylov** — Battle "Is a test automation engineer a developer: yes or no?" (19:25–20:40).
   [YouTube](https://www.youtube.com/watch?v=M5ech3WS0qU) · [Video backup (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQA4DLRERP8CRoalO3XgMXtnAcoKv7zyD6dGdiTRpqh499Q?e=FOVfXU) · [Video backup (Wayback Machine)](https://web.archive.org/web/20260407073907/https://www.youtube.com/watch?v=M5ech3WS0qU)
-
-## Links
-
-- [Trunk Based Development](https://trunkbaseddevelopment.com/)
-- [Feature Toggles — Martin Fowler](https://martinfowler.com/articles/feature-toggles.html)
-- [LaunchDarkly](https://launchdarkly.com/)
-- [SonarQube](https://www.sonarqube.org/)

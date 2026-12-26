@@ -2,119 +2,106 @@
 postId: "talk-teamlead-responsibility"
 locale: "en"
 title: "The theory of a team lead's fundamental responsibility for their team's minds"
-description: "Recording of a talk at the Dats.team Workshop. On why a team lead's main responsibility is not code or processes but what goes on in the heads of the people on the team."
+description: "A production issue, a valuable feature and a team lead on holiday. Vitaly Lyutarevich on how teams learn to make decisions and what a code review can teach."
 ---
 
 import TalkVideo from "../../components/TalkVideo.astro";
 
-<TalkVideo slug="talk-teamlead-responsibility" title="The theory of a team lead's fundamental responsibility for their team's minds" start={4001} />
-
 Dats.team Workshop. February 17, 2023. About 30 people on-site + 15 online. Timecode: 03:05–51:55.
 
-[Video backup (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQAZvguJ1cSDSYDFJqXlZwnnAeHYyFWMo7Bqv4AeZrya_m8?e=MST1Ut) · [Video backup (Wayback Machine)](https://web.archive.org/web/20260406102551/https://www.youtube.com/watch?v=7qHB1d72uXo) · [Presentation (OneDrive)](https://1drv.ms/p/c/d67353f9c21d3521/IQAa1aOvKyecQZX5Ib3ZuHiHAcboKTlgGx4w8RLpZAAEtzY?e=VJZ2cF)
+Something breaks in production. The developers are building a feature that could earn the company millions. The team lead is on holiday. Who do you call? I used this example to answer a question from the floor at a Dats.team workshop. What interested me was whether the team could work out what to do next before anyone reached for the phone.
 
----
+<TalkVideo slug="talk-teamlead-responsibility" title="The theory of a team lead's fundamental responsibility for their team's minds" start={4001} />
 
-The idea is simple: I want to give you a **model** of how the brains of the people on your team work. One thing that fits in your head and that you can actually apply without opening Excel.
+## Recording chapters
 
-## First, about models themselves
+Before the break, Dina Izmaylova leads a workshop on four steps to becoming a speaker. I give the second talk as a team lead and one of the founders of the Java Guild. The recording is in Russian. Times run from the start of the broadcast.
 
-A good model should be:
+- **1:06:41** — the second session begins.
+- **1:06:46** — my role in the Java Guild.
+- **1:07:37** — what I want to explain with a mental model.
+- **1:08:03** — three tests of a useful model.
+- **1:10:22** — how we form expectations.
+- **1:13:34** — what we look for when hiring.
+- **1:17:23** — how anxiety can get in the way of using what we know.
+- **1:21:21** — running late for a birthday party and a car that stalls.
+- **1:23:30** — what a team lead is responsible for.
+- **1:24:00** — what happens when one person makes every decision.
+- **1:27:43** — shared principles and independent decisions.
+- **1:28:44** — explaining the reasons behind a decision.
+- **1:29:46** — the model in three parts.
+- **1:30:52** — an invitation to join the Java Guild.
+- **1:31:16** — discussion with the audience.
+- **1:32:12** — how a developer can anticipate a team lead’s response.
+- **1:32:42** — an example from the Æilus methodology.
+- **1:33:42** — fixing production or building a new feature.
+- **1:34:20** — what happens when a developer chooses a poor solution.
+- **1:34:42** — keeping mistakes cheap through code review.
+- **1:36:09** — closing remarks.
 
-- **Predictive** — it lets you predict what happens next.
-- **Usefully durable** — and not one second ahead, but a minute, an hour, a day. The further the prediction holds, the more useful the model.
-- **Cheap / easy to reason over** — it has to be easy to use. If you have heard of Maxim Dorofeev and his "thinking fuel", that is roughly where the idea comes from. The resource in our heads is limited, and the model has to fit in there whole.
+## What makes a mental model useful?
 
-And the customary reminder from George Box (1978):
+Suppose a developer needs to decide whether a task can wait until tomorrow. They remember what I paid attention to the last time we faced a similar choice. If they understand which details mattered to me and why, they have a working model of how I make decisions.
 
-> All models are wrong, but some are useful.
+At the start of my talk I suggested three ways to test a model. Can you use it to predict something? How long does the prediction hold up? How much effort does it take to use the model? If I have to open a spreadsheet and work through all the conditions from scratch every time, I’m unlikely to do it ten times a day.
 
-## Part 1. Why we need a brain at all
+A software engineer can picture how several systems will behave together. Someone else may be good at anticipating how people will react to what they say. When we hire, we look for people who can build and use models in their field. What happens to that ability when the assumptions they rely on fall apart?
 
-A bit of biology — I am not a biologist, but I did leaf through *A Thousand Brains*.
+## Running late and a car that stalls
 
-In our heads there is the **brain stem** — ~3% of the brain's mass, sitting at the back of the head and doing the most important things: heartbeat, breathing, blood pressure, digestion. The things you do not think about, and thank goodness.
+I’m on my way to a friend’s birthday party. I realise I’m going to be ten minutes late, so I send a message. I have a plan again and my friend knows when to expect me.
 
-And there is the **neocortex** — >75% of the mass, the "newest" part, the one that sets us apart from other species. It does exactly two things:
+Now imagine I’m on my way to the same party and my car stalls. How late will I be? Until I work out what happened to the car, it’s hard to promise anything. Even if my friend is happy to wait as long as it takes, I still need to find out whether I can drive any further.
 
-1. Builds models of the world.
-2. Predicts the future based on those models.
+In the first case, I can revise my estimate. In the second, I also have to work out what’s going on right now. In the talk I connected that uncertainty with anxiety. The more attention I spend trying to understand what just happened, the less I have available for the task itself.
 
-**Model part #1:** the human brain is built to do just two things — *keep the lights on* and predict the future through models of the past and the present.
+This is a deliberately simplified model. I use it to spot a particular problem at work. Sometimes a developer has two jobs at once. They’re trying to solve an engineering problem while also trying to guess what their manager will criticise about the solution. A team lead can do something about that second job.
 
-## Part 2. Who we hire and what it costs
+## When every decision goes through one person
 
-Who are we looking for in interviews? Smart people. Skilled people. And who are they?
+Think of the team as a distributed system. One central node has to approve every decision. That node has two meetings back to back this morning. What happens to the work waiting for an answer during those two hours?
 
-Dig a little deeper and these are people who are **good at building models and know how to apply them**. And the models come in different kinds:
+The time it takes to get a decision includes the time spent waiting in the queue. The number of decisions per day depends on how many questions one person can handle. When that person goes on holiday, the team discovers which tasks it can finish independently.
 
-- A **software engineer** is good at modelling how to make computers work together without people involved.
-- A **person with high EQ** is good at modelling how people will react to the words they hear.
-- A **gymnast at the Olympics** is good at modelling how her body will behave in a specific fraction of a second. Yet for some reason she gets asked "how much did you train?" rather than "how did you get so good at building this model?". Though in essence it is the same question.
+Here the analogy has its limits. A developer might come up with an approach I’d never have thought of. That’s one reason I wanted someone who could work through difficult problems independently. If I hand them the answer every time, where do they get to practise making those decisions?
 
-### But intelligence has a price
+## Showing the team how I decide
 
-And that price is **anxiety**. Anxiety comes with two hormones: adrenaline (fight or flight — that one is clear) and **cortisol**. Cortisol is the stress hormone, and it does one unpleasant thing: it switches off "non-essential" functions. Reasoning — the ability to build and apply models — ends up among the non-essential ones.
+I singled out the fourth point on the slide about principles. Spend most of the conversation explaining **why we’re doing the work and why it matters**. To me, the 90% figure on the slide is a reminder of that priority.
 
-In short: in a moment of stress a person cannot do exactly the work you hired them for and pay them for.
+The lead sets goals and principles, decides what to reward and breaks ties when the team gets stuck. People need to see how those choices fit together. Suppose I often talk about responding quickly to customer problems. If the person who ships a new feature is always the only one I thank, the team will soon work out what I value.
 
-**Model part #2:**
+## What happens while I’m on holiday?
 
-> Anxiety is the price of intelligence, and all anxiety comes from model invalidation.
+At **1:32:12**, someone in the audience asked for an example. Decisions vary so much. How could a developer know in advance what I would think of their choice?
 
-Anxiety happens when one of our models gets invalidated. And how severe the stress is depends on which model broke.
+I recalled our discussions about the principles behind [Æilus](/en/blog/talk-cop-aeilus). Some we agreed on straight away. Others took a fair amount of debate. Eventually we had to make a concrete decision and show which principle had influenced it.
 
-**A model of the future** — the easiest case. I am running 10 minutes late for a friend's birthday → I text "I'll be 10 minutes late" → a new model is built, the stress drops to zero.
+Back to the production issue. Suppose our team puts a high priority on responding quickly to errors that affect customers. The last time this happened, I paused work on a new feature and explained why fixing production came first. My colleagues saw what we were willing to give up to keep that commitment.
 
-**A model of the present** — harder. I am driving to that same birthday and my car stalls. First I have to deal with what is happening now, and only then fix the plan for the future.
+Now I’m away, and they face another choice between a valuable feature and unhappy customers. If they can explain to one another when it makes sense to interrupt development, they have a basis for deciding without calling me.
 
-**A model of the past** — the scariest. Example: you are 30 and today you found out you were adopted. It is not the future or the present that collapses — it is the whole foundation you built yourself on. A model of the past usually does not recover without a specialist.
+## How much does a mistake cost?
 
-The takeaway: if you want a person to work with their head, do not break their models. And if the models break on their own, help rebuild them.
+At **1:34:20**, the same attendee asked a follow-up question. What if the team lead can already see that the developer has chosen a poor solution?
 
-## Part 3. What the team lead has to do with it
+I suggested making the mistake cheap. In my example, we can afford to let the developer write the code and discuss it in review. Now we can look at exactly where the solution breaks down and why. Next time, the developer has one more way to test an idea independently.
 
-**Model part #3:**
+If I shut down the conversation at the first mention of an unfamiliar approach, my colleague learns something too. Next time it will be easier to ask me how to write the code in the first place. I’ve just recreated the very queue I was trying to get rid of.
 
-> The job of a leader is to lower anxiety by making it easy for people to successfully predict the future.
+## Five things to try as a team lead
 
-### Why a centralised team lead is bad
+1. Find out which tasks wait for your answer while you’re in a meeting.
+2. Explain the outcome the team is trying to achieve.
+3. When priorities compete, show why one took precedence.
+4. Compare what you reward with the principles you talk about.
+5. If a mistake is easy to reverse, let the developer try the idea and review the result together.
 
-We are engineers, so let's use an analogy with distributed systems. You can build a team as a system with a **central node**: every decision goes through the team lead. And that setup has exactly the same problems as centralised systems:
+## Materials and the source of the model
 
-- **Latency** — the time it takes to reach the main node, and the time it takes to answer.
-- **Throughput** — one person's capacity is finite; sooner or later we hit the ceiling.
-- **Brittleness** — the team lead is on holiday → everything stops.
+I drew on Dave Rensin’s model from his DevTernity 2022 talk [Engineering Management – The Missing Manual](https://www.youtube.com/watch?v=R-7nlm2lUFc). My slides include frames from his presentation. The examples about competing priorities and code review came up during our discussion at Dats.team.
 
-In distributed systems this problem was solved with algorithms long ago. With people it is a bit harder, because people need **agency** — the ability to explore the world and draw conclusions on their own.
-
-### So what is the right way
-
-Instead of being the central node and handing out answers, the team lead hands out **principles** and makes their own decision-making system transparent.
-
-1. Formulate durable principles that apply everywhere and always.
-2. Define the team's business goals clearly, in measurable terms.
-3. Actively and visibly — in word and deed — show that you follow these principles yourself.
-4. **Spend 90%+ of your time explaining "why", not "how".** This is the most important one.
-5. The team lead keeps: principles, goals, incentives and tie-breaking. Everything else moves to the edge.
-
-> It's not your job to predict the future. It is your job to teach people how you will make decisions, and therefore make it easier for them to predict how you will decide.
-
-## And what do you do when a developer makes a bad decision?
-
-If you slap a person's hand the moment they start doing something wrong, their anxiety shoots up instantly, and the desire to try anything goes with it. Next time they will come to you with every little thing. Congratulations, you have become the central node.
-
-The right way is to make **mistakes cheap**. Let them write the unfortunate solution, review it, explain why it does not fit. The person learns, the desire to experiment stays, and you have still steered them.
-
-> You don't fail by failing. You fail by failing to notice. You can make lots of wrong decisions if the cost of your mistakes is low, so spend all your time figuring out how to notice quickly and adjust.
-
-## TL;DR
-
-1. The brain exists to keep us alive and to predict the future through models of the past and the present.
-2. Anxiety is the price of intelligence, and all anxiety comes from model invalidation.
-3. A leader's job is to lower the team's anxiety by making the future predictable for them.
-
-## Links
+[Presentation (OneDrive)](https://1drv.ms/p/c/d67353f9c21d3521/IQAa1aOvKyecQZX5Ib3ZuHiHAcboKTlgGx4w8RLpZAAEtzY?e=VJZ2cF)
 
 - [A Thousand Brains — Jeff Hawkins](https://numenta.com/a-thousand-brains-by-jeff-hawkins)
 - [Maxim Dorofeev — Jedi Techniques (in Russian)](https://www.mann-ivanov-ferber.ru/books/dzhedajskie-texniki/)

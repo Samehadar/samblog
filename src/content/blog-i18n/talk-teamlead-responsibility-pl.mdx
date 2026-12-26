@@ -2,119 +2,106 @@
 postId: "talk-teamlead-responsibility"
 locale: "pl"
 title: "Teoria fundamentalnej odpowiedzialności team leada za umysły członków zespołu"
-description: "Nagranie wystąpienia z Workshopu Dats.team. O tym, że główną odpowiedzialnością team leada nie jest kod ani procesy, lecz to, co dzieje się w głowach ludzi w jego zespole."
+description: "Awaria na produkcji, ważna funkcja i lider na urlopie. Witalis Lutorowicz o samodzielności zespołu, przewidywalnych decyzjach i kosztach błędów."
 ---
 
 import TalkVideo from "../../components/TalkVideo.astro";
 
-<TalkVideo slug="talk-teamlead-responsibility" title="Teoria fundamentalnej odpowiedzialności team leada za umysły członków zespołu" start={4001} />
-
 Workshop Dats.team. 17 lutego 2023. Około 30 osób na miejscu + 15 online. Timecode: 03:05–51:55.
 
-[Kopia zapasowa (OneDrive)](https://1drv.ms/v/c/d67353f9c21d3521/IQAZvguJ1cSDSYDFJqXlZwnnAeHYyFWMo7Bqv4AeZrya_m8?e=MST1Ut) · [Kopia zapasowa (Wayback Machine)](https://web.archive.org/web/20260406102551/https://www.youtube.com/watch?v=7qHB1d72uXo) · [Prezentacja (OneDrive)](https://1drv.ms/p/c/d67353f9c21d3521/IQAa1aOvKyecQZX5Ib3ZuHiHAcboKTlgGx4w8RLpZAAEtzY?e=VJZ2cF)
+Na produkcji coś się zepsuło. Programiści pracują nad funkcją, która może przynieść firmie miliony. Lider zespołu jest na urlopie. Do kogo zadzwonić? Tym przykładem odpowiedziałem na pytanie z sali pod koniec warsztatu Dats.team. Ciekawiło mnie, czy zespół będzie w stanie zdecydować, co robić dalej, zanim ktokolwiek sięgnie po telefon.
 
----
+<TalkVideo slug="talk-teamlead-responsibility" title="Teoria fundamentalnej odpowiedzialności team leada za umysły członków zespołu" start={4001} />
 
-Pomysł jest prosty: chcę dać wam **model** tego, jak działają mózgi ludzi w waszym zespole. Jedną rzecz, która mieści się w głowie i którą da się naprawdę stosować bez otwierania Excela.
+## Rozdziały nagrania
 
-## Najpierw o samych modelach
+Przed przerwą Dina Izmajłowa prowadzi warsztat o czterech krokach do pierwszego wystąpienia. W drugiej części zabieram głos jako lider zespołu i jeden z założycieli Java Guild. Nagranie jest po rosyjsku. Czas liczymy od początku transmisji.
 
-Dobry model powinien być:
+- **1:06:41** — początek drugiej części.
+- **1:06:46** — moja rola w Java Guild.
+- **1:07:37** — co chcę wyjaśnić za pomocą modelu.
+- **1:08:03** — trzy cechy użytecznego modelu.
+- **1:10:22** — jak powstają nasze oczekiwania.
+- **1:13:34** — kogo szukamy podczas rekrutacji.
+- **1:17:23** — jak niepokój może utrudniać korzystanie z wiedzy.
+- **1:21:21** — spóźnienie na urodziny i silnik, który gaśnie.
+- **1:23:30** — za co odpowiada lider zespołu.
+- **1:24:00** — co się dzieje, gdy jedna osoba podejmuje wszystkie decyzje.
+- **1:27:43** — wspólne zasady i samodzielne decyzje.
+- **1:28:44** — po co wyjaśniać powody decyzji.
+- **1:29:46** — trzy części modelu.
+- **1:30:52** — zaproszenie do Java Guild.
+- **1:31:16** — dyskusja z publicznością.
+- **1:32:12** — jak programista może przewidzieć reakcję lidera.
+- **1:32:42** — przykład z metodyką Æilus.
+- **1:33:42** — awaria na produkcji czy prace nad nową funkcją.
+- **1:34:20** — co zrobić, gdy programista wybiera kiepskie rozwiązanie.
+- **1:34:42** — jak ograniczyć koszt błędu podczas przeglądu kodu.
+- **1:36:09** — zakończenie wystąpienia.
 
-- **Predictive** — pozwala przewidzieć, co będzie dalej.
-- **Usefully durable** — i to nie na sekundę do przodu, tylko na minutę, godzinę, dzień. Im dalej sięga przewidywanie, tym model jest bardziej użyteczny.
-- **Cheap / easy to reason over** — musi być łatwy w użyciu. Jeśli słyszeliście o Maksimie Dorofiejewie i jego „myślopaliwie”, to mniej więcej stamtąd pochodzi ten pomysł. Zasób w naszej głowie jest ograniczony, a model musi się tam zmieścić w całości.
+## Kiedy model się przydaje?
 
-I rytualne przypomnienie od George’a Boxa (1978):
+Załóżmy, że programista musi zdecydować, czy pewne zadanie może poczekać do jutra. Pamięta, na co zwróciłem uwagę, kiedy ostatnio staliśmy przed podobnym wyborem. Jeśli rozumie, które okoliczności miały dla mnie znaczenie i dlaczego, ma już pewne wyobrażenie o tym, jak podejmuję decyzje. To właśnie przykład modelu mentalnego.
 
-> All models are wrong, but some are useful.
+Na początku wystąpienia zaproponowałem trzy pytania, które pomagają ocenić taki model. Czy da się za jego pomocą coś przewidzieć? Jak długo prognoza pozostaje użyteczna? Ile wysiłku wymaga skorzystanie z modelu? Jeśli za każdym razem muszę otwierać arkusz w Excelu i od początku analizować wszystkie warunki, raczej nie będę tego robił dziesięć razy dziennie.
 
-## Część 1. Po co w ogóle jest mózg
+Programista potrafi sobie wyobrazić, jak kilka systemów będzie ze sobą współpracować. Ktoś inny świetnie przewiduje, jak ludzie zareagują na jego słowa. Podczas rekrutacji szukamy osób, które umieją budować takie modele w swojej dziedzinie i z nich korzystać. Co się dzieje z tą umiejętnością, gdy dotychczasowe założenia przestają się sprawdzać?
 
-Trochę biologii — nie jestem biologiem, ale książkę *A Thousand Brains* przekartkowałem.
+## Spóźnienie i awaria samochodu
 
-W głowie mamy **brain stem** (pień mózgu) — ok. 3% masy mózgu, siedzi przy potylicy i robi najważniejsze rzeczy: bicie serca, oddychanie, ciśnienie, trawienie. To, o czym nie myślicie — i chwała Bogu.
+Jadę na urodziny do przyjaciela. Po drodze orientuję się, że spóźnię się dziesięć minut. Piszę mu o tym. Znów mam plan, a przyjaciel wie, kiedy się mnie spodziewać.
 
-Jest też **neokorteks** (kora nowa) — ponad 75% masy, „najświeższa” część, ta, która odróżnia nas od innych gatunków. Robi dokładnie dwie rzeczy:
+Teraz wyobraźmy sobie, że jadę na te same urodziny i nagle gaśnie mi silnik. Ile się spóźnię? Trudno mi cokolwiek obiecać, dopóki nie ustalę, co się stało z samochodem. Nawet jeśli przyjaciel może czekać dowolnie długo, wciąż muszę się dowiedzieć, czy mogę jechać dalej.
 
-1. Buduje modele świata.
-2. Na podstawie tych modeli przewiduje przyszłość.
+W pierwszym przypadku wystarczy skorygować prognozę. W drugim muszę jeszcze zrozumieć, co dzieje się w tej chwili. Podczas wystąpienia powiązałem taką niepewność z niepokojem. Im więcej uwagi poświęcam na ustalenie, co właściwie się stało, tym mniej zostaje mi jej na samo zadanie.
 
-**Część modelu nr 1:** ludzki mózg jest stworzony do robienia zaledwie dwóch rzeczy — *keep the lights on* i przewidywania przyszłości poprzez modele przeszłości i teraźniejszości.
+To celowo uproszczony model. Pomaga mi zauważyć pewien konkretny problem w pracy. Czasem programista ma dwa zadania naraz. Próbuje rozwiązać problem techniczny i jednocześnie zgadnąć, co w jego rozwiązaniu skrytykuje później przełożony. Przy tym drugim zadaniu lider może mu pomóc.
 
-## Część 2. Kogo zatrudniamy i ile to kosztuje
+## Wszystkie decyzje przechodzą przez jedną osobę
 
-Kogo szukamy na rozmowach rekrutacyjnych? Mądrych ludzi. Z umiejętnościami. A kim oni właściwie są?
+Wyobraźmy sobie zespół jako system rozproszony. Mamy centralny węzeł, który musi zatwierdzić każdą decyzję. Dziś rano ten węzeł ma dwa spotkania z rzędu. Co przez te dwie godziny dzieje się z zadaniami, przy których ktoś czeka na odpowiedź?
 
-Jeśli pokopać głębiej, to ludzie, którzy **dobrze budują modele i potrafią je stosować**. Przy czym modele bywają różne:
+Do czasu potrzebnego na podjęcie decyzji dochodzi czas spędzony w kolejce. Liczba decyzji w ciągu dnia zależy od tego, iloma sprawami zdoła się zająć jedna osoba. Kiedy ta osoba jedzie na urlop, zespół dowiaduje się, które zadania potrafi samodzielnie doprowadzić do końca.
 
-- **Software engineer** dobrze modeluje, jak sprawić, by komputery pracowały razem bez udziału ludzi.
-- **Osoba z wysokim EQ** dobrze modeluje, jak ludzie zareagują na wypowiedziane słowa.
-- **Gimnastyczka na igrzyskach** dobrze modeluje, jak zachowa się jej ciało w konkretnym ułamku sekundy. Ale z jakiegoś powodu pyta się ją „ile trenowałaś?”, a nie „jak stałaś się tak dobra w budowaniu tego modelu?”. Choć w gruncie rzeczy to jedno i to samo pytanie.
+Tu analogia ma swoje ograniczenia. Programista może wpaść na pomysł, który nawet nie przyszedłby mi do głowy. Właśnie dlatego zależy mi na kimś, kto potrafi samodzielnie rozwiązywać trudne problemy. Jeśli za każdym razem podaję mu gotową odpowiedź, kiedy ma się nauczyć podejmować takie decyzje?
 
-### Ale inteligencja ma swoją cenę
+## Jak pokazać zespołowi, czym się kieruję
 
-A tą ceną jest **lęk**. Lęk przychodzi z dwoma hormonami: adrenaliną (walcz albo uciekaj — tu wszystko jasne) i **kortyzolem**. Kortyzol to hormon stresu i robi jedną nieprzyjemną rzecz: wyłącza „nieistotne” funkcje. Do nieistotnych trafia reasoning — czyli zdolność budowania i stosowania modeli.
+Na slajdzie z zasadami zwróciłem szczególną uwagę na czwarty punkt. Najwięcej czasu w rozmowie o zadaniu warto poświęcić na wyjaśnienie, **po co je wykonujemy i dlaczego jest ważne**. Na slajdzie pada nawet liczba 90%. Traktuję ją jako sposób podkreślenia priorytetu.
 
-Krótko mówiąc: w chwili stresu człowiek nie jest w stanie wykonywać dokładnie tej pracy, do której go zatrudniliście i za którą mu płacicie.
+Lider ustala cele i zasady, decyduje, co nagradzać, i rozstrzyga spory, kiedy zespół utknie. Ludzie muszą widzieć, jak te decyzje łączą się ze sobą. Mogę często mówić o tym, jak ważna jest szybka reakcja na problemy klientów. Jeżeli za każdym razem dziękuję wyłącznie osobie, która zdążyła wdrożyć nową funkcję, zespół szybko zrozumie, co naprawdę cenię.
 
-**Część modelu nr 2:**
+## Co zrobimy, kiedy lider będzie na urlopie?
 
-> Anxiety is the price of intelligence, and all anxiety comes from model invalidation.
+Jeden z uczestników poprosił o przykład (**1:32:12**). Decyzje bywają przecież bardzo różne. Skąd programista ma wiedzieć z góry, jak ocenię jego wybór?
 
-Lęk pojawia się, gdy któryś z naszych modeli zostaje unieważniony. A ciężar stresu zależy od tego, który model się zepsuł.
+Przypomniałem sobie nasze dyskusje o zasadach [metodyki Æilus](/pl/blog/talk-cop-aeilus). Z niektórymi zgadzaliśmy się od razu, o inne się spieraliśmy. W końcu przychodził moment, w którym trzeba było podjąć konkretną decyzję i pokazać, jaka zasada na nią wpłynęła.
 
-**Model przyszłości** — najłatwiejszy przypadek. Spóźniam się 10 minut na urodziny kolegi → napisałem „spóźnię się 10 minut” → nowy model zbudowany, stres spadł do zera.
+Wróćmy do awarii na produkcji. Załóżmy, że naszemu zespołowi zależy na szybkiej reakcji na błędy odczuwalne dla klientów. Ostatnim razem wstrzymałem prace nad nową funkcją i wyjaśniłem, dlaczego usunięcie awarii ma pierwszeństwo. Koledzy widzieli, z czego byliśmy gotowi w tym celu zrezygnować.
 
-**Model teraźniejszości** — trudniej. Jadę na te same urodziny i gaśnie mi samochód. Najpierw trzeba ogarnąć to, co dzieje się teraz, a dopiero potem naprawiać plan na przyszłość.
+Teraz jestem na urlopie, a zespół znowu musi wybierać między obiecującą funkcją a problemem niezadowolonych klientów. Jeśli ludzie potrafią sobie nawzajem wyjaśnić, w jakiej sytuacji warto przerwać prace nad funkcją, mają podstawy do podjęcia decyzji bez telefonu do mnie.
 
-**Model przeszłości** — najgorszy przypadek. Przykład: macie 30 lat i dziś dowiedzieliście się, że jesteście adoptowani. Wali się nie przyszłość i nie teraźniejszość — wali się cały fundament, na którym zbudowaliście siebie. Model przeszłości zwykle nie odbudowuje się bez specjalisty.
+## Ile kosztuje błąd?
 
-Wniosek: jeśli chcesz, żeby człowiek pracował głową, nie psuj mu modeli. A jeśli psują się same, pomóż je odbudować.
+Ten sam uczestnik zadał kolejne pytanie (**1:34:20**). Co zrobić, jeśli lider już widzi, że programista wybrał, delikatnie mówiąc, kiepskie rozwiązanie?
 
-## Część 3. Co ma z tym wspólnego team lead
+Zaproponowałem, żeby ograniczyć koszt błędu. W moim przykładzie możemy pozwolić programiście napisać kod i omówić wynik podczas przeglądu. Możemy wtedy wspólnie sprawdzić, w którym miejscu rozwiązanie przestaje działać i dlaczego. Następnym razem programista będzie miał jeszcze jedno kryterium, które pozwoli mu samodzielnie ocenić własny pomysł.
 
-**Część modelu nr 3:**
+Jeśli ucinam rozmowę, gdy tylko słyszę o nietypowym podejściu, kolega też się czegoś uczy. Następnym razem łatwiej mu będzie od razu zapytać mnie, jak ma napisać kod. W ten sposób sam odtwarzam kolejkę, której chciałem się pozbyć.
 
-> The job of a leader is to lower anxiety by making it easy for people to successfully predict the future.
+## Pięć wskazówek dla lidera zespołu
 
-### Dlaczego scentralizowany team lead to zły pomysł
+1. Sprawdź, które zadania czekają na twoją odpowiedź, kiedy jesteś na spotkaniu.
+2. Wyjaśnij, jaki wynik zespół chce osiągnąć.
+3. Gdy priorytety się wykluczają, pokaż, dlaczego jeden z nich przeważył.
+4. Porównaj to, co nagradzasz, z zasadami, o których mówisz.
+5. Jeśli błąd łatwo naprawić, pozwól programiście wypróbować pomysł i wspólnie omówcie wynik.
 
-Jesteśmy inżynierami, więc posłużmy się analogią do systemów rozproszonych. Zespół można zbudować jak system z **węzłem centralnym**: każda decyzja przechodzi przez team leada. I taki układ ma dokładnie te same problemy co systemy scentralizowane:
+## Materiały i źródło modelu
 
-- **Latency** — zanim dotrzesz do głównego węzła, zanim on odpowie.
-- **Throughput** — przepustowość jednego człowieka jest skończona, prędzej czy później dojdziemy do ściany.
-- **Brittleness** — team lead na urlopie → wszystko stanęło.
+Oparłem się na modelu, który Dave Rensin przedstawił w wystąpieniu [Engineering Management – The Missing Manual](https://www.youtube.com/watch?v=R-7nlm2lUFc) na konferencji DevTernity 2022. Moje slajdy zawierają kadry z jego prezentacji. Przykłady dotyczące priorytetów zespołu i przeglądu kodu omawialiśmy na warsztacie Dats.team.
 
-W systemach rozproszonych ten problem dawno rozwiązano algorytmami. Z ludźmi jest nieco trudniej, bo ludzie potrzebują **agency** — możliwości samodzielnego poznawania świata i wyciągania wniosków.
-
-### Jak więc robić to dobrze
-
-Zamiast być węzłem centralnym i rozdawać odpowiedzi, team lead rozdaje **zasady** i sprawia, że jego system podejmowania decyzji jest przejrzysty.
-
-1. Sformułuj trwałe (durable) zasady, które obowiązują wszędzie i zawsze.
-2. Jasno określ cele biznesowe zespołu w mierzalnej postaci.
-3. Aktywnie i demonstracyjnie — słowem i czynem — pokazuj, że sam tych zasad przestrzegasz.
-4. **Ponad 90% czasu poświęcaj na wyjaśnianie „dlaczego”, a nie „jak”.** To najważniejsze.
-5. Przy team leadzie zostają: zasady, cele, incentives i tie-breaking. Cała reszta przechodzi na edge.
-
-> It's not your job to predict the future. It is your job to teach people how you will make decisions, and therefore make it easier for them to predict how you will decide.
-
-## A co robić, gdy programista podjął złą decyzję?
-
-Jeśli dawać człowiekowi po łapach od razu, gdy tylko zaczął robić coś nie tak, natychmiast rośnie w nim lęk, a razem z nim znika chęć próbowania czegokolwiek. Następnym razem przyjdzie do ciebie z każdym drobiazgiem. Gratulacje, zostałeś węzłem centralnym.
-
-Właściwa droga to sprawić, żeby **błąd kosztował mało**. Pozwól napisać nieudane rozwiązanie, zrób review, wyjaśnij, dlaczego nie pasuje. Człowiek się uczy, chęć eksperymentowania zostaje, a ty przy okazji go ukierunkowałeś.
-
-> You don't fail by failing. You fail by failing to notice. You can make lots of wrong decisions if the cost of your mistakes is low, so spend all your time figuring out how to notice quickly and adjust.
-
-## TL;DR
-
-1. Mózg istnieje po to, by utrzymywać nas przy życiu i przewidywać przyszłość poprzez modele przeszłości i teraźniejszości.
-2. Lęk to cena inteligencji, a wszelki lęk bierze się z unieważnienia modeli.
-3. Zadaniem lidera jest obniżać lęk zespołu, czyniąc przyszłość przewidywalną dla jego członków.
-
-## Linki
+[Prezentacja (OneDrive)](https://1drv.ms/p/c/d67353f9c21d3521/IQAa1aOvKyecQZX5Ib3ZuHiHAcboKTlgGx4w8RLpZAAEtzY?e=VJZ2cF)
 
 - [A Thousand Brains — Jeff Hawkins](https://numenta.com/a-thousand-brains-by-jeff-hawkins)
 - [Maksim Dorofiejew — Techniki Jedi (po rosyjsku)](https://www.mann-ivanov-ferber.ru/books/dzhedajskie-texniki/)
