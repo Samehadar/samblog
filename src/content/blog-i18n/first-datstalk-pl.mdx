@@ -1,0 +1,58 @@
+---
+postId: "first-datstalk"
+locale: "pl"
+title: "Jak przygotowaliśmy pierwszy DatsTalk o budowie serwisu streamingowego"
+description: "Na próbie zgubiłem wątek, gdy śledziłem drogę filmu do katalogu. Podczas transmisji w prezentacji pojawił się sygnalizator świetlny. Oto jak do tego doszło."
+---
+
+import TalkVideo from "../../components/TalkVideo.astro";
+
+Na próbie słuchałem, jak Jurij opowiadał o tym, co się dzieje z filmem, zanim trafi do katalogu. W pewnym momencie już nie pamiętałem, w jakim stanie jest teraz ten biedny film. A przecież sam brałem udział w projektowaniu systemu.
+
+Powiedziałem o tym Jurijowi. Skoro mnie tak trudno spamiętać wszystkie te przejścia, to jak ma sobie poradzić ktoś, kto pierwszy raz słyszy o naszym projekcie?
+
+<TalkVideo slug="first-datstalk" title="Pierwszy DatsTalk: budowa serwisu streamingowego" />
+
+Nagranie jest po rosyjsku.
+
+## Po co zapraszać kolegów do szukania naszych błędów?
+
+24 kwietnia 2024 roku zorganizowałem i poprowadziłem pierwszy DatsTalk. Było to wewnętrzne spotkanie online. Razem z zespołem opowiadaliśmy kolegom z firmy, jak zbudowaliśmy serwis streamingowy.
+
+Jakieś dwa tygodnie wcześniej pokazaliśmy im sam serwis. Zwrócili nam uwagę na kilka rzeczy, które przeoczyliśmy. Do dnia transmisji część już poprawiliśmy, nad resztą wciąż pracowaliśmy.
+
+Tym razem mieliśmy pokazać, jak to wszystko działa od środka. Na wstępie uprzedziłem, że całkiem możliwe, że gdzieś porządnie nawaliliśmy. Jeśli ktoś to zauważy, niech nam koniecznie powie. Pytania można było wpisywać na czacie albo zadawać na głos po każdym wystąpieniu.
+
+## Dwie nowe role
+
+W trakcie tego projektu zostałem CTO. Nadal pisałem kod, odpowiadałem za architekturę i miałem ostatnie słowo w kwestiach technicznych. Jurij niedługo wcześniej został liderem jednego z moich zespołów. Kierował pracami programistów, rozdzielał zadania i współprojektował katalog oraz mechanizm pobierania danych.
+
+Podczas próby Jurij omal nie pominął pewnej historii. W ciągu paru wieczorów zbudował działający prototyp serwisu. Pokazał go osobom, od których zależała decyzja o uruchomieniu projektu, i dostał zielone światło.
+
+Uderzyło mnie, że wspomniał o tym jak o czymś zupełnie zwyczajnym. Poprosiłem go, żeby zatrzymał się przy tym na dłużej. Kiedy słucham cudzych prezentacji, często brakuje mi właśnie tego fragmentu. Co zdążyliście zrobić, zanim w ogóle było wiadomo, czy projekt ruszy?
+
+## Skąd w prezentacji wziął się sygnalizator świetlny
+
+Jurij zabrał głos po raz drugi pod koniec spotkania. I tu doszliśmy do miejsca, w którym na próbie zgubiłem wątek.
+
+W pierwszej wersji Jurij dość szybko przeszedł do Spring State Machine i zaczął wyliczać przejścia między stanami. Poprosiłem go, żeby poświęcił choć jeden slajd na wyjaśnienie, czym w ogóle jest automat skończony i do czego się przydaje. Część słuchaczy na co dzień nie pracowała przy backendzie.
+
+Podczas transmisji Jurij pokazał sygnalizator świetlny. Świeci się czerwone światło. Mija określony czas, zapala się żółte. Po chwili zapala się zielone. Kolor światła to stan, a upływ wyznaczonego czasu to zdarzenie, które wywołuje przejście do kolejnego stanu.
+
+Teraz można było wrócić do filmu. Załóżmy, że wysłaliśmy zapytanie o jego opis. Dostaliśmy odpowiedź z opisem? Idziemy dalej. Nie udało się go pobrać? Na tę okoliczność mamy inne przejście. Za takim rozgałęzieniem już nadążałem.
+
+## Jedno pytanie łączy dwa wystąpienia
+
+Aleksiej opowiadał o infrastrukturze. W pewnym momencie wspomniał, że pomyliliśmy się w szacunkach dotyczących przestrzeni dyskowej. Na próbie zaproponowałem Jurijowi, żeby wrócił do tego wątku. W końcu to my dwaj liczyliśmy, ile miejsca będziemy potrzebować.
+
+Między wystąpieniem Aleksieja a powrotem Jurija głos zabrali jeszcze dwaj koledzy. Andriej mówił o autoryzacji. Po pracy przy frontendzie był to jego pierwszy duży projekt backendowy. Z kolei Fiodor, nasz frontendowiec, przyznał, że po raz pierwszy tworzy serwis, z którego sam będzie korzystał.
+
+Kiedy Jurij skończył, na czacie czekały już pytania. Najpierw jednak zadałem własne. Skąd nam się wzięła ta pierwsza liczba?
+
+Jurij opowiedział, jak wybraliśmy kilka filmów, sprawdziliśmy rozmiary plików w różnych rozdzielczościach i na podstawie średniej oszacowaliśmy, ile miejsca zajmie cały katalog. Wyjaśnił też, co zawczasu ustaliliśmy z zespołem infrastruktury. Gdyby miejsca zaczęło brakować, musieliśmy mieć możliwość szybkiego zwiększenia pojemności.
+
+## Co wyniosłem z tego spotkania
+
+Najbardziej przydałem się na próbie w chwili, gdy przyznałem, że przestałem nadążać za wywodem lidera własnego zespołu. Jurij wiedział dokładnie, w którym miejscu się zgubiłem. A podczas transmisji pokazał mi sygnalizator świetlny.
+
+Spodobało mi się też to, że jako prowadzący miałem w zanadrzu własne pytania. Opowieść o tym, jak liczyliśmy potrzebne miejsce na dysku, zaczął jeden z kolegów, a prawie godzinę później dokończył ją drugi. Wystarczyło ich połączyć jednym pytaniem, które omówiliśmy na próbie.

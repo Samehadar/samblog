@@ -16,6 +16,7 @@ export const SITE = {
 
 // Talk recordings that are on the media host; TalkVideo renders nothing for any other slug.
 export const publishedTalkVideos: string[] = [
+  "first-datstalk",
   "talk-cop-aeilus",
   "talk-testing-tbd",
   "talk-teamlead-responsibility",

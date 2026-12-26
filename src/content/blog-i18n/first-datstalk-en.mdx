@@ -1,0 +1,58 @@
+---
+postId: "first-datstalk"
+locale: "en"
+title: "How we put together our first DatsTalk about building a streaming service"
+description: "During rehearsal I lost track of a film on its way into our catalogue. By the time we went live, a traffic light had found its way into the talk."
+---
+
+import TalkVideo from "../../components/TalkVideo.astro";
+
+At rehearsal, Yuri was walking us through what happens to a film on its way into the catalogue. At some point I realised I’d lost track of which state the poor film was in. And I’d helped design the system.
+
+I told Yuri as much. If I was having trouble keeping all those transitions in my head, how would someone hearing about the project for the first time cope?
+
+<TalkVideo slug="first-datstalk" title="The first DatsTalk: building a streaming service" />
+
+The recording is in Russian.
+
+## Why invite colleagues to spot our mistakes?
+
+On 24 April 2024, I organised and hosted our first DatsTalk. It was an internal event where my team and I walked colleagues through how we’d built a streaming service.
+
+We’d shown them the service itself a couple of weeks earlier. They’d spotted things we’d missed. By the time we went live, we’d fixed some of them and were working on the rest.
+
+This time we were going to show them how it worked under the hood. I opened by saying there was every chance we’d messed something up pretty badly. If anyone spotted it, please tell us. People could post questions in the chat or speak up after each talk.
+
+## Two new roles
+
+I became CTO during this project. I still wrote code, took responsibility for the architecture and had the final say on technical decisions. Yuri had recently become a team lead reporting to me. He ran development, assigned work to the engineers and helped design the catalogue and the process for getting data into it.
+
+At rehearsal, Yuri almost skipped over one story. He’d put together a working prototype of the streaming service in a couple of evenings. He showed it to the people who could give the project the green light, and they did.
+
+What struck me was how casually he mentioned it. I asked him to spend a little longer on that part. It’s often the bit I miss when I listen to other people’s talks. What did you manage to build before you even knew whether the project would go ahead?
+
+## How a traffic light got into the talk
+
+Yuri’s second slot came towards the end of the session. This was where I’d got lost at rehearsal.
+
+On his first run through the talk, Yuri got to Spring State Machine pretty quickly and started listing transitions between states. I asked him to spend at least one slide on what a finite state machine was and why you’d want one. Some of the people listening worked outside backend development.
+
+On the day, Yuri showed us a traffic light. It’s red. A timer goes off and it turns amber. A little later it turns green. The colour is the state. The timer going off is the event that triggers a transition.
+
+Now we could go back to the film. Say we’ve requested its description. Did we get it? Great, on to the next step. Did the request fail? There’s a different transition for that. I could follow that fork in the road.
+
+## One question across two talks
+
+Alexey spoke about infrastructure. At one point he mentioned that we’d got our storage estimate wrong. At rehearsal I’d suggested that Yuri pick up that thread. The two of us had worked out the original estimate together.
+
+Two other speakers came between Alexey’s talk and Yuri’s return. Andrey covered authorisation. It was his first major backend project after working on the frontend. And Fyodor, our frontend developer, told us it was the first time he’d built a service he’d actually use himself.
+
+By the time Yuri finished, there were questions waiting in the chat. I had one of my own first. How did we come up with that original figure?
+
+Yuri explained how we’d sampled a few films, checked their file sizes at different resolutions and used an average to estimate the storage we’d need for the entire catalogue. He also explained what we’d agreed with the infrastructure team up front. If we started running out of space, we needed to be able to add more quickly.
+
+## What I took away from that session
+
+The most useful thing I did at rehearsal was admit I’d lost the thread of my own team lead’s talk. Yuri knew exactly where he’d lost me. On the day, he showed me a traffic light.
+
+I also liked having a few questions of my own ready as host. One person started the story of our storage estimate and another finished it almost an hour later. All it took to connect the two was a question we’d discussed at rehearsal.
