@@ -1,0 +1,118 @@
+---
+title: "Jak nasz zespół programistyczny obsługuje incydenty na produkcji"
+date: 2026-04-01
+locale: "pl"
+tags: ["process", "engineering", "incidents"]
+description: "Wewnętrzne zasady obsługi incydentów. Kto za co odpowiada na dyżurze, jakiego SLA przestrzegamy, co naprawiamy od razu i jak ustalamy priorytety zadań powiązanych z incydentem."
+toc: true
+translations:
+  ru: "incident-management-process"
+  en: "incident-management-process-en"
+---
+
+## 1. Podstawowe pojęcia
+
+**Incydent** to każdy błąd lub problem wykryty w środowisku produkcyjnym. O zakwalifikowaniu problemu jako incydentu decyduje sam fakt wykrycia go na produkcji, niezależnie od skali. Incydent może zgłosić każdy członek zespołu. Zgłoszenia trafiają do nas również przez portale Service Desk.
+
+O każdym nowym incydencie, niezależnie od źródła, dyżurny i cały zespół automatycznie dostają powiadomienie na kanale Dev w Rocket.Chat.
+
+Pozostałe zadania, w tym błędy na środowiskach testowych, nowe funkcje, prace techniczne i usprawnienia, przechodzą przez zwykły proces obsługi backlogu.
+
+## 2. Zasady postępowania
+
+- Każdy incydent wymaga natychmiastowej uwagi. Analizę trzeba rozpocząć zaraz po wykryciu problemu.
+- Rozpoczęcie analizy ≠ natychmiastowa naprawa. Najpierw oceniamy sytuację, potem decydujemy, co zrobić.
+- Po analizie dyżurny wybiera jedno z trzech rozwiązań. Naprawia błąd od razu, tworzy zadanie w backlogu albo anuluje incydent.
+- Zadania wynikające z incydentów trafiają do wspólnego backlogu i otrzymują priorytety według zwykłych zasad. Zachowujemy powiązanie ze zgłoszeniem, żeby nie stracić kontekstu.
+
+## 3. Rola dyżurnego programisty
+
+Za analizę incydentów odpowiada dyżurny programista. To osobna rola, którą co tydzień przejmuje kolejna osoba.
+
+| Obszar | Zasady |
+|---|---|
+| **Rotacja** | Programiści na poziomie mid i senior dyżurują na zmianę przez tydzień. Lider zespołu z wyprzedzeniem układa grafik. |
+| **Obciążenie** | W tygodniu dyżuru programista wykonuje mniej zadań ze sprintu. To normalne i uwzględniamy to w planowaniu. |
+| **Eskalacja** | Jeśli sytuacja jest niejasna, dyżurny zgłasza ją liderowi w ciągu 5 minut. Lider zapewnia wsparcie drugiej linii. Odpowiedzialność za analizę pozostaje po stronie dyżurnego. |
+| **Uprawnienia** | Dyżurny sam decyduje o naprawie, dodaniu zadania do backlogu lub anulowaniu incydentu. Jeśli spełnione są kryteria natychmiastowej naprawy, działa bez czekania na zgodę. |
+
+## 4. Rola lidera zespołu
+
+Lider to druga linia wsparcia. Analizą zajmuje się dyżurny. Lider pilnuje terminów i jakości analizy oraz dba o to, żeby zadania były poprawnie opisane i żadne nie zginęło.
+
+### Zakres odpowiedzialności
+
+| Obszar | Co robi lider | Kiedy reaguje |
+|---|---|---|
+| SLA | Przypomina dyżurnemu o zgłoszeniu, gdy minie czas na reakcję. | Po 15 minutach od zgłoszenia, jeśli dyżurny nie zareagował. |
+| Jakość analizy | Sprawdza, czy wyniki zapisano w komentarzu do incydentu. | Po zakończeniu analizy przez dyżurnego. |
+| Zadania wynikające z incydentu | Sprawdza, czy każde zadanie ma przypisany epik, wykonawcę, priorytet i status „Gotowe do realizacji”. | Przy zmianie statusu incydentu na „Przeanalizowany”. |
+| Eskalacja | W spornych przypadkach rozstrzyga, czy naprawiamy od razu, czy dodajemy zadanie do backlogu. | Na prośbę dyżurnego lub gdy analiza się przeciąga. |
+| Backlog | Pilnuje, żeby zadania nie ginęły w backlogu i trafiały do realizacji zgodnie z priorytetem. | Regularnie i podczas planowania sprintu. |
+| Status incydentu | Sprawdza, czy status w Jirze jest aktualny i czy incydent nie utknął na etapie pośrednim. | Codziennie, dopóki incydent jest otwarty. |
+
+### Zasady
+
+- **Lider pozostawia analizę dyżurnemu.** Dopóki dyżurny mieści się w SLA, lider nie interweniuje.
+- Lider rozstrzyga wątpliwości, na przykład gdy dyżurny nie potrafi zdecydować, czy naprawić błąd od razu, czy wpisać go do backlogu. Jeśli nadal są wątpliwości, sprawa trafia do CTO.
+- Lider odpowiada za to, żeby zadania wynikające z incydentów były poprawnie opisane przed dodaniem do backlogu.
+- Po przekroczeniu SLA lider przypomina dyżurnemu o zgłoszeniu. Analiza zostaje u dyżurnego, żeby było jasne, kto za nią odpowiada.
+
+### Lista kontrolna lidera po zakończeniu analizy
+
+- Komentarz do incydentu zawiera wyniki analizy, w tym skalę, skutki i decyzję.
+- Jeśli powstało zadanie, ma przypisany epik, wykonawcę, priorytet i status „Gotowe do realizacji”.
+- Zadanie zawiera odnośnik do incydentu.
+- Status incydentu w Jirze jest aktualny.
+
+> Jeśli brakuje choć jednego elementu, lider zwraca zadanie dyżurnemu do uzupełnienia, zamiast poprawiać je samemu.
+
+## 5. Przebieg procesu i SLA
+
+| Etap | Działanie | SLA | Odpowiedzialność |
+|---|---|---|---|
+| **Pierwsza reakcja** | Dyżurny przyjmuje incydent i zaczyna analizę. | ≤ 15 minut | Dyżurny programista |
+| **Analiza incydentu** | Ocena skali, skutków i złożoności. Decyzja o naprawie, wpisie do backlogu lub anulowaniu. | ≤ 30 minut dla incydentów krytycznych, ≤ 1 godziny dla pozostałych | Dyżurny programista |
+| **Natychmiastowa naprawa** | Jeśli spełnione są poniższe kryteria, naprawiamy bez eskalacji. | Początek prac zaraz po analizie | Dyżurny, w razie potrzeby z zespołem |
+| **Zadanie w backlogu** | Jeśli sprawa może poczekać, tworzymy zadanie z odnośnikiem do incydentu i kierujemy je do zwykłego trybu realizacji. | Do końca dnia pracy | Dyżurny programista |
+
+## 6. Kryteria natychmiastowej naprawy
+
+Jeśli incydent spełnia choć jedno z poniższych kryteriów, dyżurny sam podejmuje decyzję o natychmiastowej naprawie, bez eskalacji do lidera ani kierownictwa.
+
+| Kryterium | Przykłady | Uwagi |
+|---|---|---|
+| **Przerwana kluczowa ścieżka użytkownika** | Nie działa odtwarzacz, strona docelowa, logowanie lub rejestracja | Użytkownik nie może wykonać podstawowej czynności |
+| **Rzeczywista strata finansowa** | Transakcje nie przechodzą, reklamy się nie wyświetlają i spadają przychody | Firma traci pieniądze w tej chwili |
+| **Masowa awaria dotykająca większości użytkowników** | Usługa jest niedostępna, na głównych stronach pojawiają się błędy HTTP 500 | Próg ≥ 5% |
+| **Utrata danych lub zagrożenie bezpieczeństwa** | Wyciek danych osobowych, sztuczne zawyżanie salda, oszustwa, nadużycia związane z odtwarzaczem, błędny zapis do bazy | Naprawiamy od razu niezależnie od skali |
+| **Brak dostępu do kluczowych treści** | Awaria API, serwery nie odpowiadają | Użytkownik w ogóle nie widzi produktu |
+
+Po rozwiązaniu każdego incydentu można dopisać kolejne przykłady sytuacji wymagających natychmiastowej naprawy.
+
+*Pozostałe przypadki trafiają do backlogu jako zadania i otrzymują priorytet na zwykłych zasadach.*
+
+## 7. Jak ustalić priorytet zadania wynikającego z incydentu
+
+Tabela pokazuje, jak stopień dotkliwości błędu dla systemu (severity) przekłada się na priorytet zadania.
+
+| Priorytet | Dotkliwość | Kryterium | Przykłady | Kiedy naprawić |
+|---|---|---|---|---|
+| 1 | S5 Trivial | Mało widoczny błąd kosmetyczny bez wpływu na działanie systemu. | Literówka w opisie, zła odmiana wyrazu, ikona niezgodna z systemem projektowym | W wolnej chwili |
+| 2 | S4 Minor | Drobna niedogodność bez wpływu na logikę biznesową. | Nierówne odstępy na karcie, błędna podpowiedź, krótkie zawieszenie interfejsu | Według priorytetu wśród pozostałych zadań w backlogu |
+| 3 | S3 Major | Część podstawowych funkcji działa wadliwie, ale system nadal działa. | Nie można zmienić ścieżki dźwiękowej, przewijanie psuje oś czasu, historia oglądania się nie zapisuje | Według priorytetu wśród pozostałych zadań w backlogu |
+| 4 | S2 Critical | Zakłócenie kluczowej logiki biznesowej, utrata danych lub problem z bezpieczeństwem, dla którego istnieje obejście. | U części użytkowników film się nie uruchamia, psuje się struktura SEO, kolejny odcinek nie startuje automatycznie | Pierwszy dostępny programista z odpowiednimi kompetencjami |
+| 5 | S1 Blocker | Nie da się korzystać z produktu lub jego kluczowych funkcji. | Odtwarzacz się nie otwiera, backend nie odpowiada, masowo występują błędy HTTP 500, cała witryna jest niedostępna | **Natychmiast. Naprawę można prowadzić w ramach samego zgłoszenia incydentu.** |
+
+## 8. Co dyżurny zapisuje w zgłoszeniu
+
+- Ilu użytkowników lub sesji dotyczy problem według szacunków.
+- Co przestało działać i czy jest to niezbędne na głównej ścieżce użytkownika.
+- Czy problem występuje zawsze, sporadycznie, czy zdarzył się tylko raz.
+- Jak trudna będzie naprawa, w godzinach lub jako poziom niepewności.
+- Jaką decyzję podjęto i dlaczego wybrano natychmiastową naprawę, zadanie w backlogu lub anulowanie.
+- Odnośnik do zadania w backlogu, jeśli takie powstało.
+
+## 9. Powiązanie zadań z incydentami
+
+Każde zadanie utworzone po analizie musi zawierać odnośnik do pierwotnego incydentu. Sam odnośnik nie zmienia priorytetu zadania. Przy porządkowaniu backlogu daje nam ważny kontekst. Wiemy, że ten błąd już spowodował incydent na produkcji.

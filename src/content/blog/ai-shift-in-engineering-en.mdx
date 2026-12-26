@@ -1,0 +1,130 @@
+---
+title: "Bringing AI into an engineering team — buy-in, security and the first licences"
+date: 2026-02-09
+locale: "en"
+tags: ["ai", "engineering", "management", "cursor", "process"]
+description: "How to coordinate AI adoption across a development team. A look at shadow AI, the SDLC AI Integration maturity model and a practical plan for getting started."
+toc: true
+translations:
+  ru: "ai-shift-in-engineering"
+  pl: "ai-shift-in-engineering-pl"
+---
+
+## Your team already uses AI. How?
+
+If you lead an engineering team in 2026, chances are some of your developers already use AI. What do they use it for? How comfortable are they talking about it?
+
+In a typical team of 15, you’ll see something like this.
+
+- **Group A** uses AI tools extensively and talks openly about it. On certain tasks, such as analysis, weighing up approaches and prototyping, these developers are three to five times as productive. They’ve started factoring the tools into their estimates and taking on more work.
+- **Group B** writes code by hand, out of principle or habit. They work and estimate tasks just as they always have.
+- **Group C** is the trickiest. They use AI and keep quiet about it. You can see it in the way they reply, the code they write and how quickly they solve problems. Yet they still estimate tasks as if they were doing everything by hand. A day’s work gets closed in a couple of hours. What happens to the rest of the day is anyone’s guess.
+
+That third group leaves the workload unevenly distributed and team capacity underused. There are risks, too. Unchecked AI use without common standards encourages bad architectural decisions and probably sends sensitive company data to public LLMs.
+
+## Bringing AI use out into the open
+
+Banning AI or forcing everyone to use one tool would miss the point. I want to **make it easy for people who already use AI to say so**, give everyone equal access to tools and revisit our estimating conventions in light of what’s changed.
+
+What do we gain?
+
+- **Transparency.** Everyone knows how the rest of the team works.
+- **Fairness.** Estimates reflect the effort a task actually takes.
+- **Security.** We agree on rules for working with LLMs and control what data leaves the company.
+- **Quality standards.** We share an approach to reviewing AI-generated code.
+
+## The SDLC AI Integration maturity model
+
+A maturity model for AI integration across the software development life cycle is a useful way to see where a team stands. It comes from [a talk on levels of AI adoption in business processes by Ivan Poddubny, CTO at Webpractik](https://vkvideo.ru/playlist/-230456834_2/video-230456834_456239024?linked=1).
+
+| Level | Name | How it works | Example |
+|---|---|---|---|
+| 0 | No AI | Traditional development without AI assistants | “Handcrafted” code |
+| 1 | Outside the workflow | Chatting with an LLM separately from the IDE | ChatGPT, Claude on the web |
+| 2 | Targeted assistance | Autocomplete and inline AI in the IDE | Copilot, Codeium |
+| 3 | IDE agents | An agent carries out tasks in the IDE on request | Cursor, Claude Code, Aider |
+| 4 | Background agents | Events such as CI runs, PRs or alerts trigger an agent that works in the background | Devin, SWE-agent |
+| 5 | End-to-end SDLC agents | Agents coordinate work from user story to release, with rules, quality gates and a human in the loop | Still theoretical |
+
+In a typical engineering team in 2026, individuals are scattered across levels 0 to 3. The aim of the first iteration is to **get everyone to level 3**. Every developer works with an IDE agent, knows its strengths and limitations and understands the project’s rules for using it.
+
+## What Cursor does and why it helps
+
+[Cursor](https://cursor.com) is a VS Code-based IDE with a built-in AI agent that speeds up writing, refactoring and debugging code. It goes beyond autocomplete (level 2). As a level 3 agent, it can analyse project context, carry out multi-step tasks, search the codebase and apply changes.
+
+The big difference from using ChatGPT or Claude in a browser is that the agent can see the whole project, including the file structure, dependencies, types and tests. That makes a fundamental difference to the quality of the code it generates.
+
+## Getting the CEO and security team on board
+
+### The case for the CEO
+
+1. **Developers already use AI.** The question is no longer whether to adopt it, but whether adoption is managed or haphazard.
+2. **The payback is easy to estimate.** At an average developer salary of $3,000–5,000 a month, a $60 monthly licence pays for itself with a 2–3% productivity gain. On suitable tasks, the gains can be many times higher.
+3. **Doing nothing carries a risk.** Competitors who adopt AI sooner get a head start on time to market. Developers who can’t get the tools they need move to companies that provide them.
+
+### The case for information security
+
+1. **Look at what happens today.** Developers already paste code into ChatGPT using personal accounts. No oversight, logs or restrictions. Central purchasing gives us a way to start managing that.
+2. **Privacy settings matter.** Cursor and similar tools offer a [Privacy Mode](https://docs.cursor.com/account/privacy) in which code isn’t used for model training and isn’t retained on servers after a request is processed.
+3. **Define the scope.** Project rules (`.cursorrules`) can specify which files and directories the AI should leave out of its context.
+
+## A practical plan for getting started
+
+### 1. Find out where you stand
+
+Run an anonymous survey. Ask the team three questions.
+
+- Do you use AI at work? Which tools?
+- Which tasks do you use it for? How much does it help?
+- What gets in the way of using AI or talking openly about it?
+
+You’ll get a clearer picture of what’s happening and how much of the team already falls into group C.
+
+### 2. Choose plans
+
+Here’s an example using [Cursor’s pricing](https://cursor.com/pricing) at the time of writing.
+
+| Plan | Monthly cost | Who it suits |
+|---|---|---|
+| **Pro** | $20 | Sceptics and newcomers who want to try it at little cost |
+| **Pro+** | $60 | Most developers, with enough capacity for daily work |
+| **Ultra** | $200 | Experienced users who’ve shown they’ll use that many requests |
+
+Start most people on Pro+ and sceptics on Pro. Reserve Ultra for people who demonstrably hit the limits.
+
+### 3. Individual accounts or Team?
+
+Individual accounts may be easier at first. The Team plan only gives you Pro-level usage, which can fall short for full-time development. Take another look after a month. Better team offers may have appeared, or you’ll know who actually needs an upgrade.
+
+### 4. Agree on standards
+
+Write down the ground rules as you buy the licences.
+
+- **Code review is mandatory** for AI-generated and handwritten code alike.
+- **Keep sensitive data out of LLMs.** That includes secrets, keys, users’ personal data and internal business metrics.
+- **Developers are responsible** for the code they commit, whoever wrote it.
+
+### 5. Revisit task estimates
+
+This is the most sensitive part. Give yourself time before changing the rules across the board.
+
+- Spend the first month observing. Record how long tasks take with and without AI.
+- Use those observations to adjust the baseline for common tasks.
+- Make the assumptions visible. When estimating, developers say whether they plan to use AI and factor that into the estimate.
+
+## Measuring the effect
+
+There’s no perfect measure. A few useful proxies are worth tracking.
+
+- **Team velocity in Jira** should go up, all else being equal.
+- **Cycle time** runs from “In progress” to “Done”.
+- **Quality** shows up in bugs per feature and work sent back during code review.
+- **How the team feels** comes through in regular one-to-ones and retrospectives.
+
+An exact percentage gain can wait. First establish whether people have moved to a common set of tools and are open about how they work.
+
+## Where to start
+
+An AI shift isn’t about buying licences. It’s an organisational change: moving from scattered, hidden use to a common, transparent way of working that gives everyone the same tools. The technical work is straightforward. The organisational side takes determination, a solid case for stakeholders and a willingness to revisit established ways of estimating work.
+
+Start small. Survey the team, buy a month of access, observe, agree on standards and revisit estimates.

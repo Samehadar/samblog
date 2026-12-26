@@ -1,0 +1,130 @@
+---
+title: "AI w zespole inżynierskim — jak przekonać ludzi, uzyskać zgodę działu bezpieczeństwa i kupić pierwsze licencje"
+date: 2026-02-09
+locale: "pl"
+tags: ["ai", "engineering", "management", "cursor", "process"]
+description: "Jak zorganizować wdrożenie narzędzi AI w całym zespole programistycznym. O korzystaniu z AI po kryjomu, modelu dojrzałości SDLC AI Integration i pierwszych krokach w praktyce."
+toc: true
+translations:
+  ru: "ai-shift-in-engineering"
+  en: "ai-shift-in-engineering-en"
+---
+
+## Zespół już korzysta z AI. Tylko jak?
+
+Jeśli w 2026 roku kierujesz zespołem inżynierskim, prawdopodobnie masz już w nim programistów, którzy używają AI. Warto się dowiedzieć, jak to robią i czy otwarcie o tym mówią.
+
+W typowym piętnastoosobowym zespole wygląda to mniej więcej tak.
+
+- **Grupa A** intensywnie korzysta z narzędzi AI i mówi o tym wprost. Przy niektórych zadaniach, takich jak analiza, wybór podejścia czy prototypowanie, wydajność tych osób wzrosła od trzech do pięciu razy. Uwzględniają nowe narzędzia w szacunkach i dzięki temu biorą na siebie więcej pracy.
+- **Grupa B** pisze kod ręcznie, z przekonania albo z przyzwyczajenia. Pracuje i szacuje zadania po staremu.
+- **Grupa C** sprawia najwięcej kłopotu. Korzysta z AI, ale się do tego nie przyznaje. Widać to po stylu odpowiedzi, kodzie i tempie rozwiązywania problemów. Tymczasem ludzie ci wciąż szacują pracę tak, jakby wszystko robili ręcznie. Zadanie wycenione na cały dzień zamykają w dwie godziny. Co się dzieje z resztą dnia, nie wiadomo.
+
+Przez tę trzecią grupę praca rozkłada się nierówno, a część możliwości zespołu się marnuje. Dochodzi do tego ryzyko. Swobodne korzystanie z AI bez wspólnych standardów sprzyja złym decyzjom architektonicznym i prawdopodobnie prowadzi do wycieku poufnych danych firmy do publicznych modeli językowych.
+
+## Jak wyjść z szarej strefy
+
+Zakazywanie AI czy zmuszanie wszystkich do pracy w jednym narzędziu mija się z celem. Chodzi o to, żeby **osoby, które już używają AI, mogły o tym mówić otwarcie**, żeby wszyscy mieli równy dostęp do narzędzi i żeby zasady szacowania zadań uwzględniały nowe realia.
+
+Co nam to daje?
+
+- **Przejrzystość.** Każdy wie, jak pracują pozostali.
+- **Sprawiedliwość.** Szacunki odzwierciedlają rzeczywisty nakład pracy.
+- **Bezpieczeństwo.** Ustalamy wspólne zasady korzystania z modeli językowych i kontrolujemy, jakie dane opuszczają firmę.
+- **Standardy jakości.** Wspólnie ustalamy, jak robić przeglądy kodu wygenerowanego przez AI.
+
+## Model dojrzałości SDLC AI Integration
+
+Żeby ocenić, na jakim etapie jest zespół, warto sięgnąć po model dojrzałości integracji AI z cyklem wytwarzania oprogramowania. Zapożyczyłem go z [wystąpienia Iwana Poddubnego, CTO w Webpractik, o poziomach dojrzałości wdrażania AI w procesach](https://vkvideo.ru/playlist/-230456834_2/video-230456834_456239024?linked=1).
+
+| Poziom | Nazwa | Opis | Przykład |
+|---|---|---|---|
+| 0 | Bez AI | Tradycyjne programowanie bez asystentów AI | Kod „rzemieślniczy” |
+| 1 | Poza procesem | Rozmowy z modelem poza IDE | ChatGPT, Claude w przeglądarce |
+| 2 | Pomoc punktowa | Autouzupełnianie i podpowiedzi AI w edytorze | Copilot, Codeium |
+| 3 | Agenci w IDE | Agent wykonuje zlecone zadania w IDE | Cursor, Claude Code, Aider |
+| 4 | Agenci w tle | Zdarzenia takie jak uruchomienie CI, otwarcie PR lub alert wyzwalają samodzielną pracę agenta | Devin, SWE-agent |
+| 5 | Agenci w całym SDLC | Od historyjki użytkownika do wydania. Koordynacja agentów, reguły, bramki jakości i udział człowieka | Na razie w teorii |
+
+W typowym zespole inżynierskim w 2026 roku poszczególne osoby są na poziomach od 0 do 3. Celem pierwszej iteracji jest **doprowadzenie wszystkich do poziomu 3**. Każdy programista pracuje z agentem w IDE, zna jego możliwości i ograniczenia oraz zasady obowiązujące w projekcie.
+
+## Czym jest Cursor i do czego się przydaje
+
+[Cursor](https://cursor.com) to IDE oparte na VS Code z wbudowanym agentem AI, który przyspiesza pisanie kodu, refaktoryzację i debugowanie. Wykracza poza autouzupełnianie z poziomu 2. Jako agent z poziomu 3 potrafi analizować kontekst projektu, wykonywać wieloetapowe zadania, przeszukiwać kod i wprowadzać zmiany.
+
+Kluczową różnicą w porównaniu z ChatGPT czy Claude’em w przeglądarce jest dostęp do całego projektu. Agent widzi strukturę plików, zależności, typy i testy. Ma to ogromny wpływ na jakość generowanego kodu.
+
+## Jak przekonać prezesa i dział bezpieczeństwa
+
+### Argumenty dla prezesa
+
+1. **Programiści już używają AI.** Pytanie nie brzmi, czy wdrażać AI, tylko czy będzie się to działo pod kontrolą, czy żywiołowo.
+2. **Łatwo policzyć zwrot z inwestycji.** Przy średnim wynagrodzeniu programisty w wysokości 3000–5000 dolarów miesięcznie i licencji za 60 dolarów miesięcznie wystarczy wzrost wydajności o 2–3%, żeby zakup się zwrócił. Przy odpowiednich zadaniach zysk bywa wielokrotnie większy.
+3. **Bezczynność też kosztuje.** Konkurenci, którzy wcześniej wdrożą AI, szybciej wprowadzą produkty na rynek. Programiści, którym firma odmawia narzędzi, odchodzą tam, gdzie je dostaną.
+
+### Argumenty dla działu bezpieczeństwa
+
+1. **Dziś sytuacja jest gorsza.** Programiści już wklejają kod do ChatGPT z prywatnych kont. Bez kontroli, logów i ograniczeń. Wspólny zakup daje szansę, żeby nad tym zapanować.
+2. **Tryb prywatny.** Cursor i podobne narzędzia oferują [Privacy Mode](https://docs.cursor.com/account/privacy). W tym trybie kod ma być wyłączony z trenowania modeli i usuwany z serwerów po przetworzeniu zapytania.
+3. **Zakres można określić z góry.** W regułach projektu (`.cursorrules`) można wskazać pliki i katalogi, które agent powinien pominąć przy zbieraniu kontekstu.
+
+## Pierwsze kroki w praktyce
+
+### 1. Sprawdź, co już się dzieje
+
+Przeprowadź anonimową ankietę w zespole.
+
+- Czy korzystasz z AI w pracy? Z jakich narzędzi?
+- Przy jakich zadaniach? Jak bardzo ci to pomaga?
+- Co ci przeszkadza w korzystaniu z AI albo w otwartym mówieniu o tym?
+
+Dowiesz się, jak naprawdę wygląda sytuacja i jaka część zespołu należy już do grupy C.
+
+### 2. Wybierz plany
+
+Weźmy za przykład [cennik Cursora](https://cursor.com/pricing) z okresu powstania artykułu.
+
+| Plan | Koszt miesięczny | Dla kogo |
+|---|---|---|
+| **Pro** | 20 USD | Dla sceptyków i początkujących, żeby mogli tanio wypróbować narzędzie |
+| **Pro+** | 60 USD | Dla większości programistów. Limity wystarczają do codziennej pracy |
+| **Ultra** | 200 USD | Dla doświadczonych użytkowników, którzy pokazali, że wykorzystają taką liczbę zapytań |
+
+Na początek kup Pro+ dla większości zespołu i Pro dla sceptyków. Ultra zostaw dla osób, które faktycznie dochodzą do limitów.
+
+### 3. Konta indywidualne czy Team?
+
+Na początku łatwiej może być z kontami indywidualnymi. Team daje jedynie limity z planu Pro, a te bywają za niskie do pracy na pełnych obrotach. Wróć do tematu po miesiącu. Może pojawią się lepsze oferty dla zespołów albo będzie już wiadomo, kto naprawdę potrzebuje droższego planu.
+
+### 4. Ustal zasady korzystania
+
+Równolegle z zakupem licencji spisz podstawowe reguły.
+
+- **Przegląd kodu jest obowiązkowy** zarówno dla kodu wygenerowanego przez AI, jak i napisanego ręcznie.
+- **Do modeli językowych nie wysyłamy** sekretów, kluczy, danych osobowych użytkowników ani wewnętrznych wskaźników biznesowych.
+- **Programista odpowiada za kod**, który umieszcza w repozytorium, niezależnie od autorstwa.
+
+### 5. Wróć do szacowania zadań
+
+To najdelikatniejsza kwestia. Daj sobie czas, zanim zmienisz wszystkie zasady.
+
+- Przez pierwszy miesiąc obserwuj. Zapisuj, ile czasu rzeczywiście zajmują zadania z AI i bez niej.
+- Na tej podstawie skoryguj punkty odniesienia dla typowych zadań.
+- Zadbaj o przejrzystość. Przy szacowaniu programista mówi, czy zamierza skorzystać z AI, i uwzględnia to w wycenie.
+
+## Jak mierzyć efekty
+
+Nie ma idealnej miary, ale sprawdza się kilka wskaźników pośrednich.
+
+- **Velocity zespołu w Jirze** powinno rosnąć, jeśli pozostałe warunki się nie zmieniają.
+- **Czas realizacji zadania** liczymy od „W toku” do „Gotowe”.
+- **Jakość** widać po liczbie błędów na funkcję i zadaniach wracających do poprawy po przeglądzie kodu.
+- **Opinie zespołu** zbieramy podczas regularnych rozmów indywidualnych i retrospektyw.
+
+Na początku trudno wyliczyć dokładny procent poprawy. Najpierw upewnij się, że zespół korzysta ze wspólnego zestawu narzędzi i otwarcie mówi o tym, jak pracuje.
+
+## Od czego zacząć
+
+Wdrożenie AI to nie zakup licencji. To zmiana organizacyjna: przejście od chaotycznego korzystania z narzędzi po kryjomu do przejrzystych zasad i równego dostępu dla wszystkich. Technicznie to proste. Organizacyjnie wymaga determinacji, argumentów dla zainteresowanych stron i gotowości do zmiany przyjętych metod szacowania pracy.
+
+Zacznij od małego kroku. Przeprowadź ankietę, kup dostęp na miesiąc, obserwuj, ustal zasady i wróć do szacowania zadań.

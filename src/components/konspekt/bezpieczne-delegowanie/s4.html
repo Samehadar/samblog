@@ -1,0 +1,146 @@
+<figure class="ks-fig">
+      <img src="/images/blog/bezopasnoe-delegirovanie/s4-gauges.webp" width="1400" height="934" loading="lazy" alt="Mostek kapitański z rzędem wskaźników. Jeden świeci na pomarańczowo. Nawigator z listą kontrolną obserwuje przyrządy, nie dotykając steru.">
+      <figcaption>Wskaźniki są w normie, jeden świeci na pomarańczowo. Nawigator obserwuje przyrządy. Nie chwyta zaraz za ster.</figcaption>
+    </figure>
+
+  <div class="ks-lead"><b>W skrócie.</b> Dla każdego projektu wybierz po 1–2 wskaźniki w każdym z siedmiu obszarów. To zespół, jakość, tempo, zakres, pieniądze, klient i harmonogram. Ustal jasne reguły, według których wskaźniki przekładają się na jeden kolor statusu. Raz w tygodniu zobaczysz, gdzie jest dobrze, a gdzie trzeba wkroczyć, bez odpytywania wszystkich po kolei.</div>
+
+  <h3>Siedem wymiarów projektu (PROJECT)</h3>
+  <div class="ks-tbl"><table>
+    <tr><th>Wymiar</th><th>Co pokazuje</th><th>Przykładowy wskaźnik</th></tr>
+    <tr><td><b>P</b>eople</td><td>Kondycja zespołu</td><td>Morale zespołu w comiesięcznej ankiecie w skali 1–5. Jak czuję się w firmie, w projekcie, we współpracy z przełożonym? Czy się rozwijam?</td></tr>
+    <tr><td><b>R</b>eliability</td><td>Jakość</td><td>Bug leakage, czyli odsetek błędów, które trafiły na produkcję</td></tr>
+    <tr><td><b>O</b>perations</td><td>Tempo</td><td>Stosunek pracy wykonanej do zadeklarowanej w iteracji. Poniżej 50% jest źle, 50–80% wymaga uwagi, powyżej 80% to norma</td></tr>
+    <tr><td><b>J</b>ob</td><td>Zakres</td><td>Prognoza daty ukończenia całego zakresu. Pozostały zakres ÷ tempo → termin</td></tr>
+    <tr><td><b>E</b>conomy</td><td>Pieniądze</td><td>Pozostały budżet, marża</td></tr>
+    <tr><td><b>C</b>ustomer</td><td>Klient</td><td>CSAT, NPS</td></tr>
+    <tr><td><b>T</b>imetable</td><td>Harmonogram</td><td>Czy bieżący kamień milowy lub wydanie zrealizujemy na czas?</td></tr>
+  </table></div>
+  <p class="ks-cap"><span class="ks-mk ks-mk-prac">z praktyki</span> PROJECT to autorski model wzorowany na produktowym modelu HEART. Sprawdza się jako lista pytań do rozmowy o projekcie. Nie ma rangi standardu branżowego. Progi w tabeli też pochodzą z praktyki. Zakres i harmonogram to osobne wymiary. Najbliższe wydanie może wyjść na czas, choć cały projekt będzie mocno spóźniony.</p>
+  <p>Prognoza terminu jest zgrubna i działa asymetrycznie. Jeśli pokazuje, że nie zdążysz, to na pewno nie zdążysz. Świetne lekarstwo na nadmierny optymizm menedżerów. Zakres rośnie, wychodzą na jaw ukryte zadania, a tempo samo z siebie nie przyspiesza. Taka prognoza prawie zawsze jest optymistyczna. Nie czekaj na cud. Już teraz zmień zakres, termin albo dostępne zasoby. W drugą stronę ta zasada nie działa. Prognozę „zdążymy” sprawdź dwa razy. Podawaj przedział i regularnie go aktualizuj. <span class="ks-srcs">(<a href="https://www.scrum.org/resources/forecasting-techniques">Scrum.org, techniki prognozowania</a>)</span></p>
+
+  <svg viewBox="0 0 680 250" role="img" aria-label="Jak ze wskaźników wynikają status i działania">
+    <defs><marker id="m4" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker></defs>
+    <g fill="none" stroke-width="1.5" style="stroke:var(--ink)">
+      <rect x="10" y="35" width="185" height="54" rx="6"/>
+      <rect x="10" y="140" width="185" height="70" rx="6"/>
+      <rect x="240" y="92" width="150" height="62" rx="6"/>
+    </g>
+    <rect x="430" y="18" width="240" height="50" rx="6" fill="none" stroke-width="2" style="stroke:var(--good)"/>
+    <rect x="430" y="96" width="240" height="50" rx="6" fill="none" stroke-width="2" style="stroke:var(--warn)"/>
+    <rect x="430" y="178" width="240" height="62" rx="6" fill="none" stroke-width="2" style="stroke:var(--crit)"/>
+    <g font-size="13" style="fill:var(--ink)">
+      <text x="22" y="58" font-weight="700">Wskaźniki</text><text x="22" y="77">w siedmiu wymiarach</text>
+      <text x="22" y="162" font-weight="700">Kryzysy</text><text x="22" y="181">odejścia, konflikty,</text><text x="22" y="199">skargi klientów</text>
+      <text x="252" y="118" font-weight="700">Reguły</text><text x="252" y="137">ustalania statusu</text>
+      <text x="442" y="39" font-weight="700" style="fill:var(--good)">Good</text><text x="442" y="57">bez opisu w raporcie</text>
+      <text x="442" y="117" font-weight="700" style="fill:var(--warn)">Warn</text><text x="442" y="135">zgłoś, popraw w tydzień</text>
+      <text x="442" y="199" font-weight="700" style="fill:var(--crit)">Critical</text><text x="442" y="217">plan działań, stały kontakt,</text><text x="442" y="233">udział kierownictwa</text>
+    </g>
+    <g stroke-width="1.6" style="stroke:var(--muted)" marker-end="url(#m4)">
+      <line x1="197" y1="62" x2="236" y2="110"/><line x1="197" y1="175" x2="236" y2="138"/>
+      <line x1="392" y1="115" x2="426" y2="45"/><line x1="392" y1="123" x2="426" y2="121"/><line x1="392" y1="131" x2="426" y2="205"/>
+      <line x1="610" y1="148" x2="610" y2="174"/>
+    </g>
+    <text x="602" y="166" text-anchor="end" font-size="12" style="fill:var(--muted)">3 × Warn z rzędu</text>
+  </svg>
+
+  <h3>Co zrobić</h3>
+  <ol class="ks-steps">
+    <li><b>Nie wymyślaj wskaźników od zera.</b> Są już wskaźniki projektowe (PMBOK), wskaźniki przepływu (Kanban, między innymi lead time, cycle time, WIP i przepustowość) oraz produktowe. Wybierz po 1–2 na wymiar. Przy większej liczbie łatwo się pogubić.</li>
+    <li><b>Wyznacz progi.</b> Co mieści się w normie, co wymaga uwagi, a co jest już kryzysem? Sprawdzaj też prognozę.</li>
+    <li><b>Dobierz zestaw do tego, co sprzedaje jednostka biznesowa</b> (tabela poniżej).</li>
+    <li><b>Sprowadź wyniki do jednego statusu.</b> Good, Warn i Critical odpowiadają kolorom zielonemu, żółtemu i czerwonemu. Dochodzi Uncertain, gdy brakuje danych albo są sprzeczne. Wagi wskaźników dobierz do priorytetów. Status nie musi odpowiadać najgorszemu z siedmiu wyników. Liczą się też pojedyncze zdarzenia, takie jak odejście pracownika, konflikt czy skarga klienta. Zaznaczaj je od razu.</li>
+    <li><b>Spisz zasady działania.</b> Warn oznacza, że trzeba powiadomić zainteresowanych i rozwiązać problem do następnego tygodnia. Jeśli się nie uda, eskaluj do CTO. Trzy kolejne statusy Warn dają Critical. Przy Critical potrzebne są plan działań i stałe aktualizacje, czasem codzienne rozmowy. Raz w tygodniu kierownictwo przegląda wspólny panel.</li>
+    <li><b>Zbieraj dane automatycznie</b> i raz w tygodniu zaglądaj do zbiorczego panelu. Do oceny przebiegu prac wystarczy obraz sytuacji raz na tydzień lub dwa. Dodatkowe wskaźniki wyprzedzające są zbędne.</li>
+    <li><b>Odpowiadasz za model raportowania.</b> CTO uzgadnia z kierownictwem i zatwierdza wskaźniki, wzory i zasady ustalania statusu. Regularne zbieranie danych staje się rutyną operacyjną. Projektuj model wspólnie z osobami odpowiedzialnymi za realizację projektów, finanse i HR. Dzięki temu wskaźniki będą zrozumiałe dla ludzi, którzy mają z nimi pracować. <span class="ks-srcs">(<a href="https://lethain.com/measuring-engineering-organizations">Will Larson, „Measuring engineering organizations”</a>)</span></li>
+    <li><b>Sprawdź, jakie uprawnienia mają osoby odpowiedzialne za usunięcie ostrzeżenia.</b> Czy kierownik projektu może tylko przekazać sprawę wyżej, czy ma realne narzędzia, na przykład możliwość zlecenia płatnych nadgodzin? Bez nich zasada „popraw w tydzień” jest pusta.</li>
+  </ol>
+  <div class="ks-sporno"><b class="ks-t">Kontrapunkt · co mówią badania</b>Czasem od statusów uzależnia się premie. Na przykład jeśli w kwartale udział Critical przekroczy 10%, menedżer traci część premii. To kara za uczciwą eskalację. Ludzie opóźniają nadanie czerwonego statusu, łagodzą progi i odmawiają prowadzenia trudnych projektów. Kerr nazywa to „nagradzaniem A w nadziei na B”. Lepiej nagradzać wynik i sposób wyprowadzenia projektu z kłopotów oraz zachęcać do wczesnego ujawniania problemów. Status ma pokazywać prawdę. Robienie z niego KPI temu szkodzi. <span class="ks-srcs">Źródła <a href="https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Motivation/Kerr_Folly_of_rewarding_A_while_hoping_for_B.pdf">Kerr, „On the Folly of Rewarding A, While Hoping for B”</a>; <a href="https://sre.google/workbook/error-budget-policy/">Google SRE, zasady zarządzania budżetem błędów</a>.</span></div>
+
+
+  <h3>Dlaczego to działa</h3>
+  <p>Pojedynczy wskaźnik zawsze da się podkręcić kosztem innego wymiaru projektu. Z siedmioma naraz ten numer nie przejdzie. Problem ujawni się obok. Jeden status i jasne zasady zmieniają „coś mi tu nie gra” w konkretne „Warn — popraw w ciągu tygodnia”.</p>
+
+  <h3>Ćwiczenie. Jaki status ma projekt?</h3>
+  <div class="ks-tbl"><table>
+    <tr><th>Wymiar</th><th>Wartość</th><th>Próg</th><th>Ocena</th></tr>
+    <tr><td>Zespół — morale</td><td>4,5</td><td>&gt; 4</td><td class="ks-ok">w normie</td></tr>
+    <tr><td>Jakość — błędy na produkcji</td><td>5%</td><td>&lt; 15%</td><td class="ks-ok">w normie</td></tr>
+    <tr><td>Tempo — wykonano / obiecano</td><td>20 z 30 (≈67%)</td><td>50–80% to strefa żółta</td><td style="color:var(--warn);font-weight:600">wymaga uwagi</td></tr>
+    <tr><td>Zakres — prognoza zakończenia</td><td>10 dni opóźnienia</td><td>bez opóźnienia</td><td class="ks-no">źle</td></tr>
+    <tr><td>Pieniądze — pozostały budżet</td><td>5 tys.</td><td>&gt; 0</td><td class="ks-ok">w normie</td></tr>
+    <tr><td>Klient — CSAT</td><td>5</td><td>&gt; 4</td><td class="ks-ok">w normie</td></tr>
+    <tr><td>Harmonogram — bieżący kamień milowy</td><td>na czas</td><td>—</td><td class="ks-ok">w normie</td></tr>
+  </table></div>
+  <details><summary>Jaka jest twoja odpowiedź? Kliknij, żeby porównać</summary><p><b>Warn.</b> Problemy nie są krytyczne, ale ryzyko jest poważne. Projekt jest opóźniony o cały cykl pracy, a tempo znalazło się w żółtej strefie. Powiadom zainteresowanych i rozwiąż problem do następnego tygodnia. Jeśli po trzech tygodniach projekt nie wróci na właściwy tor, status zmienia się na Critical. Wkracza CTO i włącza się kierownictwo.</p></details>
+
+  <h3>Co zrobić, gdy tempo świeci na czerwono</h3>
+  <ul>
+    <li><b>Najpierw eskalacja i analiza przyczyn.</b> Typowe przyczyny to zadanie „gotowe w 95%”, którego nikt nie scalił, oraz zbyt duże deklaracje w rodzaju „dorzuciliśmy zadania na zapas”.</li>
+    <li><b>Wynik blokuje ktoś z zewnątrz</b> — klient sam sprawdza każdy pull request, a jego dział bezpieczeństwa kontroluje dostarczoną wersję. Praca zespołu kończy się wtedy z chwilą przekazania do przeglądu lub kontroli. Dalej nic już od niego nie zależy. Mierz jednak osobno „gotowe do przekazania” i „przyjęte przez klienta”. Czas oczekiwania po stronie klienta nie znika, kiedy przestajesz go liczyć.</li>
+    <li><b>Zespół naprawdę doszedł do granicy możliwości</b> — potrzeba 50 jednostek pracy, zespół robi 30 i więcej nie da rady. Trzeba go powiększyć. Najpierw spróbuj jednak ograniczyć liczbę rozpoczętych zadań i zakres. Dodatkowe osoby w opóźnionym projekcie początkowo jeszcze go spowalniają (<a href="https://www.cs.virginia.edu/~evans/greatworks/mythical.pdf">prawo Brooksa, „Mityczny osobomiesiąc”</a>). Powiększaj zespół przy trwałym zapotrzebowaniu i tam, gdzie pracę da się prowadzić równolegle.</li>
+  </ul>
+
+  <h3>Dobór wskaźników zależy od tego, co sprzedaje jednostka</h3>
+  <div class="ks-tbl"><table>
+    <tr><th>Jednostka</th><th>Główny wskaźnik</th><th>Co jeszcze obserwować</th></tr>
+    <tr><td>Projekty pod klucz (outsourcing) i wdrożenia u klientów</td><td>Zbiorczy status projektu w siedmiu wymiarach, zwłaszcza harmonogram, zakres, pieniądze i marża oraz klient</td><td>Pełny zestaw PROJECT i cotygodniowy raport o portfelu projektów</td></tr>
+    <tr><td>Udostępnianie specjalistów (sprzedaż czasu konkretnej osoby)</td><td>Rentowność na osobę, wykorzystanie czasu i marża</td><td>Zadowolenie klienta i morale zespołu. Zakresem i harmonogramem zarządza klient, choć wewnętrznie można prowadzić własne zestawienia iteracji. Za główny wskaźnik często uznaje się tempo poszczególnych osób. Zobacz kontrapunkt poniżej</td></tr>
+    <tr><td>Rozwój produktu zarabiającego na wdrożeniach</td><td>Czas realizacji poprawek i zgłoszeń od zespołów wdrożeniowych</td><td>Odbiorcami są zespoły wdrożeniowe, więc mierz ich zadowolenie. Dług techniczny i terminowość wydań mają tu mniejsze znaczenie. Śledź też tempo, budżet i proporcje między rozwojem a obsługą wdrożeń. Nowości łatwo wciągają kosztem pracy, za którą klient płaci</td></tr>
+    <tr><td>Firma produktowa (SaaS)</td><td>Wyniki produktu, czyli retencja, przychód na klienta oraz skuteczność głównych ścieżek użytkownika</td><td>Cztery wskaźniki DORA obejmują częstotliwość wdrożeń, czas od commitu do produkcji, odsetek nieudanych zmian i czas przywrócenia usługi. Do tego SLO usługi (poniżej) i model HEART dla produktu</td></tr>
+  </table></div>
+  <p class="ks-srcs">Źródło <a href="https://dora.dev/guides/dora-metrics">DORA, wskaźniki dostarczania oprogramowania</a>.</p>
+
+  <div class="ks-sporno"><b class="ks-t">Kontrapunkt · co mówią badania</b>Często słyszę, że przy udostępnianiu specjalistów liczy się przede wszystkim tempo każdej osoby (velocity), a jakości pracy pojedynczego specjalisty nie da się zmierzyć. Firmy usługowe rutynowo mierzą wykorzystanie czasu, marżę i przychód na osobę. Punkty historyjek nie mierzą jednak indywidualnej produktywności. Nagradzanie lub karanie za wskaźnik aktywności niszczy współpracę. Produktywność ocenia się na poziomie zespołu i w kilku wymiarach. Jakość pracy konkretnej osoby widać w przeglądach i jej wkładzie w dłuższym okresie. <span class="ks-srcs">Źródła <a href="https://cacm.acm.org/practice/the-space-of-developer-productivity">Model SPACE produktywności programistów</a>; <a href="https://forms.workday.com/content/dam/web/en-us/documents/reports/SPI_2025_Benchmark_Report.pdf">SPI, Professional Services Benchmark 2025</a>.</span></div>
+
+  <h3>Wskaźniki przepływu i prognoza przedziałowa</h3>
+  <p>Wyżej mierzyliśmy tempo i prognozowaliśmy termin na podstawie iteracji, porównując pracę wykonaną z zadeklarowaną i korzystając z velocity. Jeśli zespół pracuje w ciągłym przepływie bez sprintów, wygodniejsze są cztery podstawowe wskaźniki Kanbanu.</p>
+  <ul>
+    <li><b>Praca w toku (WIP)</b> — ile zadań jest jednocześnie w realizacji.</li>
+    <li><b>Przepustowość</b> — ile zadań kończymy w tygodniu.</li>
+    <li><b>Czas cyklu</b> — ile trwa zadanie od rozpoczęcia pracy do ukończenia.</li>
+    <li><b>Wiek zadania</b> — jak długo wiszą rozpoczęte zadania. Te najstarsze pokazują zatory w kolejce.</li>
+  </ul>
+  <p>Termin wyliczamy z pozostałego zakresu i faktycznej przepustowości. Podajemy przedział z prawdopodobieństwem, na przykład na podstawie symulacji Monte Carlo na danych historycznych. „Do tego dnia z prawdopodobieństwem 85%”. Nie planuj ludziom zajęć na 100% czasu. Kolejki rosną wtedy szybciej, niż się wydaje. Po wdrożeniu agentów AI ponownie wyznacz progi i oblicz tempo odniesienia. Stare liczby przestają być porównywalne z nowymi.</p>
+  <p class="ks-srcs">Źródła <a href="https://kanbanguides.org/open-guide-to-kanban/2025.7/pdf/open-guide-to-kanban.en.pdf">Open Guide to Kanban, 2025</a>; <a href="https://www.scrum.org/resources/forecasting-techniques">Scrum.org, techniki prognozowania</a>; <a href="http://celeritaspublishing.com/wp-content/uploads/2013/07/ReinertsenFLOWChap1.pdf">Reinertsen, „The Principles of Product Development Flow”, rozdz. 1</a>.</p>
+
+  <h3>SLO i budżet błędów</h3>
+  <p>Zespoły produktu i inżynierii wspólnie ustalają docelową niezawodność usługi, czyli SLO. Przykładowo „99,9% żądań kończy się powodzeniem w ciągu 30 dni”. Różnica do 100% to budżet błędów. Dopóki coś w nim zostaje, zespół wydaje kolejne wersje. Gdy budżet się wyczerpie, zwalnia tempo wydań i pracuje nad niezawodnością. Zasady ustalamy z góry, dzięki czemu odwieczny spór QA i programistów w firmach z osobnym zespołem testerów o szybkość i niezawodność da się rozstrzygnąć bez eskalacji do CTO. Budżet błędów to wspólne ustalenie.</p>
+  <p class="ks-srcs">Źródła <a href="https://sre.google/workbook/error-budget-policy/">Google SRE Workbook, zasady zarządzania budżetem błędów</a>; <a href="https://sre.google/workbook/how-sre-relates/">Google SRE Workbook, związek SRE z DevOps</a>.</p>
+
+  <h3>Gdzie to się psuje</h3>
+  <figure class="ks-fig">
+    <img src="/images/blog/bezopasnoe-delegirovanie/s4-facade.webp" width="1400" height="934" loading="lazy" alt="Mężczyzna z zadowoleniem spogląda na wskaźnik w bezpiecznej strefie. Za otwartymi drzwiczkami panelu widać plątaninę przewodów, prowizoryczne naprawy i parę.">
+    <figcaption>Jeden wskaźnik w normie nie gwarantuje, że w środku wszystko gra. Zaglądaj czasem za drzwiczki. Sprawdź dług techniczny, jakość i sytuację ludzi.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Jeden wskaźnik łatwo ograć.</b> Do taniego projektu zatrudniono juniorów, żeby zmieścić się w budżecie. Budżet świecił na zielono. Gdy postanowiono zakończyć współpracę z klientem i otwarto tablicę długu technicznego, wszystkim opadły szczęki. Świadomy kompromis to inna sprawa. Można na chwilę poświęcić jakość dla terminu, jeśli klient się na to zgodził.</li>
+    <li><b>Szum.</b> Klient miał środowisko testowe bez danych przypominających produkcyjne. Błędy regularnie trafiały na produkcję i przy normie 15% wskaźnik bug leakage stale świecił na czerwono. W tym projekcie podnieśliśmy próg do 30%. Dopiero wtedy było widać, kiedy projekt naprawdę wpada w kłopoty. Podobnie z chronicznym obiecywaniem zbyt wiele na iterację. Przez to od jednej trzeciej do połowy projektów miało czerwony status. Trzeba było wydzielić te przypadki ze zbiorczej oceny, żeby nie zagłuszały innych sygnałów.</li>
+    <li><b>Zmęczenie ankietami.</b> Z czasem osoby o umiarkowanych opiniach przestają odpowiadać, zostają skrajności. Premie nie pomogą, bo ludzie zaczną wypełniać formularze dla świętego spokoju. W jednym przypadku w ciągu roku frekwencja wzrosła z 30% do 70%. Skróciliśmy ankiety do minimum, ustaliliśmy terminy, HR wysyłał przypomnienia. Ankietę uzupełnia subiektywna ocena lojalności i zadowolenia po rozmowach indywidualnych z menedżerem lub HR. Nazywaliśmy ją People Status. Działa tylko w połączeniu z ankietą.</li>
+    <li><b>Różnice kulturowe.</b> W niektórych kulturach zawsze daje się najwyższe oceny, w innych ludzie latami grzecznie znoszą niedociągnięcia. Klient z Kanady długo milczał o słabej jakości pracy. Kiedy sprawa wybuchła, na naprawę było za późno. Szczera rozmowa już w pierwszym miesiącu uratowałaby sytuację.</li>
+  </ul>
+  <div class="ks-sporno"><b class="ks-t">Kontrapunkt · co mówią badania</b>Morale zespołu bywa badane imiennie. Ktoś idzie potem porozmawiać z osobą, która wystawiła niską ocenę. Podpisywanie ankiety zniekształca odpowiedzi. Dobrą praktyką jest poufna comiesięczna ankieta, w której menedżer widzi tylko wyniki zbiorcze (jak w Gallupie). Rozmowa indywidualna odbywa się osobno, za zgodą pracownika. Czasem za normę uznaje się 30–40% odpowiedzi i badanie eNPS najwyżej dwa razy w roku. Culture Amp podaje udział na poziomie 65–85%, a eNPS często mierzy się co miesiąc (Bain). <span class="ks-srcs">Źródła <a href="https://support.gallup.com/hc/en-us/articles/40582528755475-Can-I-identify-a-specific-employee-s-survey-responses">Gallup o poufności odpowiedzi indywidualnych</a>; <a href="https://www.cultureamp.com/blog/what-is-a-good-survey-response-rate">Culture Amp o dobrej frekwencji w ankiecie</a>; <a href="https://nps.bain.com/about/employee-nps">Bain, Employee NPS</a>.</span></div>
+
+  <details class="ks-ref"><summary>Jak zbierać dane o zespole i kliencie</summary>
+    <ul>
+      <li><b>Morale zespołu</b> badał HR raz w miesiącu (o ankietach imiennych piszę w ramce wyżej). Wyniki zestawiano dla osób, zespołów, działów i całej firmy oraz przypisywano do projektów.</li>
+      <li><b>Zadowolenie klienta</b> można zmierzyć bez kwestionariusza. Opiekun klienta w rozmowie zadaje pośrednie pytania i sam określa ocenę. Klient nie musi wystawiać noty w skali pięciopunktowej. NPS mierzymy na końcu projektu, a w obsłudze zgłoszeń zbieramy oceny za pomocą buziek przy zamykaniu sprawy.</li>
+    </ul>
+  </details>
+  <details class="ks-ref"><summary>Gdzie szukać gotowych wskaźników</summary>
+    <ul>
+      <li><b>Projekt (PMBOK)</b> — budżet planowany, wartość wypracowana i prognoza budżetu, odchylenia od harmonogramu i kosztów oraz wskaźniki wydajności harmonogramu i kosztów.</li>
+      <li><b>Przepływ (Kanban)</b> — jedno z podejść najmocniej opartych na pomiarach. Lead time (od pojawienia się zadania do wydania), czas cyklu (od początku pracy do jej zakończenia), WIP (ile zadań jest w toku), czas oczekiwania, udział pracy dodającej wartość i przepustowość.</li>
+      <li><b>Iteracja</b> — trafność oszacowań, wykres spalania, tempo (velocity), prognozowana data dostarczenia.</li>
+      <li><b>Produkt</b> — ARPU, średnia wartość zamówienia, LTV, pozyskanie klientów, zaangażowanie, retencja, wydajność i niezawodność. W modelu HEART badamy zadowolenie (Happiness), zaangażowanie (Engagement), przyjęcie produktu (Adoption), utrzymanie użytkowników (Retention) i skuteczność wykonania zadania (Task Success). Po 1–2 wskaźniki na literę.</li>
+      <li>Często korzysta się też ze wskaźników DORA, skumulowanego diagramu przepływu (CFD) i liczby incydentów.</li>
+    </ul>
+  </details>
+
+  <h3>Sprawdź się</h3>
+  <details><summary>Po co siedem wymiarów, jeśli liczy się tylko termin?</summary><p>Żeby dotrzymanie terminu nie odbyło się kosztem jakości, zespołu lub pieniędzy.</p></details>
+  <details><summary>Wskaźnik stale świeci na czerwono, choć projekt ma się dobrze. Co robić?</summary><p>Zmień próg dla tego projektu. Inaczej status zamieni się w szum.</p></details>
+  <details><summary>Trzy statusy Warn z rzędu. Co dalej?</summary><p>Critical. Potrzeba planu działań, stałych aktualizacji i udziału kierownictwa.</p></details>
+
+  <p class="ks-srcs">Warto też przeczytać książkę Erin Meyer „The Culture Map”.</p>

@@ -1,0 +1,118 @@
+---
+title: "How our development team handles production incidents"
+date: 2026-04-01
+locale: "en"
+tags: ["process", "engineering", "incidents"]
+description: "Our internal procedure for production incidents covers the on-call developer and team lead, response times, when to fix an issue immediately, how to set priorities and how to trace work back to an incident."
+toc: true
+translations:
+  ru: "incident-management-process"
+  pl: "incident-management-process-pl"
+---
+
+## 1. Key definitions
+
+An **incident** is any error or problem found in production. Finding it there automatically makes it an incident, however small. Anyone on the team can report one. Reports can also come through Service Desk portals.
+
+Every new incident, regardless of its source, automatically triggers a notification for the on-call developer and the whole team in the Dev channel on Rocket.Chat.
+
+Everything else, including bugs in test environments, features, technical work and improvements, goes through the usual backlog process.
+
+## 2. Ground rules
+
+- Every incident needs immediate attention. Start investigating as soon as it’s detected.
+- Starting an investigation ≠ fixing the issue on the spot. Assess the situation first, then decide what to do.
+- The on-call developer chooses one of three outcomes after investigating: fix it now, create a backlog item or cancel the incident.
+- Follow-up tasks enter the common backlog and follow the usual priority rules. Keep the link to the original incident for context.
+
+## 3. The on-call developer
+
+The on-call developer is responsible for investigating incidents. This is a dedicated role that rotates weekly.
+
+| Area | How it works |
+|---|---|
+| **Rotation** | Mid-level and senior developers take turns each week. The team lead draws up the rota in advance. |
+| **Workload** | Expect less sprint work from a developer during their on-call week. Allow for this in planning. |
+| **Escalation** | If the situation is unclear, escalate to the team lead within 5 minutes. The lead provides second-line support. The on-call developer keeps ownership. |
+| **Authority** | The on-call developer decides whether to fix now, add to the backlog or cancel. If the criteria for an immediate fix are met, proceed without waiting for approval. |
+
+## 4. The team lead’s role
+
+The lead provides second-line support. The on-call developer investigates. The lead makes sure the response is timely, the investigation is thorough and follow-up tasks are properly documented and tracked.
+
+### Responsibilities
+
+| Area | What the lead does | When to act |
+|---|---|---|
+| SLA | Ping the on-call developer when the response is overdue. | 15 minutes after the incident was logged if there’s been no response. |
+| Investigation quality | Check that a comment on the incident records the findings. | When the on-call developer finishes investigating. |
+| Follow-up tasks | Check that each task has an epic, an assignee, a priority and the status “Ready for development”. | When the incident moves to “Investigated”. |
+| Escalation | Make the final call in disputed cases between an immediate fix and the backlog. | At the on-call developer’s request or if the investigation drags on. |
+| Backlog | Make sure follow-up work stays visible and gets picked up in priority order. | At sprint planning and at regular intervals. |
+| Incident status | Check that the Jira status is current and the incident hasn’t stalled in an intermediate state. | Daily while the incident is open. |
+
+### Principles
+
+- **The lead leaves the investigation with the on-call developer.** As long as the response is within the SLA, the lead stays out of it.
+- The lead settles borderline cases, for instance when the on-call developer can’t decide whether to fix now or add a task to the backlog. If doubts remain, escalate to the CTO.
+- The lead is accountable for making sure follow-up tasks are complete before they enter the backlog.
+- If the SLA slips, the lead pings the on-call developer and leaves ownership with them. That distinction matters for accountability.
+
+### The lead’s checklist after an investigation
+
+- A comment on the incident records the scope, impact and decision.
+- Any follow-up task has an epic, an assignee, a priority and the status “Ready for development”.
+- The task links back to the incident.
+- The incident status in Jira is up to date.
+
+> If anything is missing, the lead sends the work back to the on-call developer to complete rather than fixing it themselves.
+
+## 5. Workflow and SLA
+
+| Stage | Action | SLA | Owner |
+|---|---|---|---|
+| **Initial response** | Acknowledge the incident and start investigating. | ≤ 15 minutes | On-call developer |
+| **Investigation** | Assess scope, impact and complexity. Decide whether to fix now, create a backlog item or cancel. | ≤ 30 minutes for critical incidents, ≤ 1 hour for others | On-call developer |
+| **Immediate fix** | If the criteria below apply, proceed without escalation. | Start as soon as the investigation ends | On-call developer, with the team as needed |
+| **Backlog item** | If the fix can wait, create a task linked to the incident and put it through the usual workflow. | By the end of the working day | On-call developer |
+
+## 6. When to fix immediately
+
+If any one of these criteria applies, the on-call developer makes the call independently and starts the fix without escalating to the team lead or management.
+
+| Criterion | Examples | Notes |
+|---|---|---|
+| **A core user flow is broken** | The player, landing page, sign-in or registration fails | Users can’t complete a key action |
+| **Money is being lost** | Transactions fail, ads stop appearing and revenue falls | Direct financial loss is happening now |
+| **Widespread failure affecting most users** | Service unavailable, HTTP 500 errors on key pages | Threshold ≥ 5% |
+| **Data loss or a security threat** | Personal data leak, artificial balance inflation, fraud, player abuse, incorrect database writes | Fix immediately at any scale |
+| **Critical content is unavailable** | The API is down or servers have disappeared | Users can’t see the product at all |
+
+After resolving an incident, we can add new examples of issues that call for an immediate fix.
+
+*Anything outside these criteria goes into the backlog as a task and follows normal prioritisation.*
+
+## 7. Setting the priority of a follow-up task
+
+The table maps the severity of a bug’s impact on the system to the priority of the task.
+
+| Priority | Severity | Criterion | Examples | When to fix |
+|---|---|---|---|---|
+| 1 | S5 Trivial | A barely noticeable cosmetic defect with no functional impact. | Typo in a description, grammatical error, icon outside the design system | When time permits |
+| 2 | S4 Minor | A small usability issue that leaves business logic intact. | Uneven spacing in a card, incorrect tooltip, brief UI freeze | In priority order alongside other backlog items |
+| 3 | S3 Major | Part of the core functionality misbehaves, but the system stays up. | Audio track switching fails, seeking breaks the timeline, viewing history isn’t saved | In priority order alongside other backlog items |
+| 4 | S2 Critical | Key business logic fails, data is lost or a security issue arises, with a workaround available. | Video won’t start for some users, the SEO structure breaks, the next episode won’t autoplay | The next available developer with the right expertise |
+| 5 | S1 Blocker | People can’t use the product or a core feature. | Player won’t open, backend unresponsive, widespread HTTP 500 errors, complete site outage | **Immediately. The fix can be tracked in the incident itself.** |
+
+## 8. What the on-call developer records
+
+- An estimate of how many users or sessions are affected.
+- Which functionality is broken and whether it’s critical to a core user flow.
+- Whether the issue occurs consistently, intermittently or only once.
+- How hard it is to fix, in hours or as a level of uncertainty.
+- The decision to fix now, create a backlog item or cancel, and the reasoning behind it.
+- A link to the backlog task if one was created.
+
+## 9. Traceability
+
+Every follow-up task must link to the original incident. The link leaves the task’s priority unchanged. When we prioritise the backlog, it gives us important context. We know this bug has already caused an incident in production.
