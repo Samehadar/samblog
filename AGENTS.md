@@ -16,6 +16,7 @@ Domain: `https://lyutarevich.com`. Deployed to GitHub Pages via GitHub Actions o
 | Layouts | `src/layouts/Base.astro`, `src/layouts/Post.astro` |
 | Components | `src/components/` (`.astro` + `.vue`) |
 | Blog articles | `src/content/blog/` |
+| Same-slug language versions of an article | `src/content/blog-i18n/` |
 | Static pages | `src/content/pages/` |
 | Things I Do | `src/content/things/` |
 | Collection schemas | `src/content.config.ts` |
@@ -37,6 +38,13 @@ Fields: `title`, `date`, `locale`, `tags`, `description`, `toc`, optional `lead`
 `readingTime` is computed by `remark-reading-time` plugin — not a frontmatter field.
 Posts with `habr` get a branded Habr badge in post cards and article pages.
 
+### blogI18n
+
+A version of a blog post in another language, served at the **same slug**: `/{locale}/blog/{postId}` renders the version whose `locale` matches the URL prefix, and falls back to the original post when there is none. Files: `src/content/blog-i18n/{postId}-{locale}.mdx`.
+Fields: `postId` (id of the post in `blog`), `locale`, `title`, `description`, optional `lead`, `takeaways`. Date, tags, `toc`, `habr`, `ogImage` come from the original post.
+A post with versions gets language chips, `hreflang` and a self-canonical for every version; listing cards show the title and description in the page language.
+Use this when the URL must stay the same in every language (talk pages). Use `translations` when a translation lives under its own slug.
+
 ### things
 
 Fields: `title`, `locale`, `thingId`, `description`, `tags`, `links` (array of `{ label, href, ruOnly }`), `order`.
@@ -53,7 +61,8 @@ Fields: `title`, `locale`, optional `updated`.
 - Three locales: `en` (default), `ru`, `pl`. All i18n keys must exist in all three.
 - Dark mode is the default. Theme toggle persists to localStorage.
 - Font: Fira Sans for all text, self-hosted in `public/fonts/fira/` with Latin, Latin Extended and Cyrillic subsets (`--font-serif` is the historical variable name); Fira Mono for code. Body line-height 1.6. Preloaded in `Base.astro`.
-- Blog post locale and site UI locale are decoupled — articles stay in original language regardless of UI language.
+- Blog post locale and site UI locale are decoupled — articles stay in original language regardless of UI language, unless the post has a `blogI18n` version for that locale.
+- Talk recordings are not in the repo: `<TalkVideo slug="…" title="…" />` (`src/components/TalkVideo.astro`) plays `{SITE.media}/talks/{slug}.mp4` (H.264 + AAC, `faststart`) with the poster `public/images/blog/{slug}/poster.jpg`. Optional `start` (seconds) and `preload="none"` for pages with several players.
 - MDX files use `{/* */}` for comments, not `<!-- -->`.
 - No code comments unless explaining non-obvious intent.
 - Do not rename existing methods/fields or do major refactoring without explicit request.

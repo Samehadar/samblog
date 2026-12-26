@@ -3,7 +3,7 @@ import Base from "../../../layouts/Base.astro";
 import BlogFilter from "../../../components/BlogFilter.vue";
 import { getCollection } from "astro:content";
 import { locales, type Locale } from "../../../consts";
-import { useTranslations, getLocalePath, groupPostsByTranslation } from "../../../i18n/utils";
+import { useTranslations, getLocalePath, groupPostsByTranslation, localizeCard } from "../../../i18n/utils";
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
@@ -13,17 +13,19 @@ const locale = Astro.params.locale as Locale;
 const t = useTranslations(locale);
 
 const allPosts = await getCollection("blog");
+const versions = await getCollection("blogI18n");
 const groups = groupPostsByTranslation(allPosts, locale)
-  .sort((a, b) => b.canonical.data.date.getTime() - a.canonical.data.date.getTime());
+  .sort((a, b) => b.canonical.data.date.getTime() - a.canonical.data.date.getTime())
+  .map((group) => ({ canonical: group.canonical, ...localizeCard(group, versions, locale) }));
 
-const postsForFilter = groups.map(({ canonical, availableLocales }) => ({
+const postsForFilter = groups.map(({ canonical, title, description, availableLocales }) => ({
   slug: canonical.id,
-  title: canonical.data.title,
+  title,
   date: canonical.data.date.toISOString(),
   locale: canonical.data.locale,
   availableLocales,
   tags: canonical.data.tags,
-  description: canonical.data.description,
+  description,
   readingTime: canonical.data.readingTime as number,
   habr: canonical.data.habr,
   video: canonical.data.video,

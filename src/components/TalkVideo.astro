@@ -1,0 +1,31 @@
+---
+import { SITE } from "../consts";
+
+interface Props {
+  slug: string;
+  title: string;
+  start?: number;
+  preload?: "none" | "metadata";
+}
+
+const { slug, title, start, preload = "metadata" } = Astro.props;
+const file = `${SITE.media}/talks/${slug}.mp4`;
+const src = start ? `${file}#t=${start}` : file;
+const poster = `/images/blog/${slug}/poster.jpg`;
+---
+
+<video class="talk-video" controls playsinline preload={preload} poster={poster} aria-label={title}>
+  <source src={src} type="video/mp4" />
+  <a href={file}>{title}</a>
+</video>
+
+<style>
+  .talk-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 1.5em 0;
+    border-radius: 8px;
+    background-color: #000;
+  }
+</style>

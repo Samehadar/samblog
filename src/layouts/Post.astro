@@ -21,6 +21,7 @@ interface Props {
   toc?: boolean;
   headings?: { depth: number; slug: string; text: string }[];
   translations?: Partial<Record<Locale, string>>;
+  sameSlugLocales?: Locale[];
 }
 
 const {
@@ -39,6 +40,7 @@ const {
   toc,
   headings = [],
   translations,
+  sameSlugLocales = [],
 } = Astro.props;
 
 const t = useTranslations(siteLocale);
@@ -69,6 +71,14 @@ if (translations) {
       localeLinks[l as Locale] = getLocalePath(l as Locale, `blog/${slug}`);
     }
   }
+}
+
+// Locales in which this same slug has its own text (blogI18n): the URL prefix picks the version.
+for (const l of sameSlugLocales) {
+  if (l === locale || localeLinks[l]) continue;
+  const href = getLocalePath(l, `blog/${postId}`);
+  languageItems.push({ locale: l, label: langLabel[l], href, active: false });
+  localeLinks[l] = href;
 }
 ---
 

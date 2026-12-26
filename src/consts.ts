@@ -1,5 +1,6 @@
 export const SITE = {
   domain: "https://lyutarevich.com",
+  media: "https://media.lyutarevich.com",
   author: {
     ru: "Виталий Лютаревич",
     en: "Vitaly Lyutarevich",

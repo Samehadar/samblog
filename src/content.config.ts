@@ -25,6 +25,18 @@ const blog = defineCollection({
   }),
 });
 
+const blogI18n = defineCollection({
+  loader: glob({ pattern: "**/*.mdx", base: "./src/content/blog-i18n" }),
+  schema: z.object({
+    postId: z.string(),
+    locale: z.enum(["ru", "en", "pl"]),
+    title: z.string(),
+    description: z.string(),
+    lead: z.string().optional(),
+    takeaways: z.array(z.string()).optional(),
+  }),
+});
+
 const pages = defineCollection({
   loader: glob({ pattern: "**/*.mdx", base: "./src/content/pages" }),
   schema: z.object({
@@ -55,4 +67,4 @@ const things = defineCollection({
   }),
 });
 
-export const collections = { blog, pages, things };
+export const collections = { blog, blogI18n, pages, things };

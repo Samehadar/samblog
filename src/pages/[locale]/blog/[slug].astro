@@ -5,34 +5,47 @@ import { locales, type Locale } from "../../../consts";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
+  const localized = await getCollection("blogI18n");
   return locales.flatMap((siteLocale) =>
-    posts.map((post) => ({
-      params: { locale: siteLocale, slug: post.id },
-      props: { post, siteLocale },
-    }))
+    posts.map((post) => {
+      const versions = localized.filter((v) => v.data.postId === post.id);
+      return {
+        params: { locale: siteLocale, slug: post.id },
+        props: {
+          post,
+          siteLocale,
+          version: versions.find((v) => v.data.locale === siteLocale),
+          sameSlugLocales: versions.length
+            ? [post.data.locale, ...versions.map((v) => v.data.locale)]
+            : [],
+        },
+      };
+    })
   );
 }
 
-const { post, siteLocale } = Astro.props;
-const { Content, headings } = await render(post);
+const { post, siteLocale, version, sameSlugLocales } = Astro.props;
+const { Content, headings } = await render(version ?? post);
+const text = version?.data ?? post.data;
 ---
 
 <Post
-  title={post.data.title}
-  description={post.data.description}
+  title={text.title}
+  description={text.description}
   date={post.data.date}
-  locale={post.data.locale as Locale}
+  locale={text.locale as Locale}
   siteLocale={siteLocale as Locale}
   postId={post.id}
   tags={post.data.tags}
   readingTime={post.data.readingTime as number}
   habr={post.data.habr}
   ogImage={post.data.ogImage}
-  lead={post.data.lead}
-  takeaways={post.data.takeaways}
+  lead={text.lead}
+  takeaways={text.takeaways}
   toc={post.data.toc}
   headings={headings}
   translations={post.data.translations}
+  sameSlugLocales={sameSlugLocales as Locale[]}
 >
   <Content />
 </Post>

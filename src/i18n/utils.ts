@@ -94,3 +94,19 @@ export function groupPostsByTranslation(
 
   return groups;
 }
+
+export function localizeCard(
+  group: PostGroup,
+  versions: CollectionEntry<"blogI18n">[],
+  locale: Locale,
+): { title: string; description: string; availableLocales: Locale[] } {
+  const own = versions.filter((v) => v.data.postId === group.canonical.id);
+  const match = own.find((v) => v.data.locale === locale);
+  return {
+    title: match?.data.title ?? group.canonical.data.title,
+    description: match?.data.description ?? group.canonical.data.description,
+    availableLocales: locales.filter(
+      (l) => group.availableLocales.includes(l) || own.some((v) => v.data.locale === l),
+    ),
+  };
+}

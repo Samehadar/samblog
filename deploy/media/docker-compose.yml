@@ -1,0 +1,39 @@
+# Static media for lyutarevich.com: the talk recordings that <TalkVideo> plays on the blog.
+#
+# A standalone stack on the gohsite server (AlexHost), same pattern as /opt/radio and
+# /opt/monitoring there: it joins the existing gohsite_default network, and the main Caddy
+# (gohsite repo, deploy/Caddyfile, site block media.lyutarevich.com) proxies to it by name.
+# No published ports. On the server this file is /opt/blog-media/docker-compose.yml and the
+# recordings are /opt/blog-media/talks/<slug>.mp4 — they are not in git.
+#
+# Start or update:  cd /opt/blog-media && docker compose up -d
+# A new recording must be MP4 with H.264 + AAC and the index at the front:
+#   ffmpeg -i in.mkv -map 0:v:0 -map 0:a:0 -c:v copy -c:a aac -b:a 128k -movflags +faststart <slug>.mp4
+# (when the video is not H.264: -c:v libx264 -crf 23 -pix_fmt yuv420p instead of -c:v copy)
+name: blog-media
+
+services:
+  blog-media:
+    image: caddy:2-alpine
+    command: ['caddy', 'file-server', '--root', '/srv', '--listen', ':8080']
+    restart: unless-stopped
+    security_opt: ['no-new-privileges:true']
+    # The image's caddy binary carries the net_bind_service file capability: without it in the
+    # bounding set the binary does not start at all, even on an unprivileged port.
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    read_only: true
+    tmpfs: ['/config', '/data']
+    mem_limit: 64m
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+    volumes:
+      - ./talks:/srv/talks:ro
+    networks: [gohsite_default]
+
+networks:
+  gohsite_default:
+    external: true
