@@ -1,0 +1,99 @@
+---
+postId: "talk-cop-aeilus"
+locale: "en"
+title: "Communities of Practice and the Æilus (Aeilus) methodology"
+description: "At a public Dats.team meetup on 21 April 2022, Vitaly Lyutarevich announced the JVM guild and Victor Bolsacov presented our Community of Practice model and his Æilus methodology."
+---
+
+import TalkVideo from "../../components/TalkVideo.astro";
+
+When I invited people to join our new JVM guild, the chat was empty. I promised we would hold our first meetup in May. This was 21 April 2022, during a public talk I gave with Victor Bolsacov, Chief Technology Officer / Chief Information Officer at Dats.team. About 40 people joined us in the room and another 20 online. I opened the meetup and moderated the discussion. Victor presented our Community of Practice model and then introduced Æilus (Aeilus), the value management methodology he developed.
+
+<TalkVideo slug="talk-cop-aeilus" title="Communities of Practice and the Æilus (Aeilus) methodology" />
+
+## Recording chapters
+
+The talk was in Russian. Times run from the start of the recording, including the opening screen.
+
+- **04:54** — I open the meetup and introduce Victor.
+- **05:22** — Victor explains what a community of practice does.
+- **08:39** — Community of Practice and Community of Excellence.
+- **12:04** — The core group, active contributors and observers.
+- **15:44** — Getting started and keeping a record of what people learn.
+- **18:30** — I invite people to join the JVM guild.
+- **20:15** — Victor opens the second part. How do we compare development processes?
+- **24:31** — The principles of Æilus and the flow of value.
+- **29:48** — What does planning achieve?
+- **32:18** — Choosing from a catalogue of practices.
+- **35:59** — Architecture as an example of domains and policies.
+- **39:19** — A Sankey diagram and a chart of value delivered over time.
+- **45:26** — Audience questions.
+- **52:52** — I ask Victor where to account for the cost of an outage.
+- **55:42** — Who created Æilus and where the name came from.
+- **59:25** — A feature that satisfies the person who requested it but makes users’ work harder.
+- **1:00:44** — I close the meetup.
+
+## Who decides what the community learns?
+
+A Java developer runs into a problem with several plausible solutions. They could pick one and get on with the job. Victor asked what might happen if they brought the problem to other developers first. Someone who has already tried one of those approaches might spot a drawback the team hasn’t considered.
+
+Victor suggested looking at who gets to set the agenda for the next meeting. In his example, members of a **Community of Practice** choose the subject themselves. In a **Community of Excellence**, a manager might give the group a direction because the company plans to switch frameworks. Both groups share experience. The distinction matters when the members’ interests and the company’s plans diverge.
+
+Three people can get started without assigning roles. As a group grows, a core usually emerges. They arrange meetings and keep the conversation going. Some members regularly help solve other people’s problems. Others just read along. Victor thought it was perfectly reasonable to listen until you had a question of your own.
+
+That makes trust especially important. Before bringing a problem you couldn’t solve to a group of colleagues, you want to know how they’ll react. Their first response has a lot to do with whether you’ll bring them a second problem.
+
+## An invitation to the JVM guild
+
+Towards the end of the first part, Victor suggested a simple way to start. Open a chat, invite interested people and agree on a place to keep solutions so others can find them later. The company can help with the space. The members can put together their own programme.
+
+That was my cue to show the invitation to our chat. I called it a Java CoP, then suggested calling it a guild. I invited people who worked in Java or Kotlin and anyone curious about learning a JVM language. I floated a few ideas for May, including reactive programming, databases, branching strategies and feature flags.
+
+## How can we tell whether a practice helps?
+
+Victor opened the second part with the choice between Scrum and Kanban. Suppose two teams deliver the same feature using different processes. Both meet the deadline. What else would we need to know to decide which team’s approach to adopt?
+
+In the version of Æilus that Victor presented in 2022, the starting point was to follow the result downstream. A team adds a feature to a product. A customer uses the product to get something done. The company receives a payment. Both the form and the amount of value can change at each step. Victor called the participants that make those changes **transformers**.
+
+Consider an infrastructure team with two products competing for its time. Each product has a top priority in its own queue. Æilus asks what each choice would do for the company as a whole. Whoever estimates the value should be able to explain the figure. The person receiving the result should be able to check it.
+
+Victor suggested a test for planning. Did the customer get what they expected? The plan may have changed several times during development. If the customer understood why and got the outcome they needed, planning had served its purpose.
+
+The Æilus catalogue groups practices by stage of work. For planning, a team can choose separately how to break down a task and how to estimate the effort. For product architecture, it can agree on where and how to document the design. In the terminology of the talk, architecture is a **domain** and the documentation rule is a **policy**.
+
+## Where do we account for downtime?
+
+Victor showed two views of the flow. In a Sankey diagram, the width of each band represents the amount of value passing between two participants. A chart tracking value over time lets us ask a different question. Can we tell that the product was unavailable for a while?
+
+At 52:52 I asked where to record the loss. Against the team that made the mistake? Against the product that customers couldn’t use? Or at the point where the company lost revenue? A developer might only need to change one small detail to fix a problem that has already cost a customer dearly.
+
+Victor suggested that the product owner first establish what had stopped working. Losing one feature, suffering a slowdown and losing the entire service have different consequences. The owner can revise the value assigned to the task or record a separate incident, then trace how the loss affected the customer.
+
+Someone in the audience asked about a feature that would have been much more useful two weeks earlier. Victor suggested writing down in advance how the delivery date affects its value. That gives the team a way to see the cost of delay before taking on the work.
+
+## From a guild to the JVM Languages Community of Excellence
+
+We held [our first guild meetup on 27 May 2022](/en/blog/talk-jvm-guild-meetup). Reactive programming made it from the April shortlist onto the programme. One talk covered the move from the Java Stream API to Project Reactor. The other explored why specialists develop skills beyond their main field and how that helps a team.
+
+The guild I founded at Dats.team grew into the **JVM Languages Community of Excellence**. It now brings together more than seventy engineers.
+
+## How Æilus evolved after 2022
+
+During the meetup, Victor described a feature that the team rated highly and the customer barely noticed. Later work made that gap explicit.
+
+The [history of Æilus](https://aeilus.tech/methodology/versions/) dates the 1.x generation, with its emphasis on measuring flows, to 2022. The [version 2.0 guide](https://aeilus.tech/methodology/pdf/aeilus-v2-en.pdf) (PDF dated 31 January 2026) distinguishes Value Management Theory, or VMT, from the methodology. The theory describes how value behaves. Æilus helps practitioners decide how to act within a particular system.
+
+An [article dated 10 January 2026](https://aeilus.tech/news/detail.php?ID=815) illustrates this with a payment. The same transaction represents revenue for the company and a cost for the buyer. The buyer might judge the purchase by the time it saved.
+
+The [17 December 2026 edition of VMT](https://doi.org/10.5281/zenodo.25346664) distinguishes planned value, as understood by the sender, from realised value, as experienced by the recipient. In Victor’s example, we can now explicitly compare what the team expected to give the customer with what the customer actually got.
+
+## Six takeaways from the meetup
+
+1. Ask who chooses the next meeting’s topic to understand how a community works.
+2. Make it safe to bring a mistake to the group without fear of ridicule.
+3. Leave room for people who are there to listen.
+4. Check the outcome of planning with the customer.
+5. Choose a practice for a specific stage of work and check its effect.
+6. Give the loss from downtime as much attention as the benefit of a new feature.
+
+For more on communities of practice, I recommend [Emily Webber’s blog](https://emilywebber.co.uk/category/communities-of-practice/).
