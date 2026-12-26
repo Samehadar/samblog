@@ -1,0 +1,3713 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:05.800
+[Intro music]
+
+00:00:08.850 --> 00:00:13.540
+We can start. There are 36 of us now.
+
+00:00:13.600 --> 00:00:18.620
+Let me tell you a bit about the format.
+
+00:00:18.680 --> 00:00:23.586
+We’d like to do something like a meetup
+
+00:00:23.646 --> 00:00:28.620
+where we share our own experience.
+
+00:00:28.680 --> 00:00:32.190
+We’ve been through it ourselves,
+
+00:00:32.250 --> 00:00:35.753
+had time to digest
+it and now we can share it.
+
+00:00:35.813 --> 00:00:38.620
+Why do this?
+
+00:00:38.680 --> 00:00:43.161
+At conferences, people often talk about
+
+00:00:43.221 --> 00:00:47.736
+an MVP that never made it into production.
+
+00:00:47.796 --> 00:00:50.804
+Or they share abstract ideas
+
+00:00:50.864 --> 00:00:53.800
+you can’t even try out on GitHub.
+
+00:00:54.286 --> 00:00:57.820
+You’re on your own after that.
+
+00:00:58.000 --> 00:01:01.821
+So we decided to share real experience,
+
+00:01:01.881 --> 00:01:05.638
+partly to broaden your horizons.
+
+00:01:05.698 --> 00:01:09.000
+And, believe it or not,
+to get your feedback.
+
+00:01:10.236 --> 00:01:14.334
+We may have really messed something up.
+
+00:01:14.394 --> 00:01:17.100
+You’ll spot it and let us know.
+
+00:01:17.160 --> 00:01:18.988
+We welcome any feedback.
+
+00:01:19.048 --> 00:01:22.160
+It’s a win-win.
+
+00:01:22.481 --> 00:01:25.580
+So there should be something for everyone.
+
+00:01:28.600 --> 00:01:32.906
+Today we’ll talk about
+our streaming service.
+
+00:01:32.966 --> 00:01:37.977
+About two weeks ago we showed it
+
+00:01:38.037 --> 00:01:41.277
+to our colleagues.
+
+00:01:41.337 --> 00:01:45.100
+We collected your feedback.
+
+00:01:45.439 --> 00:01:47.880
+It was really useful.
+
+00:01:48.796 --> 00:01:53.130
+We’d overlooked a few things.
+
+00:01:53.190 --> 00:01:57.400
+We’re fixing them. Some are fixed already.
+
+00:01:58.000 --> 00:02:02.178
+Yuri will go first.
+
+00:02:02.238 --> 00:02:06.290
+Hi, Yuri.
+Tell us who you are and what’s coming up.
+
+00:02:06.350 --> 00:02:10.145
+Hi, everyone. I lead the development team.
+
+00:02:10.205 --> 00:02:13.974
+I managed the work
+
+00:02:14.034 --> 00:02:19.620
+and planned the application architecture,
+
+00:02:19.680 --> 00:02:26.060
+including how the catalogue
+and parser would work.
+
+00:02:28.408 --> 00:02:32.720
+Are those components
+of the streaming service?
+
+00:02:33.527 --> 00:02:40.025
+Yes. The service has two main parts.
+
+00:02:40.085 --> 00:02:44.869
+The first is a parser. It gathers data
+
+00:02:44.929 --> 00:02:48.682
+and supplies the second part,
+the catalogue API,
+
+00:02:48.742 --> 00:02:52.060
+with all the content it needs.
+
+00:02:53.493 --> 00:02:57.022
+OK, you’ll go into that in a minute.
+
+00:02:57.082 --> 00:03:02.855
+Have you ever worked
+this closely with users,
+
+00:03:02.915 --> 00:03:07.180
+where you need to make a good impression?
+
+00:03:07.408 --> 00:03:10.920
+I hadn’t worked on any projects
+
+00:03:10.980 --> 00:03:15.760
+where I dealt directly with customers.
+
+00:03:16.269 --> 00:03:20.566
+It was all about passing information
+
+00:03:20.626 --> 00:03:22.740
+from one team to another.
+
+00:03:25.000 --> 00:03:29.260
+So, between internal services?
+
+00:03:29.320 --> 00:03:31.120
+Is this a first for you?
+
+00:03:33.949 --> 00:03:38.040
+All right,
+without further ado, over to you.
+
+00:03:41.300 --> 00:03:45.974
+The project started about a year ago
+
+00:03:46.034 --> 00:03:49.515
+with a single message
+from our stakeholders.
+
+00:03:49.575 --> 00:03:54.040
+They wanted a streaming service
+
+00:03:54.306 --> 00:03:57.396
+where people could watch videos for free.
+
+00:03:57.456 --> 00:04:03.956
+That first message listed a few sources
+
+00:04:04.136 --> 00:04:08.100
+they wanted to use for content.
+
+00:04:08.439 --> 00:04:13.957
+They also asked us to find similar sources
+
+00:04:14.017 --> 00:04:19.360
+that could provide high-quality content.
+
+00:04:21.439 --> 00:04:24.320
+How would I describe the whole thing?
+
+00:04:25.602 --> 00:04:29.060
+Duct tape,
+sticks and whatever was at hand.
+
+00:04:30.082 --> 00:04:36.062
+We started by looking at
+
+00:04:36.122 --> 00:04:38.889
+the sources we could use.
+
+00:04:38.949 --> 00:04:41.940
+Torrents came to mind first,
+
+00:04:42.000 --> 00:04:47.489
+along with other movie and TV sites.
+
+00:04:47.549 --> 00:04:51.800
+Why did we rule them out?
+
+00:04:52.680 --> 00:04:56.740
+For one thing, an ad could pop up
+
+00:04:56.800 --> 00:04:59.390
+at any point in the video.
+
+00:04:59.450 --> 00:05:03.440
+Even a character could read the ad.
+
+00:05:03.500 --> 00:05:07.540
+It would have been… How do I put it?
+
+00:05:07.600 --> 00:05:12.740
+It would have meant a lot
+of work for our moderators.
+
+00:05:12.800 --> 00:05:15.056
+We wanted sources
+
+00:05:15.116 --> 00:05:21.160
+with decent video and audio quality
+
+00:05:21.906 --> 00:05:24.440
+and timely updates.
+
+00:05:24.500 --> 00:05:28.396
+Once we’d picked our sources,
+
+00:05:28.456 --> 00:05:32.848
+I spent a couple of evenings
+
+00:05:32.908 --> 00:05:35.255
+using Node.js, Express and Vue.js
+
+00:05:35.315 --> 00:05:37.600
+to throw together this little MVP.
+
+00:05:38.198 --> 00:05:41.141
+I sent it to our stakeholders.
+
+00:05:41.201 --> 00:05:46.685
+They said, “This is great.
+Let’s build it!”
+
+00:05:46.745 --> 00:05:51.141
+Before we built what we have today,
+
+00:05:51.201 --> 00:05:57.701
+we planned to proxy the source CDN
+
+00:05:58.765 --> 00:06:05.265
+through the microservice
+I wrote for the MVP.
+
+00:06:05.864 --> 00:06:10.398
+About a month later, we realized
+
+00:06:10.458 --> 00:06:12.482
+that would be too unreliable.
+
+00:06:12.542 --> 00:06:19.042
+We decided to build our own infrastructure
+
+00:06:19.697 --> 00:06:23.400
+using S3, MinIO and so on.
+
+00:06:23.864 --> 00:06:27.141
+We brought in the infrastructure team.
+
+00:06:27.201 --> 00:06:30.838
+We looked for a better way to do it
+
+00:06:30.898 --> 00:06:34.880
+without depending on the source.
+
+00:06:35.269 --> 00:06:37.889
+A source can be unreliable. At any time
+
+00:06:37.949 --> 00:06:40.271
+it might go down or shut down for good.
+
+00:06:40.331 --> 00:06:46.535
+We decided to download
+all the data ourselves
+
+00:06:46.595 --> 00:06:50.331
+so we wouldn’t have to worry
+about the future.
+
+00:06:50.391 --> 00:06:54.005
+If the current source goes offline,
+
+00:06:54.065 --> 00:06:56.920
+we can switch to another one
+
+00:06:56.980 --> 00:07:01.175
+and keep the content up to date.
+
+00:07:01.235 --> 00:07:04.855
+Next slide. Plan A became plan B.
+
+00:07:04.915 --> 00:07:07.971
+Andrei will tell you more.
+
+00:07:08.031 --> 00:07:14.531
+I’ll just add that we built
+a proxy for the MVP
+
+00:07:14.592 --> 00:07:18.660
+to mirror the source CDN.
+
+00:07:19.425 --> 00:07:22.702
+We kept that code.
+
+00:07:22.762 --> 00:07:27.720
+When it was time for a demo,
+
+00:07:28.102 --> 00:07:31.804
+we reused our old code
+
+00:07:31.864 --> 00:07:38.364
+to show the new UI in action.
+
+00:07:38.833 --> 00:07:42.400
+We didn’t have our own content yet.
+
+00:07:43.000 --> 00:07:45.804
+That was in late December.
+
+00:07:45.864 --> 00:07:49.042
+We’ve got a sizable library now.
+
+00:07:49.102 --> 00:07:55.602
+Over 30,000 titles, about 350 terabytes.
+
+00:07:55.833 --> 00:07:58.229
+And that’s just the start.
+
+00:07:58.289 --> 00:08:04.178
+Once we’ve downloaded all the films,
+
+00:08:04.238 --> 00:08:09.005
+we expect to have 600 to 700 terabytes.
+
+00:08:09.065 --> 00:08:12.120
+And it’ll keep growing.
+
+00:08:13.255 --> 00:08:17.440
+Got it, thanks. That was the backstory.
+
+00:08:17.989 --> 00:08:19.450
+Yes.
+
+00:08:19.510 --> 00:08:23.229
+I forgot to mention that after each part
+
+00:08:23.289 --> 00:08:26.660
+you can ask questions right away.
+
+00:08:27.272 --> 00:08:30.481
+Any questions about how it all started?
+
+00:08:30.541 --> 00:08:33.651
+Type them in or raise your hand.
+
+00:08:33.711 --> 00:08:39.580
+Let’s talk it through.
+That’s what we wanted.
+
+00:08:39.932 --> 00:08:45.060
+All right. Thanks for sharing the story.
+
+00:08:45.677 --> 00:08:49.740
+Let’s move on to our next speaker, Alexei.
+
+00:08:51.983 --> 00:08:54.820
+Hi, Alexei. Tell us about yourself.
+
+00:08:56.609 --> 00:09:00.500
+Hi. Just a moment.
+
+00:09:01.061 --> 00:09:02.861
+Let me straighten this out.
+
+00:09:03.068 --> 00:09:06.583
+Hi, everyone.
+I lead the infrastructure team.
+
+00:09:06.643 --> 00:09:10.260
+I’ll explain how we built the physical
+
+00:09:11.510 --> 00:09:14.073
+and virtual infrastructure
+for the project.
+
+00:09:14.133 --> 00:09:17.478
+It was my first project at this company.
+
+00:09:17.538 --> 00:09:23.651
+It was quite ambitious. I’d never
+
+00:09:23.711 --> 00:09:27.180
+built a service like this before
+
+00:09:27.793 --> 00:09:33.620
+or helped design one.
+
+00:09:33.680 --> 00:09:36.121
+Video streaming, or rather video hosting,
+
+00:09:36.900 --> 00:09:39.427
+was new to me.
+
+00:09:39.487 --> 00:09:44.685
+It sounded interesting.
+We had to make it work.
+
+00:09:44.745 --> 00:09:48.447
+We literally sketched the first version
+
+00:09:48.507 --> 00:09:52.960
+on the first scrap of paper we could find.
+
+00:09:54.391 --> 00:09:57.753
+I discussed it with my small team.
+
+00:09:57.813 --> 00:10:02.790
+Actually,
+when we first started talking about it,
+
+00:10:02.850 --> 00:10:04.971
+I think I was the entire team.
+
+00:10:05.031 --> 00:10:08.980
+We had a rough design by then.
+
+00:10:10.272 --> 00:10:13.900
+Then Dima joined me.
+
+00:10:14.170 --> 00:10:16.520
+He’s here today too.
+
+00:10:17.357 --> 00:10:23.249
+I might come back to him later.
+
+00:10:23.309 --> 00:10:25.481
+Back to the architecture.
+
+00:10:25.541 --> 00:10:29.413
+The first diagram was a bit of a monster.
+
+00:10:29.473 --> 00:10:32.268
+We went through three versions.
+
+00:10:32.328 --> 00:10:35.440
+I’ll skip the early ones.
+
+00:10:35.847 --> 00:10:38.379
+They included unnecessary components.
+
+00:10:38.439 --> 00:10:41.040
+Here’s the final version.
+
+00:10:41.693 --> 00:10:44.074
+We simplified it a lot and tidied it up.
+
+00:10:44.134 --> 00:10:47.740
+The infrastructure is fairly compact now.
+
+00:10:49.235 --> 00:10:53.668
+I hope you can see it. The scale looks OK.
+
+00:10:53.728 --> 00:10:56.549
+This is what it looks like today.
+
+00:10:56.609 --> 00:10:59.860
+This is the full diagram.
+
+00:11:00.510 --> 00:11:05.110
+All those connections
+make it look complex.
+
+00:11:05.170 --> 00:11:08.413
+It’s not actually that big.
+
+00:11:08.473 --> 00:11:14.178
+It includes both virtual
+and physical servers.
+
+00:11:14.238 --> 00:11:17.008
+Some support the infrastructure itself,
+
+00:11:17.068 --> 00:11:21.500
+others run the service.
+
+00:11:22.170 --> 00:11:24.580
+Let’s look at just the virtual machines.
+
+00:11:24.847 --> 00:11:29.549
+Much simpler. Here we go.
+
+00:11:29.609 --> 00:11:33.680
+Much smaller. These are ordinary VMs.
+
+00:11:34.102 --> 00:11:37.140
+A word about virtualization.
+
+00:11:37.646 --> 00:11:43.572
+We wanted everything in a private cloud.
+
+00:11:43.632 --> 00:11:46.380
+We chose OpenNebula for that.
+
+00:11:46.680 --> 00:11:51.280
+We used Terraform
+for all our VMs from day one
+
+00:11:51.340 --> 00:11:54.058
+to avoid manual work
+
+00:11:54.118 --> 00:11:56.261
+and be able to recreate everything.
+
+00:11:56.321 --> 00:11:59.141
+If disaster struck or we got blocked,
+
+00:11:59.201 --> 00:12:04.620
+we could rebuild from scratch.
+
+00:12:04.680 --> 00:12:09.555
+Here’s how many physical servers
+
+00:12:09.615 --> 00:12:12.787
+it all runs on. A much simpler diagram
+
+00:12:12.847 --> 00:12:15.420
+when you look at the hardware.
+
+00:12:16.357 --> 00:12:19.940
+There are two key components.
+
+00:12:20.000 --> 00:12:23.073
+An OpenNebula cluster of three machines
+
+00:12:23.133 --> 00:12:27.685
+and a MinIO cluster, which initially
+
+00:12:27.745 --> 00:12:30.760
+had 24 servers. Why 24?
+
+00:12:31.201 --> 00:12:35.770
+We needed a baseline for our calculations.
+
+00:12:35.830 --> 00:12:39.740
+We were told to expect
+about 200 TB of films.
+
+00:12:41.051 --> 00:12:45.120
+We sized the hardware accordingly.
+
+00:12:45.779 --> 00:12:49.059
+We didn’t want to overdo it.
+
+00:12:49.119 --> 00:12:52.807
+The cost had to be reasonable.
+
+00:12:52.867 --> 00:12:56.529
+We still needed it to do the job.
+
+00:12:56.589 --> 00:13:01.022
+We found a happy medium.
+Affordable servers
+
+00:13:01.082 --> 00:13:05.314
+where we could use
+nearly all the resources:
+
+00:13:05.374 --> 00:13:08.175
+memory, CPU, network and disks.
+
+00:13:08.235 --> 00:13:12.080
+We struck a balance.
+You might be wondering,
+
+00:13:12.949 --> 00:13:16.787
+why gigabit networking?
+Video needs bandwidth!
+
+00:13:16.847 --> 00:13:21.790
+Look at what the drives
+
+00:13:21.850 --> 00:13:23.790
+in these servers can do.
+
+00:13:23.850 --> 00:13:28.504
+I priced out several configurations.
+
+00:13:28.564 --> 00:13:32.127
+It turned out 10 Gbps wasn’t worth it.
+
+00:13:32.187 --> 00:13:35.396
+With standard SSDs in this configuration,
+
+00:13:35.456 --> 00:13:40.920
+you can’t get more out of it.
+A gigabit is plenty.
+
+00:13:41.268 --> 00:13:44.364
+You need to scale out. That’s what we did.
+
+00:13:44.424 --> 00:13:48.220
+Based on capacity,
+we settled on 24 servers
+
+00:13:48.609 --> 00:13:51.580
+and built a MinIO cluster.
+
+00:13:52.194 --> 00:13:55.840
+Dima did that. He’s here with us today.
+
+00:13:56.680 --> 00:14:00.025
+We built OpenNebula
+on three physical hosts.
+
+00:14:00.085 --> 00:14:02.226
+We chose a midrange configuration
+
+00:14:02.286 --> 00:14:05.495
+and deployed all the VMs we needed.
+
+00:14:05.555 --> 00:14:11.668
+All the other infrastructure ran on VMs.
+
+00:14:11.728 --> 00:14:15.940
+We used 10 Gbps
+for OpenNebula from the start.
+
+00:14:16.000 --> 00:14:18.937
+All traffic passes through those hosts,
+
+00:14:18.997 --> 00:14:24.042
+both ways.
+There’s a public and a private network.
+
+00:14:24.102 --> 00:14:27.787
+Both interfaces run at 10 Gbps.
+
+00:14:27.847 --> 00:14:30.600
+Even with the current load,
+
+00:14:30.660 --> 00:14:33.160
+we have plenty of headroom.
+
+00:14:33.353 --> 00:14:35.615
+I forget the exact figure, but I think
+
+00:14:35.675 --> 00:14:38.116
+we could still handle ten times the load.
+
+00:14:39.609 --> 00:14:43.889
+Back to the logical diagram and VMs.
+
+00:14:43.949 --> 00:14:46.628
+As I said, we manage them with Terraform.
+
+00:14:47.422 --> 00:14:49.617
+That was deliberate.
+
+00:14:49.677 --> 00:14:55.180
+First,
+we wanted a clean setup from day one.
+
+00:14:55.680 --> 00:14:57.954
+Second, we don’t have to provision
+
+00:14:58.014 --> 00:15:02.620
+or scale VMs by hand.
+
+00:15:02.680 --> 00:15:04.753
+Scaling out is much easier
+
+00:15:04.813 --> 00:15:09.580
+with Terraform. That’s why we chose it.
+
+00:15:10.680 --> 00:15:14.280
+Let’s look at the key components.
+
+00:15:14.340 --> 00:15:17.197
+A Kubernetes cluster,
+
+00:15:17.257 --> 00:15:21.005
+Percona XtraDB Cluster, which is MySQL.
+
+00:15:21.065 --> 00:15:25.740
+The developers asked
+for MySQL over Postgres.
+
+00:15:26.915 --> 00:15:31.120
+A small three-node RabbitMQ cluster.
+
+00:15:31.180 --> 00:15:34.742
+The main entry point
+is the load balancers.
+
+00:15:34.802 --> 00:15:36.464
+They run standard NGINX.
+
+00:15:36.524 --> 00:15:40.345
+Again, VMs with two network interfaces.
+
+00:15:40.405 --> 00:15:46.368
+Most traffic goes through them.
+
+00:15:46.428 --> 00:15:51.120
+A request from the internet first hits
+
+00:15:51.180 --> 00:15:54.229
+the load balancers’ public interface.
+
+00:15:54.289 --> 00:15:57.515
+What happens next
+depends on the destination.
+
+00:15:57.575 --> 00:16:03.042
+An S3 request goes straight to MinIO.
+
+00:16:03.102 --> 00:16:05.226
+You can see it on the diagram.
+
+00:16:05.286 --> 00:16:07.444
+The request comes in here.
+
+00:16:07.504 --> 00:16:10.200
+If it’s for S3, it goes straight to MinIO.
+
+00:16:11.200 --> 00:16:17.700
+App requests go to the Kubernetes ingress.
+
+00:16:21.400 --> 00:16:25.640
+Internal requests stay
+
+00:16:25.700 --> 00:16:29.220
+within a single Layer 2 segment.
+
+00:16:29.280 --> 00:16:31.840
+That keeps hops between
+hosts to a minimum.
+
+00:16:31.900 --> 00:16:36.807
+Requests to an external
+or infrastructure network
+
+00:16:36.867 --> 00:16:40.260
+go through a dedicated gateway.
+
+00:16:40.680 --> 00:16:44.790
+We also provisioned VMs
+
+00:16:44.850 --> 00:16:48.164
+to support the infrastructure.
+
+00:16:48.224 --> 00:16:51.654
+DNS, Grafana, Prometheus and so on.
+
+00:16:51.714 --> 00:16:56.453
+For XtraDB, our MySQL cluster,
+
+00:16:56.513 --> 00:16:59.062
+we deployed HAProxy for failover
+
+00:16:59.122 --> 00:17:00.889
+and load balancing.
+
+00:17:00.949 --> 00:17:03.226
+That’s the whole infrastructure.
+
+00:17:03.286 --> 00:17:04.512
+And here we have…
+
+00:17:04.572 --> 00:17:11.072
+I think that’s all I can show publicly.
+
+00:17:11.490 --> 00:17:13.880
+Great, thanks.
+
+00:17:14.844 --> 00:17:20.297
+We’ve got two questions.
+I’ll read them out.
+
+00:17:20.357 --> 00:17:22.740
+Dima asks what the current load is.
+
+00:17:23.762 --> 00:17:27.178
+On what exactly? S3?
+
+00:17:27.238 --> 00:17:30.532
+I see. The load is quite low.
+
+00:17:30.592 --> 00:17:36.628
+I watch films on it myself
+in my spare time.
+
+00:17:36.688 --> 00:17:39.069
+I check the monitoring dashboard for fun
+
+00:17:39.129 --> 00:17:42.090
+to see how much I’ve added to the load
+
+00:17:42.150 --> 00:17:44.780
+and how many people are watching with me.
+
+00:17:45.711 --> 00:17:48.311
+I don’t have viewing figures.
+
+00:17:48.371 --> 00:17:52.940
+But the servers are
+under very little load.
+
+00:17:53.000 --> 00:17:56.600
+The infrastructure has plenty of headroom.
+
+00:17:56.660 --> 00:17:59.399
+If I remember right, the MinIO cluster
+
+00:18:00.600 --> 00:18:03.889
+serves video at about 1.5 Gbps in total.
+
+00:18:03.949 --> 00:18:07.200
+That’s the peak.
+I don’t think it’s gone higher.
+
+00:18:08.153 --> 00:18:11.059
+We planned for 30, remember?
+
+00:18:11.119 --> 00:18:13.733
+By the way, I forgot to mention that MinIO
+
+00:18:13.793 --> 00:18:18.039
+started with 24 nodes. We ordered 200 TB
+
+00:18:18.099 --> 00:18:20.124
+and got our estimate wrong.
+
+00:18:20.184 --> 00:18:23.080
+There were far more films than expected.
+
+00:18:23.388 --> 00:18:25.760
+The cluster doubled in size.
+
+00:18:25.820 --> 00:18:28.461
+It has 48 nodes now.
+
+00:18:28.521 --> 00:18:33.362
+I don’t recall the exact capacity.
+
+00:18:33.422 --> 00:18:36.980
+Maybe 600 terabytes, possibly more.
+
+00:18:38.674 --> 00:18:41.260
+– Quite a miscalculation!
+
+00:18:41.320 --> 00:18:44.640
+– Yes, it was.
+
+00:18:44.932 --> 00:18:48.340
+I hope that answers your question.
+
+00:18:48.830 --> 00:18:51.500
+If not, Dima, let us know.
+
+00:18:52.370 --> 00:18:53.978
+Another question from Dima.
+
+00:18:54.038 --> 00:18:57.005
+How many users do you have
+
+00:18:57.065 --> 00:18:59.340
+per second, per month?
+
+00:19:00.762 --> 00:19:04.820
+I can’t say. We don’t have those figures.
+
+00:19:06.238 --> 00:19:09.957
+The developers would
+need to implement that
+
+00:19:10.017 --> 00:19:11.991
+to track views.
+
+00:19:12.051 --> 00:19:14.551
+It’s hard to tell from the infrastructure.
+
+00:19:15.170 --> 00:19:17.940
+OK. Kirill has a question.
+
+00:19:18.000 --> 00:19:21.459
+It’s a bit off topic here. I’ll save it.
+
+00:19:21.519 --> 00:19:23.603
+We’ll cover it in the next section.
+
+00:19:23.663 --> 00:19:27.209
+We’ve been asked
+to take one more question.
+
+00:19:27.269 --> 00:19:30.685
+We’ll be quick. Or try to be.
+
+00:19:30.745 --> 00:19:32.545
+Yuri, this one’s for you too.
+
+00:19:33.388 --> 00:19:37.702
+Did you build this to redirect traffic?
+
+00:19:37.762 --> 00:19:40.880
+That’s more for the business team.
+
+00:19:42.153 --> 00:19:43.498
+But broadly, yes.
+
+00:19:43.558 --> 00:19:47.889
+We might introduce ads in the future.
+
+00:19:47.949 --> 00:19:51.260
+You can see where that might lead.
+
+00:19:51.320 --> 00:19:56.520
+If you sign in,
+there’s a subscription page.
+
+00:19:56.680 --> 00:19:58.937
+One option is to show ads.
+
+00:19:58.997 --> 00:20:04.080
+The other is to let
+subscribers turn them off.
+
+00:20:04.818 --> 00:20:11.318
+Nikita has a question
+about the film library.
+
+00:20:12.442 --> 00:20:16.498
+I’ll hold that one. We’re about to discuss
+
+00:20:16.558 --> 00:20:19.900
+the service itself.
+
+00:20:20.170 --> 00:20:24.345
+We can get to it then. Sorry, Nikita.
+
+00:20:24.405 --> 00:20:28.175
+Thanks, Alexei.
+That was great and very clear.
+
+00:20:28.235 --> 00:20:32.872
+Andrei’s up next. Tell us who you are
+
+00:20:32.932 --> 00:20:34.906
+and what you’ll cover.
+
+00:20:34.966 --> 00:20:37.311
+Hi, I’m Andrei.
+
+00:20:37.371 --> 00:20:40.141
+I’m a backend developer on the team.
+
+00:20:40.201 --> 00:20:45.515
+This is my first backend project.
+
+00:20:45.575 --> 00:20:49.280
+My first enterprise
+project after frontend work.
+
+00:20:49.898 --> 00:20:53.107
+So you only did frontend work before,
+
+00:20:53.167 --> 00:20:57.365
+and your first brief was
+“Build a streaming service”?
+
+00:20:57.425 --> 00:20:59.804
+Yes. I used to lay out images.
+
+00:20:59.864 --> 00:21:02.020
+Now I serve them.
+
+00:21:04.507 --> 00:21:08.460
+Nice! How’s backend work? Staying with us?
+
+00:21:09.660 --> 00:21:11.700
+No plans to leave yet.
+
+00:21:12.898 --> 00:21:14.971
+Good. What’s your topic?
+
+00:21:15.031 --> 00:21:17.140
+The floor is yours.
+
+00:21:21.412 --> 00:21:24.329
+I’ll talk about how
+our microservice architecture
+
+00:21:24.389 --> 00:21:27.440
+came to include a gateway
+
+00:21:27.500 --> 00:21:33.140
+and how we taught it to authorize requests
+
+00:21:33.200 --> 00:21:39.700
+to spare our other
+services the routine work.
+
+00:21:39.847 --> 00:21:42.954
+Let’s go over the agenda.
+
+00:21:43.014 --> 00:21:49.059
+As I said, we have several microservices.
+
+00:21:49.119 --> 00:21:53.900
+First, let’s look at the architecture.
+
+00:21:54.932 --> 00:21:58.597
+Then we’ll discuss the authorization flow
+
+00:21:58.657 --> 00:22:03.212
+that suited our needs.
+
+00:22:03.272 --> 00:22:09.147
+And I’ll show you how,
+in just a few clicks,
+
+00:22:09.207 --> 00:22:11.620
+you can build a gateway that can
+
+00:22:11.680 --> 00:22:14.820
+authorize requests to your system.
+
+00:22:15.238 --> 00:22:17.038
+Let’s go!
+
+00:22:18.051 --> 00:22:22.498
+First, our microservice architecture.
+
+00:22:22.558 --> 00:22:28.770
+Here’s a diagram
+of our software components.
+
+00:22:28.830 --> 00:22:32.651
+On the left are the microservices
+
+00:22:32.711 --> 00:22:36.560
+that mainly interact with client apps.
+
+00:22:36.864 --> 00:22:39.277
+Right now we have just one client.
+
+00:22:39.337 --> 00:22:43.634
+It’s our frontend,
+the project’s main website.
+
+00:22:43.694 --> 00:22:47.700
+That’s the icon on the left.
+
+00:22:48.187 --> 00:22:51.753
+Just to the right is a familiar sight.
+
+00:22:51.813 --> 00:22:57.100
+A gateway with several
+microservices behind it.
+
+00:22:57.680 --> 00:22:59.413
+The gateway receives requests
+
+00:22:59.473 --> 00:23:02.600
+and routes them to the right app.
+
+00:23:03.558 --> 00:23:06.903
+We wrote our gateway in Java
+
+00:23:06.963 --> 00:23:11.140
+and added Spring Cloud
+Gateway as a dependency.
+
+00:23:11.830 --> 00:23:14.770
+I’ll go into more detail about that,
+
+00:23:14.830 --> 00:23:18.480
+particularly how we added authorization.
+
+00:23:18.966 --> 00:23:21.680
+For now, back to the system.
+
+00:23:23.102 --> 00:23:28.515
+Behind it are the catalogue
+API and the auth service.
+
+00:23:28.575 --> 00:23:31.920
+As the name suggests, it lets us
+
+00:23:31.980 --> 00:23:34.784
+identify users,
+
+00:23:34.844 --> 00:23:38.648
+authenticate them and authorize access.
+
+00:23:38.708 --> 00:23:42.178
+Nothing unusual.
+
+00:23:42.238 --> 00:23:47.900
+The catalogue API next
+door is self-explanatory too.
+
+00:23:48.527 --> 00:23:53.181
+It serves catalogue data to our website.
+
+00:23:53.241 --> 00:23:57.127
+What kind of data?
+Movie and series descriptions,
+
+00:23:57.187 --> 00:24:00.600
+the videos themselves, posters and so on.
+
+00:24:00.660 --> 00:24:04.209
+Everything you’d expect
+on a site like this.
+
+00:24:04.269 --> 00:24:07.835
+Let’s look at the right
+side of the diagram.
+
+00:24:07.895 --> 00:24:14.395
+These services supply
+the system with data.
+
+00:24:15.476 --> 00:24:19.020
+They’re the parser and the downloader.
+
+00:24:19.680 --> 00:24:24.540
+Yuri mentioned them briefly.
+
+00:24:24.680 --> 00:24:30.345
+I’ll give you an overview.
+Yuri will cover the details.
+
+00:24:30.405 --> 00:24:36.905
+The parser accesses
+the provider’s resources,
+
+00:24:38.326 --> 00:24:43.634
+retrieves the data
+and saves it in our database.
+
+00:24:43.694 --> 00:24:47.328
+Then it tells its neighbor,
+the downloader,
+
+00:24:47.388 --> 00:24:51.702
+“Hey, I’ve parsed Blade Runner.
+
+00:24:51.762 --> 00:24:56.801
+Go get the video and put
+it in our object store.”
+
+00:24:56.861 --> 00:25:01.243
+The downloader says “OK” and fetches it.
+
+00:25:01.303 --> 00:25:05.760
+That’s how it fills the object store.
+
+00:25:06.272 --> 00:25:10.980
+We use MinIO for object storage.
+
+00:25:11.680 --> 00:25:15.909
+If we divide the diagram in two,
+
+00:25:15.969 --> 00:25:18.195
+like two hemispheres,
+
+00:25:18.255 --> 00:25:23.790
+on the left we have services
+
+00:25:23.850 --> 00:25:28.991
+that serve data to client apps.
+
+00:25:29.051 --> 00:25:34.500
+On the right are those
+that collect the data.
+
+00:25:35.102 --> 00:25:39.110
+In the middle,
+there’s a service linking them
+
+00:25:39.170 --> 00:25:41.660
+with a rather cryptic name.
+
+00:25:42.612 --> 00:25:44.787
+Yuri will cover it later.
+
+00:25:44.847 --> 00:25:50.013
+It takes denormalized data
+
+00:25:50.073 --> 00:25:53.109
+from the parser database
+to the catalogue database,
+
+00:25:53.169 --> 00:25:54.969
+normalizing it along the way.
+
+00:25:55.235 --> 00:25:59.700
+Now it’s ready to go out to clients.
+
+00:26:01.034 --> 00:26:04.680
+This architecture works well for us.
+
+00:26:05.085 --> 00:26:09.413
+Movies download and play
+reliably on our site.
+
+00:26:09.473 --> 00:26:13.277
+But I have to tell you a funny story.
+
+00:26:13.337 --> 00:26:18.320
+Yuri mentioned our plan B.
+
+00:26:19.170 --> 00:26:21.906
+Let’s change the diagram a little.
+
+00:26:21.966 --> 00:26:24.740
+See how it’s slimmed down?
+
+00:26:25.306 --> 00:26:30.280
+Here’s what happened.
+
+00:26:30.711 --> 00:26:35.478
+Shortly before our first release,
+for technical reasons…
+
+00:26:35.538 --> 00:26:42.038
+Let’s put it this way. By the deadline,
+
+00:26:43.445 --> 00:26:45.889
+in time for the first demo, we’d parsed
+
+00:26:45.949 --> 00:26:50.212
+all the data we needed.
+“Parsed” is the key word.
+
+00:26:50.272 --> 00:26:53.090
+What does that mean? People could visit
+
+00:26:53.150 --> 00:26:57.042
+and see images, text,
+
+00:26:57.102 --> 00:26:59.682
+cast lists, directors, synopses,
+
+00:26:59.742 --> 00:27:05.760
+everything about our titles.
+
+00:27:06.034 --> 00:27:09.651
+But when anyone tried to watch a video,
+
+00:27:09.711 --> 00:27:12.991
+the player wouldn’t start.
+
+00:27:13.051 --> 00:27:15.770
+Our object store was empty.
+
+00:27:15.830 --> 00:27:18.362
+Due to technical issues, the downloader
+
+00:27:18.422 --> 00:27:21.660
+hadn’t been able to start fetching films.
+
+00:27:21.898 --> 00:27:24.920
+We needed a solution fast.
+
+00:27:24.980 --> 00:27:30.620
+We put our heads together and decided
+
+00:27:30.680 --> 00:27:37.180
+to dig out our MVP
+and get it running again.
+
+00:27:39.800 --> 00:27:43.340
+We stripped out everything we didn’t need
+
+00:27:43.400 --> 00:27:46.440
+from that Node.js app
+
+00:27:46.500 --> 00:27:49.549
+and turned it into a full-fledged mirror.
+
+00:27:49.609 --> 00:27:51.362
+How did that work?
+
+00:27:51.422 --> 00:27:56.498
+The catalogue API sent
+the data to the frontend.
+
+00:27:56.558 --> 00:28:00.640
+Let’s use Blade Runner again.
+
+00:28:01.221 --> 00:28:04.923
+Someone opens the movie
+page and clicks Play.
+
+00:28:04.983 --> 00:28:08.481
+Normally,
+the catalogue API would return a link
+
+00:28:08.541 --> 00:28:11.073
+to the film in our object store.
+
+00:28:11.133 --> 00:28:13.563
+Instead, it linked to the mirror.
+
+00:28:13.623 --> 00:28:17.852
+That was our Node.js app.
+
+00:28:17.912 --> 00:28:21.906
+It contacted the CDN directly
+
+00:28:21.966 --> 00:28:27.180
+or used the source API when needed.
+
+00:28:27.357 --> 00:28:31.787
+And the video played
+just fine on our site.
+
+00:28:31.847 --> 00:28:36.014
+The one thing I can’t tell you is how well
+
+00:28:36.074 --> 00:28:38.813
+that Node.js app would
+have handled the load.
+
+00:28:38.873 --> 00:28:43.124
+We never load-tested it.
+
+00:28:43.184 --> 00:28:45.880
+We didn’t need to.
+
+00:28:48.068 --> 00:28:52.620
+Luckily, we were able to retire plan B.
+
+00:28:53.170 --> 00:28:56.420
+We got the movie downloads working.
+
+00:28:57.612 --> 00:29:02.059
+I hope we won’t need that app again.
+
+00:29:02.119 --> 00:29:07.260
+I’m grateful, though. It really saved us.
+
+00:29:07.320 --> 00:29:09.120
+That’s the story.
+
+00:29:10.238 --> 00:29:15.620
+Now let’s talk about
+authorization and the gateway.
+
+00:29:15.680 --> 00:29:22.180
+This slide shows a diagram
+
+00:29:22.650 --> 00:29:27.059
+of the authorization flow we liked.
+
+00:29:27.119 --> 00:29:31.620
+It’s fairly standard.
+
+00:29:31.680 --> 00:29:37.560
+A request comes
+in and the app processes it.
+
+00:29:37.680 --> 00:29:43.059
+First we check whether
+the endpoint is public.
+
+00:29:43.119 --> 00:29:46.787
+Does it even require authorization?
+
+00:29:46.847 --> 00:29:49.447
+If it doesn’t, we let the request through.
+
+00:29:49.507 --> 00:29:55.144
+If the endpoint is private,
+
+00:29:55.204 --> 00:29:59.481
+we check the Authorization header.
+
+00:29:59.541 --> 00:30:03.900
+In our app, that header carries a JWT.
+
+00:30:04.187 --> 00:30:07.175
+One thing to note. The auth service
+
+00:30:07.235 --> 00:30:12.719
+verifies the user’s identity
+
+00:30:12.779 --> 00:30:17.280
+and returns two JWTs,
+an access and a refresh token.
+
+00:30:17.949 --> 00:30:19.379
+What’s next?
+
+00:30:19.439 --> 00:30:25.008
+An endpoint might
+require a particular role.
+
+00:30:25.068 --> 00:30:30.875
+For example,
+only a user with the admin role
+
+00:30:30.935 --> 00:30:32.515
+can access /admin.
+
+00:30:32.575 --> 00:30:35.617
+We need to check that too.
+
+00:30:35.677 --> 00:30:40.654
+We can extract claims from the JWT payload
+
+00:30:40.714 --> 00:30:43.720
+and check the roles stored there.
+
+00:30:44.187 --> 00:30:49.212
+If the roles match,
+the request is authorized.
+
+00:30:49.272 --> 00:30:51.940
+Otherwise, access denied.
+
+00:30:53.680 --> 00:30:57.450
+When I got the task
+
+00:30:57.510 --> 00:31:00.988
+of authorizing these requests, I thought,
+
+00:31:01.048 --> 00:31:07.280
+this seems fairly standard and simple.
+
+00:31:07.408 --> 00:31:11.413
+Surely there’s a tool out there
+
+00:31:11.473 --> 00:31:15.620
+that does it in a couple of clicks.
+
+00:31:15.680 --> 00:31:18.580
+I was amazed at how often
+
+00:31:19.272 --> 00:31:23.889
+I’d see videos and articles saying,
+
+00:31:23.949 --> 00:31:27.000
+“Here we have Spring Security.”
+
+00:31:27.915 --> 00:31:31.345
+That’s a huge framework in itself!
+
+00:31:31.405 --> 00:31:35.362
+“Let’s add this, and this too.”
+
+00:31:35.422 --> 00:31:40.773
+Suddenly you’ve got
+a pile of dependencies.
+
+00:31:40.833 --> 00:31:43.571
+What for? As it turns out,
+
+00:31:43.631 --> 00:31:45.596
+you already have Spring Security,
+
+00:31:45.656 --> 00:31:49.620
+which seems to do everything. And it does.
+
+00:31:50.136 --> 00:31:52.495
+Let’s look at the documentation.
+
+00:31:52.555 --> 00:31:57.320
+There’s a great addition
+
+00:31:57.680 --> 00:32:00.246
+to the Spring Security core,
+
+00:32:00.306 --> 00:32:03.060
+the OAuth 2.0 Resource Server.
+
+00:32:03.762 --> 00:32:08.399
+All it takes is a simple
+
+00:32:08.459 --> 00:32:10.259
+configuration bean
+
+00:32:10.830 --> 00:32:13.631
+to tell the app to follow
+
+00:32:13.691 --> 00:32:17.800
+the standard flow we just described.
+
+00:32:18.762 --> 00:32:23.484
+Let’s see how to do it.
+
+00:32:23.544 --> 00:32:28.059
+We’ll keep coming back to this slide.
+
+00:32:28.119 --> 00:32:33.552
+It’s a checklist of what
+we need to implement.
+
+00:32:33.612 --> 00:32:38.926
+Our first task is to set
+up a role hierarchy
+
+00:32:38.986 --> 00:32:42.045
+in the application.
+
+00:32:42.105 --> 00:32:44.450
+Let’s see how we can do that
+
+00:32:44.510 --> 00:32:47.620
+with Spring Security core.
+
+00:32:47.680 --> 00:32:51.110
+As usual, we create a plain class
+
+00:32:51.170 --> 00:32:53.818
+and mark it as a configuration class.
+
+00:32:53.878 --> 00:32:57.360
+If you’re using a reactive stack,
+
+00:32:57.595 --> 00:32:59.441
+check the docs
+
+00:32:59.501 --> 00:33:05.900
+and add a couple of annotations.
+We’ll skip that.
+
+00:33:07.153 --> 00:33:11.617
+First we create a role hierarchy bean.
+
+00:33:11.677 --> 00:33:15.396
+We needed three roles in our system:
+
+00:33:15.456 --> 00:33:18.209
+admin, user and subscriber.
+
+00:33:18.269 --> 00:33:22.413
+As Yuri mentioned earlier,
+
+00:33:22.473 --> 00:33:25.801
+we’re considering a paid subscription.
+
+00:33:25.861 --> 00:33:31.552
+Subscribers will be able to turn off ads
+
+00:33:31.612 --> 00:33:35.980
+and get extra features on the platform.
+
+00:33:36.459 --> 00:33:41.243
+That’s why we created the subscriber role.
+
+00:33:41.303 --> 00:33:47.385
+In Spring Security, we just need
+
+00:33:47.445 --> 00:33:49.430
+this simple string.
+
+00:33:49.490 --> 00:33:53.280
+It lists all the roles we need
+
+00:33:54.880 --> 00:33:56.547
+and defines their hierarchy.
+
+00:33:56.607 --> 00:34:00.660
+In this example, admin is at the top,
+
+00:34:01.572 --> 00:34:05.444
+with subscriber below it
+
+00:34:05.504 --> 00:34:09.379
+and user at the bottom.
+
+00:34:09.439 --> 00:34:14.260
+The user has the fewest
+permissions in the app.
+
+00:34:14.680 --> 00:34:19.348
+To get Spring Security to work
+
+00:34:19.408 --> 00:34:23.367
+with this role hierarchy,
+
+00:34:23.427 --> 00:34:26.106
+we configure what I call the voter.
+
+00:34:26.166 --> 00:34:30.583
+It’s another component of our Spring app.
+
+00:34:30.643 --> 00:34:36.787
+It just needs to know our role hierarchy.
+
+00:34:36.847 --> 00:34:39.073
+It takes care of the rest.
+
+00:34:39.133 --> 00:34:45.552
+Say we have an /admin endpoint.
+
+00:34:45.612 --> 00:34:50.600
+We want to restrict it to admins.
+
+00:34:50.680 --> 00:34:54.620
+With this bean configured,
+
+00:34:54.680 --> 00:34:58.740
+Spring Security can interpret that string.
+
+00:34:59.051 --> 00:35:02.668
+Say a request arrives with a JWT
+
+00:35:02.728 --> 00:35:06.753
+that says subscriber,
+but we require admin.
+
+00:35:06.813 --> 00:35:10.200
+Spring Security says,
+“No, you can’t come in.”
+
+00:35:11.337 --> 00:35:15.192
+That’s the first item done.
+
+00:35:15.252 --> 00:35:20.380
+How do we extract roles
+from a JWT with Spring Security?
+
+00:35:22.881 --> 00:35:28.583
+Spring Security has a handy Jwt class.
+
+00:35:28.643 --> 00:35:33.140
+It represents a JWT string as an object.
+
+00:35:34.680 --> 00:35:39.297
+Let’s write a converter that takes a JWT
+
+00:35:39.357 --> 00:35:42.549
+and returns a collection
+of GrantedAuthority objects.
+
+00:35:42.609 --> 00:35:45.903
+In Spring Security,
+a GrantedAuthority object
+
+00:35:45.963 --> 00:35:50.060
+represents a role in our case.
+
+00:35:51.170 --> 00:35:54.753
+I won’t go into detail.
+
+00:35:54.813 --> 00:35:56.481
+The logic is simple.
+
+00:35:56.541 --> 00:36:00.940
+We take the Jwt object
+and extract an array of strings.
+
+00:36:01.000 --> 00:36:07.500
+That’s our array of roles.
+
+00:36:07.578 --> 00:36:09.440
+We turn it into a collection
+
+00:36:09.500 --> 00:36:13.617
+of GrantedAuthority objects.
+
+00:36:13.677 --> 00:36:17.300
+That’s it. In a reactive app,
+
+00:36:19.600 --> 00:36:26.008
+we can wrap the converter
+in a reactive adapter.
+
+00:36:26.068 --> 00:36:31.620
+We’ll see how to use it in a moment.
+
+00:36:32.238 --> 00:36:36.260
+Now let’s see how to secure the endpoints.
+
+00:36:36.728 --> 00:36:40.328
+If you’ve worked with Spring Security,
+
+00:36:40.388 --> 00:36:45.515
+whether on a reactive
+stack or with servlets,
+
+00:36:45.575 --> 00:36:50.531
+this setup should look familiar.
+
+00:36:50.591 --> 00:36:53.449
+We disable the Spring Security defaults
+
+00:36:53.509 --> 00:36:57.260
+that our app doesn’t need.
+
+00:36:57.881 --> 00:37:00.770
+In the last line of the builder we say
+
+00:37:00.830 --> 00:37:02.900
+that every request to the gateway
+
+00:37:03.745 --> 00:37:07.821
+must be authenticated.
+
+00:37:07.881 --> 00:37:11.226
+At a minimum we need
+an Authorization header.
+
+00:37:11.286 --> 00:37:15.651
+We reject requests without it.
+
+00:37:15.711 --> 00:37:21.994
+Now let’s use our converter
+
+00:37:22.054 --> 00:37:26.060
+to turn a JWT into an array of roles.
+
+00:37:27.680 --> 00:37:31.141
+We’ll write another small class.
+
+00:37:31.201 --> 00:37:36.380
+Its job is to decide
+
+00:37:37.085 --> 00:37:42.889
+whether to let a request through.
+
+00:37:42.949 --> 00:37:45.515
+Here we’ve implemented the check method,
+
+00:37:45.575 --> 00:37:48.290
+which takes an Authentication object.
+
+00:37:48.350 --> 00:37:52.290
+In our Spring Security setup,
+
+00:37:52.350 --> 00:37:57.220
+it represents that JWT.
+
+00:37:57.646 --> 00:37:59.750
+The object comes in here
+
+00:37:59.810 --> 00:38:03.716
+and we use our voter
+
+00:38:03.776 --> 00:38:10.276
+to decide whether to grant access
+
+00:38:10.445 --> 00:38:13.120
+to this endpoint.
+
+00:38:14.204 --> 00:38:19.480
+Back to the filter chain configuration.
+
+00:38:19.915 --> 00:38:26.415
+Let’s say we have endpoints
+
+00:38:26.478 --> 00:38:28.145
+under administration.
+
+00:38:28.205 --> 00:38:30.719
+The wildcards match any path after that.
+
+00:38:30.779 --> 00:38:34.760
+These require the admin role for access.
+
+00:38:37.408 --> 00:38:40.140
+Here we create an instance of
+
+00:38:40.663 --> 00:38:44.008
+HierarchicalAuthorizationManager.
+
+00:38:44.068 --> 00:38:46.807
+That’s the class we just wrote.
+
+00:38:48.068 --> 00:38:51.481
+A little further down we use the builder
+
+00:38:51.541 --> 00:38:57.260
+to plug in our JWT role extractor.
+
+00:38:58.680 --> 00:39:01.481
+One last thing.
+
+00:39:01.541 --> 00:39:05.736
+The app has public endpoints
+
+00:39:05.796 --> 00:39:07.800
+that don’t need these checks.
+
+00:39:08.490 --> 00:39:13.294
+It’s easy.
+We add a line to the configuration.
+
+00:39:13.354 --> 00:39:17.540
+We specify our public endpoints.
+
+00:39:17.915 --> 00:39:22.940
+Here they are.
+In our case it’s a string array.
+
+00:39:24.170 --> 00:39:29.497
+We allow anyone to access them.
+
+00:39:29.557 --> 00:39:31.641
+Those requests go straight through.
+
+00:39:31.701 --> 00:39:37.447
+Our string array is defined
+in application.yml.
+
+00:39:37.507 --> 00:39:42.345
+If a developer adds a feature
+
+00:39:42.405 --> 00:39:44.954
+to the catalogue or the auth service
+
+00:39:45.014 --> 00:39:50.192
+and knows the endpoint is public,
+
+00:39:50.252 --> 00:39:55.685
+they need to add an entry
+in the gateway module
+
+00:39:55.745 --> 00:39:59.260
+so the gateway knows it too.
+
+00:39:59.320 --> 00:40:04.702
+You might find a better approach,
+
+00:40:04.762 --> 00:40:11.020
+one that does this dynamically,
+without manual setup.
+
+00:40:11.680 --> 00:40:15.957
+We’re still thinking
+about how to improve it.
+
+00:40:16.017 --> 00:40:17.817
+We haven’t decided yet.
+
+00:40:22.000 --> 00:40:26.940
+That’s it. We’ve checked all the boxes.
+
+00:40:27.000 --> 00:40:31.840
+I’ve shown you how quickly and easily
+
+00:40:31.900 --> 00:40:35.440
+you can add authorization to your gateway
+
+00:40:35.500 --> 00:40:39.634
+if you ever need it.
+
+00:40:39.694 --> 00:40:44.396
+Let’s recap what we’ve covered.
+
+00:40:44.456 --> 00:40:49.277
+We looked at
+our microservice architecture,
+
+00:40:49.337 --> 00:40:53.532
+the authorization flow we wanted
+
+00:40:53.592 --> 00:40:57.243
+and how we implemented it in our gateway
+
+00:40:57.303 --> 00:41:00.060
+using Spring Security.
+
+00:41:00.779 --> 00:41:05.160
+That’s all from me. Thanks for listening!
+
+00:41:05.680 --> 00:41:08.620
+I’m happy to take questions.
+
+00:41:09.680 --> 00:41:13.073
+Here’s one. What advantage
+does MySQL have over Postgres?
+
+00:41:15.966 --> 00:41:21.120
+I’d like to take that one myself.
+
+00:41:21.500 --> 00:41:26.719
+That’s like asking which is better,
+iPhone or Android.
+
+00:41:26.779 --> 00:41:30.700
+MySQL is about ten times as popular
+
+00:41:30.910 --> 00:41:32.518
+as Postgres at our company.
+
+00:41:32.578 --> 00:41:36.835
+Just look at our Jira tickets.
+
+00:41:36.895 --> 00:41:42.060
+None of our database
+operations here are critical,
+
+00:41:42.490 --> 00:41:47.540
+so we picked what I prefer.
+Simple as that.
+
+00:41:49.340 --> 00:41:51.140
+Next question.
+
+00:41:51.745 --> 00:41:56.480
+Will staff get subscriptions
+when ads go live?
+
+00:41:57.057 --> 00:42:00.549
+Good question. One for the business team.
+
+00:42:00.609 --> 00:42:03.840
+It’d be nice to do
+that for our colleagues.
+
+00:42:04.085 --> 00:42:07.540
+Let’s see what they say.
+
+00:42:07.950 --> 00:42:11.690
+– Let’s not promise anything.
+– We’ll fight for it!
+
+00:42:11.750 --> 00:42:13.107
+– Yes, we will.
+
+00:42:13.167 --> 00:42:16.840
+– Is it lagging for everyone? – What?
+
+00:42:18.017 --> 00:42:21.020
+Vitaly, this might be off topic.
+
+00:42:22.180 --> 00:42:24.811
+It’s about image quality.
+
+00:42:24.871 --> 00:42:27.610
+Will you improve
+the images in the movie list?
+
+00:42:27.670 --> 00:42:29.880
+They look blurry.
+
+00:42:30.847 --> 00:42:32.090
+Blurry…
+
+00:42:32.150 --> 00:42:36.620
+Here’s what you need to know.
+
+00:42:36.680 --> 00:42:40.926
+As Yuri and I mentioned,
+
+00:42:40.986 --> 00:42:44.100
+we have a data provider.
+
+00:42:44.255 --> 00:42:47.243
+We don’t generate those images ourselves.
+
+00:42:47.303 --> 00:42:50.498
+But we’ve got an interesting idea
+
+00:42:50.558 --> 00:42:53.580
+that we’d like to explore.
+
+00:42:54.680 --> 00:42:58.920
+We’re working hard on SEO,
+
+00:42:59.221 --> 00:43:03.440
+search engine optimization.
+
+00:43:03.680 --> 00:43:09.161
+We thought of bringing in ChatGPT
+
+00:43:09.221 --> 00:43:12.872
+to help with our different sites.
+
+00:43:12.932 --> 00:43:17.900
+We’re planning a white-label product,
+as we said.
+
+00:43:18.544 --> 00:43:22.906
+ChatGPT could generate SEO copy for us
+
+00:43:22.966 --> 00:43:26.362
+and save us that routine work.
+
+00:43:26.422 --> 00:43:31.450
+Perhaps there’s an AI tool
+
+00:43:31.510 --> 00:43:36.753
+for improving image quality too.
+
+00:43:36.813 --> 00:43:42.300
+We haven’t really looked into it yet.
+
+00:43:42.864 --> 00:43:46.022
+I should add that the image
+
+00:43:46.082 --> 00:43:49.277
+comes from the source,
+
+00:43:49.337 --> 00:43:53.481
+and the frontend also processes it
+
+00:43:53.541 --> 00:43:57.460
+with the Next.js Image component.
+
+00:43:58.442 --> 00:44:01.345
+As Dmitry said in the chat,
+
+00:44:01.405 --> 00:44:05.107
+we’re still optimizing that.
+
+00:44:05.167 --> 00:44:11.667
+I think Fyodor will say more about it.
+
+00:44:12.680 --> 00:44:16.280
+We’re optimizing the frontend in general.
+
+00:44:16.680 --> 00:44:22.368
+We’ll have to look into the images
+
+00:44:22.428 --> 00:44:24.840
+and improve them over time.
+
+00:44:28.306 --> 00:44:30.750
+Right, about anime.
+
+00:44:30.810 --> 00:44:37.310
+We’ll get to anime a little later.
+
+00:44:38.357 --> 00:44:40.835
+Right now we’re prioritizing other tasks
+
+00:44:40.895 --> 00:44:45.991
+and the types of content
+
+00:44:46.051 --> 00:44:49.855
+that are more popular online.
+
+00:44:49.915 --> 00:44:53.500
+We’ll work on it later.
+
+00:44:53.983 --> 00:44:55.783
+– So there will be anime!
+
+00:44:56.585 --> 00:44:59.360
+– We missed a question.
+
+00:44:59.666 --> 00:45:03.180
+Let me read it. The order changed.
+
+00:45:03.687 --> 00:45:07.380
+How does the frontend stay
+in sync with authorization?
+
+00:45:10.612 --> 00:45:13.243
+Here’s how it works.
+
+00:45:13.303 --> 00:45:18.076
+A request comes from the client app.
+
+00:45:18.136 --> 00:45:20.260
+Someone wants to sign in.
+
+00:45:20.983 --> 00:45:24.720
+Let me bring the slides back up.
+
+00:45:28.600 --> 00:45:33.820
+Now, where was that?
+
+00:45:37.629 --> 00:45:40.141
+A login request comes from the frontend.
+
+00:45:40.201 --> 00:45:44.020
+The gateway says, “OK, got it.”
+
+00:45:44.680 --> 00:45:50.740
+The auth service returns a pair of keys,
+
+00:45:50.800 --> 00:45:53.340
+or rather, two JWTs.
+
+00:45:53.400 --> 00:45:56.840
+An access token and a refresh token,
+as I said.
+
+00:45:56.900 --> 00:46:00.340
+The client stores them locally.
+
+00:46:00.400 --> 00:46:03.940
+On our side, we store the user’s session,
+
+00:46:04.000 --> 00:46:08.540
+that pair of tokens.
+
+00:46:08.600 --> 00:46:12.685
+When the client wants
+to renew its access token,
+
+00:46:12.745 --> 00:46:16.872
+we can check for a match.
+
+00:46:16.932 --> 00:46:20.770
+They might be trying
+to trade a bogus token
+
+00:46:20.830 --> 00:46:22.631
+for a valid one.
+
+00:46:22.691 --> 00:46:29.191
+That’s it, if I understood your question.
+
+00:46:30.238 --> 00:46:34.480
+We kept it simple. We didn’t dig too deep.
+
+00:46:34.612 --> 00:46:39.180
+This implementation
+suits the business for now.
+
+00:46:39.561 --> 00:46:42.430
+If you have any requests
+
+00:46:42.490 --> 00:46:46.869
+or suggestions…
+
+00:46:46.929 --> 00:46:51.400
+They’re saying it’s not about the session.
+
+00:46:51.711 --> 00:46:55.909
+Users with certain roles
+shouldn’t have access
+
+00:46:55.969 --> 00:46:57.769
+to some sections.
+
+00:46:57.932 --> 00:47:04.432
+As far as I know,
+the site doesn’t do that yet.
+
+00:47:04.650 --> 00:47:09.590
+But the frontend, or any other client,
+
+00:47:09.650 --> 00:47:12.535
+has everything it needs to do that.
+
+00:47:12.595 --> 00:47:18.181
+We provide an endpoint
+that returns details
+
+00:47:18.241 --> 00:47:21.680
+about the signed-in user.
+
+00:47:22.238 --> 00:47:26.549
+The client can look at the array of roles
+
+00:47:26.609 --> 00:47:31.620
+and decide whether to display something
+
+00:47:31.680 --> 00:47:35.736
+on the frontend, for example.
+
+00:47:35.796 --> 00:47:39.770
+I think Fyodor can tell you more about
+
+00:47:39.830 --> 00:47:42.226
+how the client handles that
+
+00:47:42.286 --> 00:47:45.430
+or whether it’s planned.
+
+00:47:45.490 --> 00:47:49.120
+I don’t think it does that yet.
+
+00:47:53.800 --> 00:47:55.923
+Another question.
+
+00:47:55.983 --> 00:47:58.007
+Why store the user’s tokens
+
+00:47:58.067 --> 00:48:00.740
+if the refresh token lets them get
+
+00:48:00.800 --> 00:48:04.180
+a fresh pair of access and refresh tokens?
+
+00:48:10.250 --> 00:48:15.190
+What goes on the internet
+stays on the internet.
+
+00:48:15.250 --> 00:48:17.500
+I’m not sure I follow…
+
+00:48:24.700 --> 00:48:26.719
+Kirill’s asking on your behalf.
+
+00:48:26.779 --> 00:48:30.700
+– I don’t quite get it.
+– The question? – Yes.
+
+00:48:32.680 --> 00:48:36.500
+Just a reminder, we have 22 minutes left.
+
+00:48:37.255 --> 00:48:39.380
+We can discuss it afterwards.
+
+00:48:39.779 --> 00:48:43.657
+If you’ve spotted
+
+00:48:43.717 --> 00:48:46.039
+a flaw in our logic, we’ll hear you out
+
+00:48:46.099 --> 00:48:47.826
+and fix it if needed.
+
+00:48:47.886 --> 00:48:49.481
+Let’s move on for now.
+
+00:48:49.541 --> 00:48:52.515
+Thanks for the questions.
+Thank you, Andrei.
+
+00:48:52.575 --> 00:48:57.736
+Fyodor’s next, if I’m not mistaken. Right?
+
+00:48:57.796 --> 00:49:02.940
+Hi, Fyodor!
+Tell us about yourself and your talk.
+
+00:49:03.136 --> 00:49:06.059
+Hi, everyone. I’m a frontend developer.
+
+00:49:06.119 --> 00:49:09.080
+This is my first project here.
+
+00:49:09.425 --> 00:49:12.790
+I was excited by the idea of building
+
+00:49:12.850 --> 00:49:14.532
+something I’d actually use.
+
+00:49:14.592 --> 00:49:17.340
+I’d never worked on a project like that.
+
+00:49:19.119 --> 00:49:22.991
+So I joined the team right at the start.
+
+00:49:23.051 --> 00:49:27.991
+We built the core features together.
+
+00:49:28.051 --> 00:49:32.076
+I’m working on other projects here now.
+
+00:49:32.136 --> 00:49:38.212
+I’ve handed it over
+to colleagues who keep building it.
+
+00:49:38.272 --> 00:49:42.685
+But I can still tell
+you the interesting bits
+
+00:49:42.745 --> 00:49:45.158
+about our stack and how we work.
+
+00:49:45.218 --> 00:49:48.954
+I’d like to start with a demo.
+
+00:49:49.014 --> 00:49:53.379
+We’ve talked a lot about this project,
+
+00:49:53.439 --> 00:49:56.220
+but we haven’t seen it yet.
+
+00:50:01.800 --> 00:50:04.980
+Let me share my screen.
+
+00:50:06.350 --> 00:50:08.923
+Here’s what it looks like now.
+
+00:50:08.983 --> 00:50:11.740
+This is the homepage.
+
+00:50:12.119 --> 00:50:13.634
+One second.
+
+00:50:13.694 --> 00:50:17.740
+Here are the main types of content.
+
+00:50:18.034 --> 00:50:23.824
+Each type has categories and films.
+
+00:50:23.884 --> 00:50:28.566
+You can filter by genre,
+country or subtitles.
+
+00:50:28.626 --> 00:50:31.753
+Filters for every taste.
+
+00:50:31.813 --> 00:50:37.220
+Who needs that many? Still,
+it’s nice to have them.
+
+00:50:37.680 --> 00:50:39.620
+We also have…
+
+00:50:39.949 --> 00:50:43.583
+One second, Zoom’s in the way.
+
+00:50:43.643 --> 00:50:48.566
+Here’s the page for a movie or TV series.
+
+00:50:48.626 --> 00:50:51.498
+For a series, episodes appear below.
+
+00:50:51.558 --> 00:50:54.900
+You can pick the episode you want.
+
+00:50:58.422 --> 00:51:02.110
+Let’s switch to the slides.
+
+00:51:02.170 --> 00:51:05.940
+First, our stack.
+
+00:51:06.000 --> 00:51:10.480
+We use React with Next.js, static typing,
+
+00:51:10.680 --> 00:51:13.668
+CSS Modules, Tailwind and Video.js.
+
+00:51:13.728 --> 00:51:18.566
+We need a fast, easy-to-use client app
+
+00:51:18.626 --> 00:51:22.141
+that works across devices
+
+00:51:22.201 --> 00:51:26.100
+and ranks well in search.
+
+00:51:26.847 --> 00:51:32.140
+Why Next.js? What do we gain from it?
+
+00:51:32.813 --> 00:51:37.311
+There are several benefits.
+Unlike React alone,
+
+00:51:37.371 --> 00:51:43.209
+Next.js lets us render part
+of the page on the server.
+
+00:51:43.269 --> 00:51:45.680
+The Next.js server generates it
+
+00:51:47.720 --> 00:51:50.787
+and sends the finished HTML.
+
+00:51:50.847 --> 00:51:55.314
+We’ve highlighted
+the parts that don’t use SSR,
+
+00:51:55.374 --> 00:51:58.342
+the ones we render on the client.
+
+00:51:58.402 --> 00:52:04.501
+Those are the elements we interact with
+
+00:52:04.561 --> 00:52:06.860
+as we use the site.
+
+00:52:07.136 --> 00:52:12.144
+Menus, logos and movies
+are essentially static.
+
+00:52:12.204 --> 00:52:17.634
+They don’t change with every page request.
+
+00:52:17.694 --> 00:52:23.790
+But the sign-in control for your account,
+
+00:52:23.850 --> 00:52:28.518
+sorting and filters all change.
+
+00:52:28.578 --> 00:52:31.800
+It’s best to keep those on the client.
+
+00:52:32.136 --> 00:52:34.821
+There’s another nice feature.
+
+00:52:34.881 --> 00:52:40.198
+When the server renders a page,
+
+00:52:40.258 --> 00:52:44.348
+it caches it for a set period.
+
+00:52:44.408 --> 00:52:48.110
+For us, that’s an hour. One user opens
+
+00:52:48.170 --> 00:52:52.980
+the Movies section
+and the page gets cached.
+
+00:52:53.408 --> 00:52:56.515
+The next visitor puts no extra load
+
+00:52:56.575 --> 00:52:59.583
+on the backend or the frontend.
+
+00:52:59.643 --> 00:53:03.180
+They get the page straight from the cache.
+
+00:53:03.694 --> 00:53:07.161
+It loads faster
+
+00:53:07.221 --> 00:53:12.240
+and saves system resources.
+
+00:53:13.400 --> 00:53:17.540
+Next, let me show you how we style things.
+
+00:53:17.600 --> 00:53:21.190
+This screenshot shows a typical example
+
+00:53:21.250 --> 00:53:25.590
+of how people use Tailwind.
+
+00:53:25.650 --> 00:53:31.433
+You assign a set
+of classes to HTML elements.
+
+00:53:31.493 --> 00:53:35.062
+It’s awkward. Here it’s still readable.
+
+00:53:35.122 --> 00:53:37.651
+Look at line 11.
+
+00:53:37.711 --> 00:53:41.940
+Add a few styles
+and a more complex design,
+
+00:53:42.000 --> 00:53:45.680
+and it’s chaos.
+Classes wrap onto a second line,
+
+00:53:46.680 --> 00:53:49.300
+making it hard to follow.
+
+00:53:49.527 --> 00:53:55.198
+So we combine CSS Modules with Tailwind.
+
+00:53:55.258 --> 00:53:57.720
+We write the same classes,
+
+00:53:58.136 --> 00:54:00.886
+but inside a CSS module.
+
+00:54:00.946 --> 00:54:05.614
+It’s quick, concise and clear.
+
+00:54:05.674 --> 00:54:10.889
+The code stays readable
+and easy to maintain,
+
+00:54:10.949 --> 00:54:14.260
+extend and use.
+
+00:54:15.000 --> 00:54:19.190
+Now for some SEO specifics.
+
+00:54:19.250 --> 00:54:23.590
+At the MVP stage and in early builds,
+
+00:54:23.650 --> 00:54:28.290
+we didn’t give SEO much thought.
+
+00:54:28.350 --> 00:54:33.940
+Then we had to improve our search presence
+
+00:54:34.000 --> 00:54:38.340
+and make the site easy
+for crawlers to read.
+
+00:54:38.400 --> 00:54:41.787
+We had to work out page routing.
+
+00:54:41.847 --> 00:54:45.700
+That was the most
+interesting and difficult part.
+
+00:54:46.133 --> 00:54:51.328
+The SEO brief required a single URL level
+
+00:54:51.388 --> 00:54:55.840
+for both categories and movies.
+
+00:54:56.646 --> 00:54:59.056
+How do we solve that?
+
+00:54:59.116 --> 00:55:03.342
+In Next.js, at a given URL level,
+
+00:55:03.402 --> 00:55:09.902
+a single slug usually
+maps to one page type.
+
+00:55:10.680 --> 00:55:15.515
+We added the movie ID
+to the end of its URL.
+
+00:55:15.575 --> 00:55:21.977
+When the page loads,
+we parse the last path segment.
+
+00:55:22.037 --> 00:55:26.283
+If we see an underscore and an ID,
+
+00:55:26.343 --> 00:55:28.702
+we try to find and load a movie.
+
+00:55:28.762 --> 00:55:32.460
+Otherwise we try to load a category.
+
+00:55:33.272 --> 00:55:36.760
+We chose Video.js for the player.
+
+00:55:37.221 --> 00:55:39.869
+It’s simple and convenient.
+
+00:55:39.929 --> 00:55:44.680
+You style it with standard CSS.
+
+00:55:45.136 --> 00:55:48.100
+And it has everything we need.
+
+00:55:48.680 --> 00:55:52.140
+You can change quality,
+speed or audio track
+
+00:55:52.558 --> 00:55:57.200
+and seek through the video.
+It’s quick and easy.
+
+00:55:57.680 --> 00:56:01.807
+As a bonus, here’s how we handle SVGs.
+
+00:56:01.867 --> 00:56:06.790
+It’s a neat trick I want to share.
+
+00:56:06.850 --> 00:56:10.940
+We don’t put the SVG
+code directly in the DOM.
+
+00:56:11.000 --> 00:56:15.007
+It’s common, but not ideal.
+
+00:56:15.067 --> 00:56:17.448
+We don’t load it as a background either.
+
+00:56:17.508 --> 00:56:21.753
+We found another way.
+We use the mask property.
+
+00:56:21.813 --> 00:56:23.464
+What does a mask do?
+
+00:56:23.524 --> 00:56:27.311
+It’s an outline that clips an element,
+
+00:56:27.371 --> 00:56:30.820
+like border-radius with overflow: hidden.
+
+00:56:34.000 --> 00:56:37.311
+We use a mask to define the icon
+
+00:56:37.371 --> 00:56:41.287
+and style the background
+as if there were no icon.
+
+00:56:41.347 --> 00:56:44.020
+Just an element with a background.
+
+00:56:45.680 --> 00:56:49.464
+There are a few benefits.
+Back to the site.
+
+00:56:49.524 --> 00:56:56.024
+Here’s the logo.
+It changes color smoothly,
+
+00:56:56.377 --> 00:56:59.379
+even though it’s loaded as a file.
+
+00:56:59.439 --> 00:57:03.800
+If it’s in the footer too,
+it doesn’t load again.
+
+00:57:04.694 --> 00:57:06.736
+You can animate it too.
+
+00:57:06.796 --> 00:57:12.127
+If we used a background image,
+
+00:57:12.187 --> 00:57:15.195
+a red version of the logo
+
+00:57:15.255 --> 00:57:18.500
+would need a separate image.
+
+00:57:19.340 --> 00:57:22.957
+We’d have more files to load,
+
+00:57:23.017 --> 00:57:25.719
+more work for the user’s device.
+
+00:57:25.779 --> 00:57:28.800
+It’d be less convenient.
+
+00:57:29.119 --> 00:57:34.974
+This way, the background
+can be an image or a gradient.
+
+00:57:35.034 --> 00:57:41.164
+We use just the outline of the SVG icon.
+
+00:57:41.224 --> 00:57:43.804
+No SVG? A PNG will work too.
+
+00:57:43.864 --> 00:57:47.515
+Part of the image just
+needs to be transparent.
+
+00:57:47.575 --> 00:57:51.580
+There is one limitation.
+
+00:57:52.085 --> 00:57:57.039
+If the icon has parts of different colors,
+
+00:57:57.099 --> 00:58:00.753
+this approach won’t work.
+
+00:58:00.813 --> 00:58:04.042
+But most of our icons,
+
+00:58:04.102 --> 00:58:06.634
+actually all of them, are monochrome.
+
+00:58:06.694 --> 00:58:11.900
+Masks give us a lot
+of flexibility with them.
+
+00:58:14.204 --> 00:58:17.243
+That covers the highlights
+
+00:58:17.303 --> 00:58:20.464
+of our frontend app.
+
+00:58:20.524 --> 00:58:24.600
+I’m happy to answer questions.
+
+00:58:27.034 --> 00:58:33.534
+Thanks, Fyodor.
+I don’t see any new questions.
+
+00:58:34.394 --> 00:58:39.600
+They’re still discussing access tokens.
+
+00:58:40.255 --> 00:58:42.960
+Let me chime in too.
+
+00:58:44.000 --> 00:58:48.540
+Someone asked how
+the frontend handles roles.
+
+00:58:48.600 --> 00:58:52.540
+It doesn’t yet.
+In this version of the app,
+
+00:58:52.600 --> 00:58:56.872
+you’re either signed in or you’re not.
+
+00:58:56.932 --> 00:59:01.160
+Later we may have paying subscribers
+
+00:59:01.541 --> 00:59:04.260
+who won’t see ads.
+
+00:59:04.800 --> 00:59:09.490
+For now, if you’re signed in,
+you get viewing history
+
+00:59:09.550 --> 00:59:12.260
+and you can change your password.
+
+00:59:12.320 --> 00:59:15.784
+We’re planning personal movie collections.
+
+00:59:15.844 --> 00:59:20.240
+We’ll be able to make
+lists of our favorite films.
+
+00:59:21.949 --> 00:59:26.229
+For now, we just have signed-in users
+
+00:59:26.289 --> 00:59:27.886
+and guests.
+
+00:59:27.946 --> 00:59:30.020
+As for the images,
+
+00:59:32.200 --> 00:59:36.685
+the source images aren’t
+great to begin with.
+
+00:59:36.745 --> 00:59:41.011
+On the frontend, we’re always optimizing
+
+00:59:41.071 --> 00:59:44.821
+content loading and improving quality.
+
+00:59:44.881 --> 00:59:48.688
+The team is doing
+everything to make the app
+
+00:59:48.748 --> 00:59:51.515
+faster, better-looking and more enjoyable.
+
+00:59:51.575 --> 00:59:55.144
+They’ve added lots of cool animations.
+
+00:59:55.204 --> 00:59:59.750
+Almost every button does
+something interesting.
+
+01:00:07.500 --> 01:00:10.552
+I noticed.
+
+01:00:10.612 --> 01:00:13.838
+If you have more questions, fire away.
+
+01:00:13.898 --> 01:00:16.160
+Let’s move on. Thanks, Fyodor.
+
+01:00:16.966 --> 01:00:19.360
+One last part to go,
+
+01:00:19.779 --> 01:00:22.566
+the heart of the project.
+
+01:00:22.626 --> 01:00:25.580
+Yuri’s back to dissect it for us.
+
+01:00:26.575 --> 01:00:29.400
+Over to you.
+
+01:00:31.034 --> 01:00:33.280
+Just a moment.
+
+01:00:42.000 --> 01:00:43.800
+Great.
+
+01:00:45.017 --> 01:00:47.120
+Sharing my screen now.
+
+01:00:50.217 --> 01:00:51.337
+Can you see it?
+
+01:00:51.397 --> 01:00:53.321
+No sound? One, two, three.
+
+01:00:53.381 --> 01:00:55.580
+We can hear and see you.
+
+01:00:56.340 --> 01:00:57.974
+Great.
+
+01:00:58.034 --> 01:01:02.294
+This part of the meetup
+is about content delivery,
+
+01:01:02.354 --> 01:01:08.478
+specifically parsing
+and downloading content.
+
+01:01:08.538 --> 01:01:12.260
+Here’s our overall architecture.
+
+01:01:12.320 --> 01:01:14.880
+Andrei showed it earlier.
+
+01:01:16.238 --> 01:01:19.580
+I’ve highlighted the part
+I was responsible for:
+
+01:01:20.116 --> 01:01:23.040
+getting content into the system
+
+01:01:24.300 --> 01:01:27.393
+for subsequent distribution.
+
+01:01:27.453 --> 01:01:33.953
+I’ll explain what each component does.
+
+01:01:36.300 --> 01:01:40.093
+This is an earlier diagram.
+
+01:01:40.153 --> 01:01:43.906
+I was working out how many
+
+01:01:43.966 --> 01:01:45.682
+download services we’d need.
+
+01:01:45.742 --> 01:01:51.105
+We initially planned
+to have a single service
+
+01:01:51.165 --> 01:01:53.130
+manage all downloads,
+
+01:01:53.190 --> 01:01:57.331
+sending jobs to a shared queue
+
+01:01:57.391 --> 01:02:01.600
+for the downloaders to pick up.
+
+01:02:01.660 --> 01:02:07.535
+Here’s the single controller service
+
+01:02:07.595 --> 01:02:11.180
+and a pool of downloaders.
+
+01:02:11.391 --> 01:02:15.314
+They share S3 storage,
+
+01:02:15.374 --> 01:02:20.920
+a database and monitoring services.
+
+01:02:23.102 --> 01:02:26.481
+We also have a lot of proxies,
+
+01:02:26.541 --> 01:02:28.820
+about 200 at the moment.
+
+01:02:31.017 --> 01:02:35.178
+For each new movie download,
+
+01:02:35.238 --> 01:02:37.858
+we pick the next proxy
+in round-robin order.
+
+01:02:39.000 --> 01:02:42.940
+Those are the components.
+
+01:02:43.000 --> 01:02:47.640
+Let’s look at the parser in more detail.
+
+01:02:47.700 --> 01:02:50.140
+What does it do? It contacts the source
+
+01:02:50.200 --> 01:02:56.668
+and fetches a list of new titles.
+
+01:02:56.728 --> 01:03:03.228
+For a series, the parser collects
+
+01:03:03.530 --> 01:03:08.059
+all the details for each episode.
+
+01:03:08.119 --> 01:03:14.175
+We treat a movie as a single episode.
+
+01:03:14.235 --> 01:03:20.280
+So every title has one or more episodes.
+
+01:03:22.306 --> 01:03:26.079
+Once the parser has the content
+
+01:03:26.139 --> 01:03:28.104
+and has fetched all the episodes,
+
+01:03:28.164 --> 01:03:34.161
+it feeds jobs into the furnace,
+so to speak,
+
+01:03:34.221 --> 01:03:39.260
+so the downloader can pick
+them up and fetch the data.
+
+01:03:39.320 --> 01:03:44.580
+ChatGPT made this fun illustration.
+
+01:03:46.000 --> 01:03:52.500
+Next, the downloader.
+What does it receive?
+
+01:03:53.000 --> 01:03:56.190
+It gets a message with a link
+
+01:03:56.250 --> 01:04:00.566
+to an M3U8 file from the source.
+
+01:04:00.626 --> 01:04:06.144
+That file lists other M3U8 files
+
+01:04:06.204 --> 01:04:08.889
+for audio tracks,
+
+01:04:08.949 --> 01:04:13.380
+subtitles and different video tracks.
+
+01:04:14.000 --> 01:04:20.500
+The downloader parses all those links
+
+01:04:21.450 --> 01:04:27.950
+and uses Flux to download
+everything it can.
+
+01:04:28.500 --> 01:04:33.855
+There are three steps
+to downloading content.
+
+01:04:33.915 --> 01:04:38.195
+We fetch the M3U8 itself…
+Actually, four steps.
+
+01:04:38.255 --> 01:04:40.480
+First, download the M3U8 file.
+
+01:04:41.388 --> 01:04:46.654
+Then upload… Let me rephrase that.
+
+01:04:46.714 --> 01:04:49.906
+An M3U8 file is a playlist.
+
+01:04:49.966 --> 01:04:54.447
+On average, it lists about 10,000 files
+
+01:04:54.507 --> 01:04:58.566
+for a 90-minute movie.
+
+01:04:58.626 --> 01:05:01.480
+That’s a rough figure.
+
+01:05:03.068 --> 01:05:06.413
+Take all the downloaded files together,
+
+01:05:06.473 --> 01:05:11.566
+a film made up of about 10,000 chunks,
+
+01:05:11.626 --> 01:05:18.126
+and you’re looking at 5 to 15 gigabytes.
+
+01:05:19.034 --> 01:05:23.886
+We upload those files to our S3 storage.
+
+01:05:23.946 --> 01:05:28.427
+At one point the bottleneck during uploads
+
+01:05:28.487 --> 01:05:32.869
+was disk write speed.
+
+01:05:32.929 --> 01:05:39.429
+We fixed it and haven’t seen it since.
+
+01:05:40.374 --> 01:05:44.770
+Once the movie is in,
+the downloader checks
+
+01:05:44.830 --> 01:05:46.546
+that it got every file.
+
+01:05:46.606 --> 01:05:50.410
+If everything’s there,
+it notifies the parser.
+
+01:05:50.470 --> 01:05:56.580
+The parser examines what came in.
+
+01:05:57.800 --> 01:06:00.940
+For a movie it checks for one episode.
+
+01:06:01.000 --> 01:06:06.263
+If it’s there,
+the data goes to a third service.
+
+01:06:06.323 --> 01:06:09.560
+Here’s that service. I think the name
+
+01:06:10.031 --> 01:06:14.903
+will sound familiar to our old teammates.
+
+01:06:14.963 --> 01:06:18.180
+That’s where most of our team came from.
+
+01:06:19.167 --> 01:06:25.249
+We had a service there that exported data
+
+01:06:25.309 --> 01:06:27.109
+from one service to another.
+
+01:06:27.646 --> 01:06:31.753
+We decided to stick to our roots
+
+01:06:31.813 --> 01:06:36.345
+and give our third service, the exporter,
+
+01:06:36.405 --> 01:06:39.640
+the same name.
+
+01:06:41.493 --> 01:06:46.311
+That covers M3U8 and the parser.
+
+01:06:46.371 --> 01:06:52.871
+This third service exports data
+
+01:06:53.190 --> 01:06:58.705
+from the parser database
+to the catalogue API database
+
+01:06:58.765 --> 01:07:02.620
+so that our users can
+
+01:07:02.680 --> 01:07:05.640
+enjoy some good movies.
+
+01:07:07.442 --> 01:07:12.212
+Now a bit about how we manage
+
+01:07:12.272 --> 01:07:15.560
+the states of a content download.
+
+01:07:19.200 --> 01:07:22.340
+On this project, I came across FSMs,
+
+01:07:22.400 --> 01:07:25.840
+finite state machines.
+
+01:07:25.900 --> 01:07:30.940
+I decided to try this framework
+
+01:07:31.000 --> 01:07:37.500
+to make download states easier to manage.
+
+01:07:40.071 --> 01:07:42.393
+Let’s talk about finite state machines.
+
+01:07:42.453 --> 01:07:45.481
+What are they and how do they work?
+
+01:07:45.541 --> 01:07:51.360
+Imagine a virtual
+machine with some context.
+
+01:07:51.680 --> 01:07:55.583
+It receives signals from outside
+
+01:07:55.643 --> 01:07:59.855
+telling it to perform an action,
+
+01:07:59.915 --> 01:08:03.540
+to switch from one state to another.
+
+01:08:03.600 --> 01:08:07.040
+Imagine a traffic light.
+
+01:08:07.100 --> 01:08:11.340
+It has three states:
+red, yellow and green.
+
+01:08:11.400 --> 01:08:16.540
+The signal is “time’s
+up.” Then the light changes.
+
+01:08:16.600 --> 01:08:20.940
+Let’s say the initial state is red.
+
+01:08:21.000 --> 01:08:23.940
+Say 30 seconds pass.
+
+01:08:24.000 --> 01:08:27.140
+We get a signal that time is up
+
+01:08:27.200 --> 01:08:29.940
+and the light turns yellow.
+
+01:08:30.000 --> 01:08:34.040
+Another 15 seconds go by. Time’s up.
+
+01:08:34.100 --> 01:08:37.340
+The “change light” action runs,
+
+01:08:37.400 --> 01:08:40.620
+the light turns green, and so on.
+
+01:08:40.680 --> 01:08:45.700
+I hope that gets the idea across.
+
+01:08:46.400 --> 01:08:52.240
+To describe all the transitions
+
+01:08:52.300 --> 01:08:57.440
+from one state to another in Spring Boot,
+
+01:08:57.500 --> 01:08:59.540
+which is what we use,
+
+01:08:59.600 --> 01:09:03.246
+I chose Spring Statemachine.
+
+01:09:03.306 --> 01:09:09.806
+Here are the initial state transitions.
+
+01:09:10.275 --> 01:09:14.365
+First, the parser.
+We have two main services
+
+01:09:14.425 --> 01:09:20.060
+handling downloads,
+the downloader and the parser.
+
+01:09:21.864 --> 01:09:25.699
+The parser can’t work
+without the downloader.
+
+01:09:25.759 --> 01:09:31.620
+It would have nowhere to send the data.
+
+01:09:32.102 --> 01:09:37.246
+So the parser waits
+for the downloader to start.
+
+01:09:37.306 --> 01:09:40.640
+The downloader starts
+and notifies the parser.
+
+01:09:41.000 --> 01:09:46.040
+The parser retrieves
+the data from the database
+
+01:09:46.100 --> 01:09:50.290
+and puts it on the queue.
+
+01:09:50.350 --> 01:09:55.440
+Why not queue everything at once?
+
+01:09:55.500 --> 01:10:00.540
+The links to the M3U8 files,
+
+01:10:00.600 --> 01:10:06.059
+the playlists, only last 10 to 12 hours.
+
+01:10:06.119 --> 01:10:11.382
+If a movie waits in the queue too long,
+
+01:10:11.442 --> 01:10:17.460
+the link expires and the download fails.
+
+01:10:17.646 --> 01:10:22.243
+We need fresh links in the queue.
+
+01:10:22.303 --> 01:10:27.651
+Otherwise we can’t download anything.
+
+01:10:27.711 --> 01:10:34.211
+We’ve had individual
+movies of about 70 GB.
+
+01:10:36.323 --> 01:10:39.277
+In a single thread… Let me rephrase.
+
+01:10:39.337 --> 01:10:43.059
+Processing one message
+
+01:10:43.119 --> 01:10:46.311
+could take more than six hours.
+
+01:10:46.371 --> 01:10:50.600
+There’s another important factor.
+
+01:10:50.660 --> 01:10:57.160
+Some proxies can suddenly slow down.
+
+01:10:57.221 --> 01:11:00.940
+Here’s another interesting
+thing about proxies.
+
+01:11:01.000 --> 01:11:03.640
+Initially, we wanted to use…
+
+01:11:05.850 --> 01:11:10.229
+We’d used that service before.
+
+01:11:10.289 --> 01:11:14.580
+But it turned out they
+had a 50 GB daily limit.
+
+01:11:14.847 --> 01:11:21.076
+Go over the limit and you’re
+blocked for 48 hours.
+
+01:11:21.136 --> 01:11:27.636
+If you exceed the limit again that month,
+
+01:11:28.680 --> 01:11:33.120
+you’ll be blocked for more than 48 hours.
+
+01:11:33.500 --> 01:11:35.500
+Let me get a sip of water.
+
+01:11:38.800 --> 01:11:44.240
+Let’s go back to the state machine.
+
+01:11:44.300 --> 01:11:47.141
+Here I’ve described how a movie moves
+
+01:11:47.201 --> 01:11:50.680
+from one state to another.
+
+01:11:51.728 --> 01:11:53.680
+The downloader starts.
+
+01:11:55.450 --> 01:12:01.950
+The parser retrieves a database record
+
+01:12:02.100 --> 01:12:06.140
+in the CREATED state.
+
+01:12:06.200 --> 01:12:12.700
+Then it starts moving that record
+
+01:12:12.800 --> 01:12:15.620
+through the state machine.
+
+01:12:15.680 --> 01:12:19.379
+Here, for example, I can…
+
+01:12:19.439 --> 01:12:24.076
+Here are the states
+the content goes through
+
+01:12:24.136 --> 01:12:29.232
+and the events that are supposed
+
+01:12:29.292 --> 01:12:31.180
+to trigger actions.
+
+01:12:31.680 --> 01:12:35.500
+Just a moment.
+
+01:12:35.680 --> 01:12:39.200
+Let’s go back.
+
+01:12:40.680 --> 01:12:47.180
+The first event is PARSE_META.
+
+01:12:47.272 --> 01:12:52.498
+It triggers the TRY_PARSE_META state.
+
+01:12:52.558 --> 01:12:59.058
+The action for that state runs code
+
+01:13:00.530 --> 01:13:05.722
+that retrieves the content metadata.
+
+01:13:05.782 --> 01:13:08.940
+What if something goes wrong?
+
+01:13:09.000 --> 01:13:15.500
+After the action,
+we run what’s called a guard.
+
+01:13:17.800 --> 01:13:22.090
+It’s a class with a function interface
+
+01:13:22.150 --> 01:13:25.690
+that takes the context
+
+01:13:25.750 --> 01:13:28.210
+and returns a Boolean.
+
+01:13:28.270 --> 01:13:31.872
+Here we check whether we got the data
+
+01:13:31.932 --> 01:13:35.651
+we tried to parse in the previous state,
+
+01:13:35.711 --> 01:13:38.260
+TRY_PARSE_META.
+
+01:13:38.320 --> 01:13:42.000
+If the result isn’t what we need,
+
+01:13:42.844 --> 01:13:47.770
+we tell the state machine
+
+01:13:47.830 --> 01:13:52.841
+to skip downloading the poster
+
+01:13:52.901 --> 01:13:56.447
+and go to a failure state.
+
+01:13:56.507 --> 01:14:03.007
+This is a choice transition.
+
+01:14:05.306 --> 01:14:07.120
+One second.
+
+01:14:09.238 --> 01:14:13.807
+Here’s an example of the configuration
+
+01:14:13.867 --> 01:14:16.634
+for a transition between states.
+
+01:14:16.694 --> 01:14:21.790
+Our initial state
+
+01:14:21.850 --> 01:14:23.413
+is CREATED.
+
+01:14:23.473 --> 01:14:29.120
+Then we define what happens next.
+
+01:14:29.680 --> 01:14:34.671
+Where should the machine go from CREATED?
+
+01:14:34.731 --> 01:14:37.025
+We specify a target state.
+
+01:14:37.085 --> 01:14:39.540
+Here it’s TRY_PARSE_META.
+
+01:14:40.900 --> 01:14:43.540
+We initialize the state machine
+
+01:14:43.600 --> 01:14:45.740
+and send it a message
+
+01:14:45.800 --> 01:14:52.300
+with the PARSE_META event.
+
+01:14:52.700 --> 01:14:56.490
+It then automatically moves
+
+01:14:56.550 --> 01:15:00.515
+to the next choice state.
+
+01:15:00.575 --> 01:15:04.376
+When it enters TRY_PARSE_META, we…
+
+01:15:04.436 --> 01:15:07.200
+Hang on.
+
+01:15:07.813 --> 01:15:12.450
+This isn’t a great example. You can’t see
+
+01:15:12.510 --> 01:15:15.160
+the action and the guard together.
+
+01:15:15.612 --> 01:15:21.450
+When I looked at state machine tutorials,
+
+01:15:21.510 --> 01:15:26.719
+they often showed just
+the source and target.
+
+01:15:26.779 --> 01:15:30.784
+Hardly any explained what to do
+
+01:15:30.844 --> 01:15:37.344
+when processing an object
+
+01:15:37.697 --> 01:15:42.240
+requires choosing
+between different targets.
+
+01:15:43.221 --> 01:15:48.022
+The docs really helped.
+They’re very well written.
+
+01:15:48.082 --> 01:15:51.342
+There’s a great method called withChoice.
+
+01:15:51.402 --> 01:15:57.260
+You specify the source
+and possible destinations.
+
+01:15:58.250 --> 01:16:03.040
+Think of first as “then”
+and last as “else.”
+
+01:16:03.100 --> 01:16:06.549
+So it’s “if, then, else.”
+
+01:16:06.609 --> 01:16:11.937
+When we initialize the state machine,
+
+01:16:11.997 --> 01:16:18.497
+we give it a context.
+
+01:16:18.830 --> 01:16:22.140
+We can put any headers into that context.
+
+01:16:23.048 --> 01:16:26.940
+It’s essentially a hash map
+
+01:16:27.320 --> 01:16:29.500
+with string keys and values.
+
+01:16:29.650 --> 01:16:36.150
+We can carry that data
+from state to state.
+
+01:16:37.500 --> 01:16:39.790
+And every time we move
+
+01:16:39.850 --> 01:16:45.240
+from one state to another,
+
+01:16:45.300 --> 01:16:49.790
+we need an external trigger
+
+01:16:49.850 --> 01:16:54.140
+to set the transition in motion.
+
+01:16:54.200 --> 01:16:57.940
+So I wrote a separate method,
+
+01:16:58.000 --> 01:17:02.240
+a separate action class,
+
+01:17:02.300 --> 01:17:08.800
+to trigger subsequent events.
+
+01:17:10.779 --> 01:17:13.880
+There we go.
+
+01:17:14.255 --> 01:17:18.464
+That’s about it for the state machine.
+
+01:17:18.524 --> 01:17:21.532
+I hope some of it made sense.
+
+01:17:21.592 --> 01:17:23.988
+We also covered the parser,
+
+01:17:24.048 --> 01:17:26.680
+the downloader and the export service.
+
+01:17:32.200 --> 01:17:34.940
+Thanks. Is that everything?
+
+01:17:35.000 --> 01:17:36.957
+Yes.
+
+01:17:37.017 --> 01:17:39.700
+Thanks. Great stuff. Complicated!
+
+01:17:40.796 --> 01:17:44.379
+If anything’s unclear, go and see Yuri.
+
+01:17:44.439 --> 01:17:49.586
+Ask him to walk you through it again
+
+01:17:49.646 --> 01:17:51.446
+and answer your questions.
+
+01:17:51.950 --> 01:17:55.240
+There are a couple
+of questions in the chat,
+
+01:17:55.300 --> 01:18:00.331
+but I have one too.
+
+01:18:00.391 --> 01:18:04.551
+Alexei said you got the estimate wrong
+
+01:18:04.611 --> 01:18:06.635
+for the size of the movie library.
+
+01:18:06.695 --> 01:18:11.617
+How did you work it out?
+How did you estimate it?
+
+01:18:11.677 --> 01:18:16.512
+Did you lack access? What happened?
+
+01:18:16.572 --> 01:18:23.072
+– S3 capacity? – How did you calculate it?
+
+01:18:24.510 --> 01:18:27.200
+Yes,
+where did the initial numbers come from?
+
+01:18:30.068 --> 01:18:36.380
+For the first estimate,
+we picked titles at random
+
+01:18:36.680 --> 01:18:39.620
+and checked how much space they took up.
+
+01:18:40.374 --> 01:18:44.889
+Then we looked at 4K and Full HD,
+
+01:18:44.949 --> 01:18:47.580
+how much space they typically use.
+
+01:18:48.680 --> 01:18:52.790
+We counted all the movies
+
+01:18:52.850 --> 01:18:55.172
+and other content across our sources.
+
+01:18:55.813 --> 01:19:00.620
+We used rough figures,
+
+01:19:00.680 --> 01:19:03.180
+a very broad average.
+
+01:19:04.184 --> 01:19:09.943
+Once development was in full swing
+
+01:19:10.003 --> 01:19:12.087
+and we started downloading content,
+
+01:19:12.147 --> 01:19:17.640
+we realized how far off we were.
+
+01:19:17.850 --> 01:19:23.590
+But we’d told
+the infrastructure team up front
+
+01:19:23.650 --> 01:19:27.590
+that we might need to buy extra capacity
+
+01:19:27.650 --> 01:19:31.025
+and add S3 pools at short notice.
+
+01:19:31.085 --> 01:19:33.937
+– The team… – So it wasn’t a big problem?
+
+01:19:33.997 --> 01:19:39.500
+Right. We knew it wasn’t the final figure.
+
+01:19:40.680 --> 01:19:43.200
+We asked the team to be ready
+
+01:19:43.561 --> 01:19:46.178
+to bring new resources online quickly.
+
+01:19:46.238 --> 01:19:51.399
+One more thing. We had a case recently
+
+01:19:51.459 --> 01:19:53.860
+where we ordered some servers
+
+01:19:54.600 --> 01:20:01.100
+and the hosting company
+allocated a new pool
+
+01:20:02.000 --> 01:20:04.770
+in a different data center.
+
+01:20:04.830 --> 01:20:08.855
+That delayed delivery a little.
+
+01:20:08.915 --> 01:20:13.059
+That’s something else to bear in mind.
+
+01:20:13.119 --> 01:20:17.501
+If you also need
+
+01:20:17.561 --> 01:20:21.144
+a lot of servers for S3 on MinIO,
+
+01:20:21.204 --> 01:20:25.620
+check that with your provider.
+
+01:20:25.680 --> 01:20:29.110
+Setup is easier if you can keep
+
+01:20:29.170 --> 01:20:31.413
+everything in one zone.
+
+01:20:31.473 --> 01:20:36.020
+Right, a lot of basics.
+We talked about proxies too.
+
+01:20:36.357 --> 01:20:39.515
+Interesting.
+Let’s take questions from the chat.
+
+01:20:39.575 --> 01:20:43.379
+Kirill asks, “Were you able to make
+
+01:20:43.439 --> 01:20:47.753
+Spring Statemachine work
+with horizontal scaling?
+
+01:20:47.813 --> 01:20:51.120
+Ours kept running state machines in memory
+
+01:20:51.422 --> 01:20:56.300
+and we couldn’t override that behavior.”
+
+01:20:59.680 --> 01:21:04.685
+We didn’t really scale it horizontally.
+
+01:21:04.745 --> 01:21:08.960
+The parser is the only service
+
+01:21:09.350 --> 01:21:15.850
+that uses a state machine.
+
+01:21:16.646 --> 01:21:20.549
+We run a single instance of it.
+
+01:21:20.609 --> 01:21:25.660
+So we didn’t run into that problem.
+
+01:21:26.750 --> 01:21:32.154
+Right, it was other services you scaled.
+
+01:21:32.214 --> 01:21:33.906
+Just the downloaders.
+
+01:21:33.966 --> 01:21:38.060
+We have several physical machines.
+
+01:21:38.646 --> 01:21:42.994
+To make use of all of them,
+
+01:21:43.054 --> 01:21:47.600
+we created multiple downloader pods.
+
+01:21:47.660 --> 01:21:50.360
+We planned for that from the start.
+
+01:21:52.940 --> 01:21:55.593
+So you didn’t scale the state machine,
+
+01:21:55.653 --> 01:21:58.920
+just the downloaders? – Yes.
+
+01:22:00.255 --> 01:22:02.640
+And the downloaders…
+
+01:22:02.700 --> 01:22:06.297
+Sergei says…
+
+01:22:06.357 --> 01:22:09.515
+Scaling out the downloader
+
+01:22:09.575 --> 01:22:13.300
+is a temporary measure.
+
+01:22:13.694 --> 01:22:19.161
+Once we’ve downloaded most of the content,
+
+01:22:19.221 --> 01:22:22.920
+we’ll probably go back
+to a single instance.
+
+01:22:22.980 --> 01:22:25.700
+We won’t need more than that.
+
+01:22:27.728 --> 01:22:32.040
+Unless we download
+a ton of anime for Ivan.
+
+01:22:32.100 --> 01:22:35.586
+Sergei says, “How about pagination?”
+
+01:22:35.646 --> 01:22:37.702
+Maybe he means the long slides?
+
+01:22:37.762 --> 01:22:40.220
+Maybe it’s something else.
+
+01:22:40.711 --> 01:22:44.340
+Dmitry says, “Loved it, thanks!”
+
+01:22:44.400 --> 01:22:47.740
+[Music plays] Thank you!
+
+01:22:47.800 --> 01:22:50.290
+Now you’re helping us, Dmitry.
+
+01:22:50.350 --> 01:22:53.040
+Coincidence? Maybe he’s a plant?
+
+01:22:53.100 --> 01:22:57.199
+“Thanks for the talks!” You’re welcome.
+
+01:22:57.259 --> 01:22:59.581
+Yulia asks, “Tell us about your team.
+
+01:22:59.641 --> 01:23:02.240
+How many of you are there? Who do I thank
+
+01:23:02.300 --> 01:23:06.130
+for letting me watch
+films and series ad-free?”
