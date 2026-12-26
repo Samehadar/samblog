@@ -68,6 +68,7 @@ Fields: `title`, `locale`, optional `updated`.
 - Talk recordings are not in the repo: `<TalkVideo slug="…" title="…" />` (`src/components/TalkVideo.astro`) plays `{SITE.media}/talks/{slug}.mp4` (H.264 + AAC, `faststart`) with the poster `public/images/blog/{slug}/poster.jpg`. Optional `start` (seconds) and `preload="none"` for pages with several players. The player is rendered only for slugs listed in `publishedTalkVideos` (`src/consts.ts`): add a slug there when its recording is on the media host.
 - MDX files use `{/* */}` for comments, not `<!-- -->`.
 - No code comments unless explaining non-obvious intent.
+- The company name is written `Dats.Team` in every locale, in text, alt text, subtitles and metadata. The lower-case form is only for its domain (`https://dats.team`).
 - Do not rename existing methods/fields or do major refactoring without explicit request.
 
 ## Confidential names
