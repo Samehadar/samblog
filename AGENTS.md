@@ -4,7 +4,7 @@ This file provides context for AI coding agents (Claude Code, Cursor, Copilot, e
 
 ## Project
 
-**samblog** — multilingual personal blog. Astro 6 + Vue 3 + Tailwind CSS 4 + MDX.
+**samblog** — multilingual personal blog. Astro 7 + Vue 3 + Tailwind CSS 4 + MDX.
 Domain: `https://lyutarevich.com`. Deployed to GitHub Pages via GitHub Actions on push to `master`.
 
 ## Quick reference
@@ -99,7 +99,7 @@ Article reading events are sent from `src/layouts/Post.astro` (each carries `pos
 ## Development
 
 ```bash
-nvm use 22    # Node.js >= 22.12.0 required
+nvm use 22    # Node.js >= 22.23.4 required
 cp .env.example .env  # fill in PUBLIC_UMAMI_WEBSITE_ID (optional)
 npm install
 npm run dev   # starts on localhost:4321

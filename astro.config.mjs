@@ -10,6 +10,7 @@ import sitemapCanonicalOnly from "./src/plugins/sitemap-canonical-only.mjs";
 
 export default defineConfig({
   site: "https://lyutarevich.com",
+  compressHTML: true,
   i18n: {
     defaultLocale: "en",
     locales: ["ru", "en", "pl"],

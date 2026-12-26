@@ -6,7 +6,7 @@ Live: [lyutarevich.com](https://lyutarevich.com)
 
 ## Stack
 
-- **Astro 6** — static site generation
+- **Astro 7** — static site generation
 - **Vue 3** — interactive components
 - **Tailwind CSS 4** — styling
 - **MDX** — content authoring
@@ -29,7 +29,7 @@ Live: [lyutarevich.com](https://lyutarevich.com)
 
 ```bash
 cp .env.example .env   # fill in your values
-nvm use 22             # Node.js >= 22.12.0 required
+nvm use 22             # Node.js >= 22.23.4 required
 npm install
 npm run dev
 ```
