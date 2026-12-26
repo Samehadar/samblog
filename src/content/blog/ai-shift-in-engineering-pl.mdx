@@ -12,7 +12,7 @@ translations:
 
 ## Zespół już korzysta z AI. Tylko jak?
 
-Jeśli w 2026 roku kierujesz zespołem inżynierskim, prawdopodobnie masz już w nim programistów, którzy używają AI. Warto się dowiedzieć, jak to robią i czy otwarcie o tym mówią.
+Jeśli w 2026 roku kierujesz zespołem inżynierskim, prawdopodobnie masz już w nim programistów, którzy używają AI. Pytanie nie brzmi, czy używają AI, tylko jak dokładnie to robią i jak otwarcie o tym mówią.
 
 W typowym piętnastoosobowym zespole wygląda to mniej więcej tak.
 
@@ -59,14 +59,14 @@ Kluczową różnicą w porównaniu z ChatGPT czy Claude’em w przeglądarce jes
 ### Argumenty dla prezesa
 
 1. **Programiści już używają AI.** Pytanie nie brzmi, czy wdrażać AI, tylko czy będzie się to działo pod kontrolą, czy żywiołowo.
-2. **Łatwo policzyć zwrot z inwestycji.** Przy średnim wynagrodzeniu programisty w wysokości 3000–5000 dolarów miesięcznie i licencji za 60 dolarów miesięcznie wystarczy wzrost wydajności o 2–3%, żeby zakup się zwrócił. Przy odpowiednich zadaniach zysk bywa wielokrotnie większy.
+2. **Łatwo policzyć zwrot z inwestycji.** Przy średnim wynagrodzeniu programisty w wysokości 3000–5000 dolarów miesięcznie i licencji za 60 dolarów miesięcznie wystarczy wzrost wydajności o 2–3%, żeby zakup się zwrócił. Przy odpowiednich zadaniach rzeczywisty zysk jest wielokrotnie większy.
 3. **Bezczynność też kosztuje.** Konkurenci, którzy wcześniej wdrożą AI, szybciej wprowadzą produkty na rynek. Programiści, którym firma odmawia narzędzi, odchodzą tam, gdzie je dostaną.
 
 ### Argumenty dla działu bezpieczeństwa
 
-1. **Dziś sytuacja jest gorsza.** Programiści już wklejają kod do ChatGPT z prywatnych kont. Bez kontroli, logów i ograniczeń. Wspólny zakup daje szansę, żeby nad tym zapanować.
-2. **Tryb prywatny.** Cursor i podobne narzędzia oferują [Privacy Mode](https://docs.cursor.com/account/privacy). W tym trybie kod ma być wyłączony z trenowania modeli i usuwany z serwerów po przetworzeniu zapytania.
-3. **Zakres można określić z góry.** W regułach projektu (`.cursorrules`) można wskazać pliki i katalogi, które agent powinien pominąć przy zbieraniu kontekstu.
+1. **Dziś sytuacja jest gorsza.** Programiści już wklejają kod do ChatGPT z prywatnych kont. Bez kontroli, logów i ograniczeń. Wspólny zakup to krok w stronę kontroli, a nie oddalanie się od niej.
+2. **Tryb prywatny.** Cursor i podobne narzędzia oferują [Privacy Mode](https://docs.cursor.com/account/privacy). W tym trybie kod nie jest wykorzystywany do trenowania modeli ani przechowywany na serwerach po przetworzeniu zapytania.
+3. **Zakres można ograniczyć.** W regułach projektu (`.cursorrules`) można wskazać pliki i katalogi, które mają być wykluczone z kontekstu AI.
 
 ## Pierwsze kroki w praktyce
 
@@ -90,11 +90,11 @@ Weźmy za przykład [cennik Cursora](https://cursor.com/pricing) z okresu powsta
 | **Pro+** | 60 USD | Dla większości programistów. Limity wystarczają do codziennej pracy |
 | **Ultra** | 200 USD | Dla doświadczonych użytkowników, którzy pokazali, że wykorzystają taką liczbę zapytań |
 
-Na początek kup Pro+ dla większości zespołu i Pro dla sceptyków. Ultra zostaw dla osób, które faktycznie dochodzą do limitów.
+Na początek kup Pro+ dla większości zespołu i Pro dla sceptyków. Ultra tylko dla osób, które faktycznie dochodzą do limitów.
 
 ### 3. Konta indywidualne czy Team?
 
-Na początku łatwiej może być z kontami indywidualnymi. Team daje jedynie limity z planu Pro, a te bywają za niskie do pracy na pełnych obrotach. Wróć do tematu po miesiącu. Może pojawią się lepsze oferty dla zespołów albo będzie już wiadomo, kto naprawdę potrzebuje droższego planu.
+Na początku łatwiej może być z kontami indywidualnymi. Team daje jedynie limity z planu Pro, a te są za niskie do pracy na pełnych obrotach. Wróć do tematu po miesiącu. Może pojawią się lepsze oferty dla zespołów albo będzie już wiadomo, kto naprawdę potrzebuje droższego planu.
 
 ### 4. Ustal zasady korzystania
 
@@ -121,7 +121,7 @@ Nie ma idealnej miary, ale sprawdza się kilka wskaźników pośrednich.
 - **Jakość** widać po liczbie błędów na funkcję i zadaniach wracających do poprawy po przeglądzie kodu.
 - **Opinie zespołu** zbieramy podczas regularnych rozmów indywidualnych i retrospektyw.
 
-Na początku trudno wyliczyć dokładny procent poprawy. Najpierw upewnij się, że zespół korzysta ze wspólnego zestawu narzędzi i otwarcie mówi o tym, jak pracuje.
+Na pierwszym etapie nie próbuj mierzyć dokładnego przyrostu w procentach. Ważniejsze, żeby upewnić się, że zespół korzysta ze wspólnego zestawu narzędzi i otwarcie mówi o tym, jak pracuje.
 
 ## Od czego zacząć
 

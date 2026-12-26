@@ -16,7 +16,7 @@ translations:
 
 O każdym nowym incydencie, niezależnie od źródła, dyżurny i cały zespół automatycznie dostają powiadomienie na kanale Dev w Rocket.Chat.
 
-Pozostałe zadania, w tym błędy na środowiskach testowych, nowe funkcje, prace techniczne i usprawnienia, przechodzą przez zwykły proces obsługi backlogu.
+Pozostałe zadania, w tym błędy na środowiskach testowych, nowe funkcje, prace techniczne i usprawnienia, nie są incydentami i przechodzą przez zwykły proces obsługi backlogu.
 
 ## 2. Zasady postępowania
 
@@ -33,7 +33,7 @@ Za analizę incydentów odpowiada dyżurny programista. To osobna rola, którą 
 |---|---|
 | **Rotacja** | Programiści na poziomie mid i senior dyżurują na zmianę przez tydzień. Lider zespołu z wyprzedzeniem układa grafik. |
 | **Obciążenie** | W tygodniu dyżuru programista wykonuje mniej zadań ze sprintu. To normalne i uwzględniamy to w planowaniu. |
-| **Eskalacja** | Jeśli sytuacja jest niejasna, dyżurny zgłasza ją liderowi w ciągu 5 minut. Lider zapewnia wsparcie drugiej linii. Odpowiedzialność za analizę pozostaje po stronie dyżurnego. |
+| **Eskalacja** | Jeśli sytuacja jest niejasna, dyżurny zgłasza ją liderowi w ciągu 5 minut. Lider nie jest wykonawcą, tylko drugą linią wsparcia. |
 | **Uprawnienia** | Dyżurny sam decyduje o naprawie, dodaniu zadania do backlogu lub anulowaniu incydentu. Jeśli spełnione są kryteria natychmiastowej naprawy, działa bez czekania na zgodę. |
 
 ## 4. Rola lidera zespołu
@@ -115,4 +115,4 @@ Tabela pokazuje, jak stopień dotkliwości błędu dla systemu (severity) przek�
 
 ## 9. Powiązanie zadań z incydentami
 
-Każde zadanie utworzone po analizie musi zawierać odnośnik do pierwotnego incydentu. Sam odnośnik nie zmienia priorytetu zadania. Przy porządkowaniu backlogu daje nam ważny kontekst. Wiemy, że ten błąd już spowodował incydent na produkcji.
+Każde zadanie utworzone po analizie musi zawierać odnośnik do pierwotnego incydentu. Sam odnośnik nie zmienia priorytetu zadania. Przy porządkowaniu backlogu daje nam ważny kontekst. Widać wtedy, że to nie jest zwykły błąd, lecz następstwo incydentu na produkcji.

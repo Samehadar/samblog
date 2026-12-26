@@ -16,7 +16,7 @@ An **incident** is any error or problem found in production. Finding it there au
 
 Every new incident, regardless of its source, automatically triggers a notification for the on-call developer and the whole team in the Dev channel on Rocket.Chat.
 
-Everything else, including bugs in test environments, features, technical work and improvements, goes through the usual backlog process.
+Everything else, including bugs in test environments, features, technical work and improvements, is not an incident and goes through the usual backlog process.
 
 ## 2. Ground rules
 
@@ -33,7 +33,7 @@ The on-call developer is responsible for investigating incidents. This is a dedi
 |---|---|
 | **Rotation** | Mid-level and senior developers take turns each week. The team lead draws up the rota in advance. |
 | **Workload** | Expect less sprint work from a developer during their on-call week. Allow for this in planning. |
-| **Escalation** | If the situation is unclear, escalate to the team lead within 5 minutes. The lead provides second-line support. The on-call developer keeps ownership. |
+| **Escalation** | If the situation is unclear, escalate to the team lead within 5 minutes. The lead is the second line of support, not the one doing the work. |
 | **Authority** | The on-call developer decides whether to fix now, add to the backlog or cancel. If the criteria for an immediate fix are met, proceed without waiting for approval. |
 
 ## 4. The team lead’s role
@@ -86,7 +86,7 @@ If any one of these criteria applies, the on-call developer makes the call indep
 | **Money is being lost** | Transactions fail, ads stop appearing and revenue falls | Direct financial loss is happening now |
 | **Widespread failure affecting most users** | Service unavailable, HTTP 500 errors on key pages | Threshold ≥ 5% |
 | **Data loss or a security threat** | Personal data leak, artificial balance inflation, fraud, player abuse, incorrect database writes | Fix immediately at any scale |
-| **Critical content is unavailable** | The API is down or servers have disappeared | Users can’t see the product at all |
+| **Critical content is unavailable** | The API is down or servers are unreachable | Users can’t see the product at all |
 
 After resolving an incident, we can add new examples of issues that call for an immediate fix.
 
@@ -115,4 +115,4 @@ The table maps the severity of a bug’s impact on the system to the priority of
 
 ## 9. Traceability
 
-Every follow-up task must link to the original incident. The link leaves the task’s priority unchanged. When we prioritise the backlog, it gives us important context. We know this bug has already caused an incident in production.
+Every follow-up task must link to the original incident. The link leaves the task’s priority unchanged. When we prioritise the backlog, it gives us important context: this is not just a bug, it is the aftermath of a production incident.
