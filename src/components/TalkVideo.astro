@@ -20,7 +20,8 @@ const subtitlesRu = `/subtitles/${slug}/ru.vtt`;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const pageLocale = Astro.url.pathname.slice(base.length).split("/")[1] as Locale;
 const playerLocale = locales.includes(pageLocale) ? pageLocale : defaultLocale;
-const subtitlesLabel = useTranslations(playerLocale)("video.subtitles");
+const t = useTranslations(playerLocale);
+const subtitlesLabel = t("video.subtitles");
 
 const options = {
   file,
@@ -53,20 +54,26 @@ const options = {
       <a href={file}>{title}</a>
     </video>
     {subtitles && (
-      <button
-        class="talk-video-cc"
-        type="button"
-        title={subtitlesLabel}
-        aria-label={subtitlesLabel}
-        aria-pressed="false"
-        data-index={playerLocale === "ru" ? 1 : 0}
-        hidden
-      >
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-          <rect x="2" y="5" width="20" height="14" rx="2.5" stroke-width="2" />
-          <path d="M10.5 10.4a2.1 2.1 0 1 0 0 3.2M17.5 10.4a2.1 2.1 0 1 0 0 3.2" fill="none" stroke-width="1.8" stroke-linecap="round" />
-        </svg>
-      </button>
+      <div class="talk-video-cc" hidden>
+        <button
+          class="talk-video-cc-button"
+          type="button"
+          title={subtitlesLabel}
+          aria-label={subtitlesLabel}
+          aria-haspopup="menu"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2.5" stroke-width="2" />
+            <path d="M10.5 10.4a2.1 2.1 0 1 0 0 3.2M17.5 10.4a2.1 2.1 0 1 0 0 3.2" fill="none" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+        <div class="talk-video-cc-menu" role="menu" aria-label={subtitlesLabel} hidden>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-index="0" lang="en">English</button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-index="1" lang="ru">Русский</button>
+          <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-index="-1">{t("video.subtitlesOff")}</button>
+        </div>
+      </div>
     )}
   </div>
 )}
@@ -94,36 +101,88 @@ const options = {
   }
 
   function connectSubtitles(root: HTMLElement, id: string, player: PlayerjsInstance) {
-    const button = root.querySelector<HTMLButtonElement>(".talk-video-cc");
+    const control = root.querySelector<HTMLElement>(".talk-video-cc");
+    const button = control?.querySelector<HTMLButtonElement>(".talk-video-cc-button");
+    const menu = control?.querySelector<HTMLElement>(".talk-video-cc-menu");
     // The player shows, hides and stretches this element together with its control bar.
     const bar = document.getElementById(`${id}cntrlbg`);
     const names = player.api("subtitles");
-    if (!button || !bar || !Array.isArray(names)) return;
+    if (!control || !button || !menu || !bar || !Array.isArray(names)) return;
 
-    let index = Number(button.dataset.index);
+    const items = [...menu.querySelectorAll<HTMLButtonElement>("button")];
+
     const sync = () => {
       const current = names.indexOf(player.api("subtitle"));
-      if (current >= 0) index = current;
-      button.setAttribute("aria-pressed", String(current >= 0));
+      control.classList.toggle("is-on", current >= 0);
+      for (const item of items) item.setAttribute("aria-checked", String(Number(item.dataset.index) === current));
     };
 
-    button.addEventListener("click", () => {
-      const pressed = button.getAttribute("aria-pressed") === "true";
-      player.api("subtitle", pressed ? -1 : index);
-      button.setAttribute("aria-pressed", String(!pressed));
-    });
-    // The choice also changes in the player menu, and the player has no event for it.
-    root.addEventListener("click", () => setTimeout(sync, 100), true);
+    const toggle = (open: boolean) => {
+      if (open) sync();
+      menu.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+    };
 
-    // A mouse click must not take the focus: Space would then switch subtitles instead of pausing.
-    button.addEventListener("mousedown", (event) => event.preventDefault());
-    for (const type of ["click", "dblclick", "keydown", "keyup"]) {
-      button.addEventListener(type, (event) => event.stopPropagation());
+    const choose = (item: HTMLButtonElement) => {
+      player.api("subtitle", Number(item.dataset.index));
+      sync();
+      toggle(false);
+    };
+
+    control.addEventListener("click", (event) => {
+      const target = event.target as Element;
+      const item = target.closest<HTMLButtonElement>("[role=menuitemradio]");
+      // Keyboard "clicks" have no pointer, so detail is 0.
+      const byKeyboard = event.detail === 0;
+      if (item) {
+        choose(item);
+        if (byKeyboard) button.focus();
+      } else if (target.closest("button") === button) {
+        toggle(Boolean(menu.hidden));
+        if (byKeyboard && !menu.hidden) items.find((entry) => entry.getAttribute("aria-checked") === "true")?.focus();
+      }
+    });
+
+    control.addEventListener("keydown", (event) => {
+      if (menu.hidden) return;
+      const position = items.indexOf(document.activeElement as HTMLButtonElement);
+      if (event.key === "ArrowDown") items[(position + 1) % items.length].focus();
+      else if (event.key === "ArrowUp") items[(position <= 0 ? items.length : position) - 1].focus();
+      else if (event.key === "Escape") {
+        toggle(false);
+        button.focus();
+      } else {
+        if (event.key === "Tab") toggle(false);
+        return;
+      }
+      event.preventDefault();
+    });
+
+    // A mouse click must not take the focus: Space would then press the button instead of pausing.
+    control.addEventListener("mousedown", (event) => event.preventDefault());
+    // Keep the player's shortcuts and its double click for full screen away from the menu.
+    // Clicks do reach the bar: that is how the player closes its own settings menu.
+    for (const type of ["dblclick", "keydown", "keyup"]) {
+      control.addEventListener(type, (event) => event.stopPropagation());
     }
 
-    bar.append(button);
+    document.addEventListener(
+      "click",
+      (event) => {
+        if (control.contains(event.target as Node)) return;
+        toggle(false);
+        // The choice also changes in the player menu, and the player has no event for it.
+        if (root.contains(event.target as Node)) setTimeout(sync, 100);
+      },
+      true
+    );
+    new ResizeObserver(() => {
+      if (!bar.offsetWidth) toggle(false);
+    }).observe(bar);
+
+    bar.append(control);
     sync();
-    button.hidden = false;
+    control.hidden = false;
   }
 
   async function upgrade(root: HTMLElement, id: string) {
@@ -184,10 +243,14 @@ const options = {
     position: absolute;
     top: 5px;
     right: 75px;
-    display: grid;
-    place-items: center;
-    width: 35px;
-    height: 35px;
+  }
+
+  .talk-video-cc[hidden],
+  .talk-video-cc-menu[hidden] {
+    display: none;
+  }
+
+  .talk-video-cc button {
     padding: 0;
     border: 0;
     background: none;
@@ -195,13 +258,16 @@ const options = {
     cursor: pointer;
   }
 
-  .talk-video-cc[hidden] {
-    display: none;
-  }
-
-  .talk-video-cc:focus-visible {
+  .talk-video-cc button:focus-visible {
     outline: 2px solid #fb923c;
     outline-offset: -2px;
+  }
+
+  .talk-video-cc .talk-video-cc-button {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
   }
 
   .talk-video-cc rect {
@@ -213,12 +279,49 @@ const options = {
     stroke: currentColor;
   }
 
-  .talk-video-cc[aria-pressed="true"] rect {
+  .talk-video-cc.is-on rect {
     fill: #fb923c;
     stroke: #fb923c;
   }
 
-  .talk-video-cc[aria-pressed="true"] path {
+  .talk-video-cc.is-on path {
     stroke: #1c1917;
+  }
+
+  /* Repeats the player's own settings menu: same place above the bar, same rows and colours. */
+  .talk-video-cc-menu {
+    position: absolute;
+    right: -30px;
+    bottom: 40px;
+    z-index: 2903;
+    width: 130px;
+    background-color: rgb(28 25 23 / 0.95);
+  }
+
+  .talk-video-cc .talk-video-cc-menu button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 32px;
+    padding: 0 10px 0 15px;
+    font: 12px arial, helvetica, sans-serif;
+    text-align: left;
+  }
+
+  .talk-video-cc .talk-video-cc-menu button:hover {
+    background-color: #44403c;
+  }
+
+  .talk-video-cc .talk-video-cc-menu button[aria-checked="true"] {
+    color: #fb923c;
+  }
+
+  .talk-video-cc-menu button[aria-checked="true"]::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
   }
 </style>
