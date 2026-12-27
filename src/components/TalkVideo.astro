@@ -1,5 +1,6 @@
 ---
 import { SITE, defaultLocale, locales, publishedTalkVideos, talkVideoDurations, type Locale } from "../consts";
+import { useTranslations } from "../i18n/utils";
 
 interface Props {
   slug: string;
@@ -19,6 +20,7 @@ const subtitlesRu = `/subtitles/${slug}/ru.vtt`;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const pageLocale = Astro.url.pathname.slice(base.length).split("/")[1] as Locale;
 const playerLocale = locales.includes(pageLocale) ? pageLocale : defaultLocale;
+const subtitlesLabel = useTranslations(playerLocale)("video.subtitles");
 
 const options = {
   file,
@@ -50,11 +52,31 @@ const options = {
       )}
       <a href={file}>{title}</a>
     </video>
+    {subtitles && (
+      <button
+        class="talk-video-cc"
+        type="button"
+        title={subtitlesLabel}
+        aria-label={subtitlesLabel}
+        aria-pressed="false"
+        data-index={playerLocale === "ru" ? 1 : 0}
+        hidden
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <rect x="2" y="5" width="20" height="14" rx="2.5" stroke-width="2" />
+          <path d="M10.5 10.4a2.1 2.1 0 1 0 0 3.2M17.5 10.4a2.1 2.1 0 1 0 0 3.2" fill="none" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+    )}
   </div>
 )}
 
 <script>
-  type PlayerjsConstructor = new (options: Record<string, unknown>) => unknown;
+  interface PlayerjsInstance {
+    api(command: string, value?: number): unknown;
+  }
+
+  type PlayerjsConstructor = new (options: Record<string, unknown>) => PlayerjsInstance;
 
   const getPlayerjs = () => (window as Window & { Playerjs?: PlayerjsConstructor }).Playerjs;
 
@@ -71,6 +93,39 @@ const options = {
     return loading;
   }
 
+  function connectSubtitles(root: HTMLElement, id: string, player: PlayerjsInstance) {
+    const button = root.querySelector<HTMLButtonElement>(".talk-video-cc");
+    // The player shows, hides and stretches this element together with its control bar.
+    const bar = document.getElementById(`${id}cntrlbg`);
+    const names = player.api("subtitles");
+    if (!button || !bar || !Array.isArray(names)) return;
+
+    let index = Number(button.dataset.index);
+    const sync = () => {
+      const current = names.indexOf(player.api("subtitle"));
+      if (current >= 0) index = current;
+      button.setAttribute("aria-pressed", String(current >= 0));
+    };
+
+    button.addEventListener("click", () => {
+      const pressed = button.getAttribute("aria-pressed") === "true";
+      player.api("subtitle", pressed ? -1 : index);
+      button.setAttribute("aria-pressed", String(!pressed));
+    });
+    // The choice also changes in the player menu, and the player has no event for it.
+    root.addEventListener("click", () => setTimeout(sync, 100), true);
+
+    // A mouse click must not take the focus: Space would then switch subtitles instead of pausing.
+    button.addEventListener("mousedown", (event) => event.preventDefault());
+    for (const type of ["click", "dblclick", "keydown", "keyup"]) {
+      button.addEventListener(type, (event) => event.stopPropagation());
+    }
+
+    bar.append(button);
+    sync();
+    button.hidden = false;
+  }
+
   async function upgrade(root: HTMLElement, id: string) {
     const video = root.querySelector("video");
     if (!video || !root.dataset.player || !root.dataset.options) return;
@@ -85,7 +140,8 @@ const options = {
       // Someone may have started the native player while the script was loading.
       if (!Playerjs || !video.paused) return;
       video.replaceWith(mount);
-      new Playerjs({ id, ...JSON.parse(root.dataset.options) });
+      const player = new Playerjs({ id, ...JSON.parse(root.dataset.options) });
+      connectSubtitles(root, id, player);
     } catch (error) {
       if (mount.isConnected) mount.replaceWith(video);
       console.warn("TalkVideo: the native player is used", error);
@@ -121,5 +177,48 @@ const options = {
     display: block;
     width: 100%;
     height: 100%;
+  }
+
+  /* The player is dark in both themes, so the colours match its icons, not the page tokens. */
+  .talk-video-cc {
+    position: absolute;
+    top: 5px;
+    right: 75px;
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .talk-video-cc[hidden] {
+    display: none;
+  }
+
+  .talk-video-cc:focus-visible {
+    outline: 2px solid #fb923c;
+    outline-offset: -2px;
+  }
+
+  .talk-video-cc rect {
+    fill: none;
+    stroke: currentColor;
+  }
+
+  .talk-video-cc path {
+    stroke: currentColor;
+  }
+
+  .talk-video-cc[aria-pressed="true"] rect {
+    fill: #fb923c;
+    stroke: #fb923c;
+  }
+
+  .talk-video-cc[aria-pressed="true"] path {
+    stroke: #1c1917;
   }
 </style>

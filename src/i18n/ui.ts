@@ -1,6 +1,7 @@
 export const ui = {
   ru: {
     "blog.video": "Видео",
+    "video.subtitles": "Субтитры",
     "blog.results": "Результаты",
     "theme.toggle": "Сменить тему",
     "nav.menu": "Меню",
@@ -41,6 +42,7 @@ export const ui = {
   },
   en: {
     "blog.video": "Video",
+    "video.subtitles": "Subtitles",
     "blog.results": "Results",
     "theme.toggle": "Switch theme",
     "nav.menu": "Menu",
@@ -81,6 +83,7 @@ export const ui = {
   },
   pl: {
     "blog.video": "Wideo",
+    "video.subtitles": "Napisy",
     "blog.results": "Wyniki",
     "theme.toggle": "Zmień motyw",
     "nav.menu": "Menu",
