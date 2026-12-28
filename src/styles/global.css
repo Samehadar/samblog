@@ -340,6 +340,12 @@ a.external:hover {
   text-decoration-thickness: 1px;
 }
 
+/* In Safari 18 `text-decoration: underline` keeps the dotted style and the colour set by `a.external`. */
+.prose a.external {
+  text-decoration-style: solid;
+  text-decoration-color: currentcolor;
+}
+
 .prose a:hover {
   color: var(--color-accent);
   text-decoration-thickness: 2px;

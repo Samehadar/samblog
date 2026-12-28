@@ -34,6 +34,10 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // Astro builds for "esnext", and the CSS minifier then merges text-decoration into a shorthand that Safari 18 drops.
+      cssTarget: ["chrome111", "edge111", "firefox128", "safari16.4", "ios16.4"],
+    },
   },
   integrations: [mdx(), sitemap(), vue(), sitemapCanonicalOnly()],
 });
