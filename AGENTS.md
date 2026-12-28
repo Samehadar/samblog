@@ -30,7 +30,7 @@ Domain: `https://lyutarevich.com`. Deployed to GitHub Pages via GitHub Actions o
 | Fonts | `public/fonts/fira/` |
 | Static assets | `public/` (images, papers, robots.txt, CNAME, favicons) |
 | RSS feeds | `src/pages/rss.xml.ts`, `src/pages/[locale]/rss.xml.ts` |
-| Markdown and build plugins | `src/plugins/` (reading time, trailing slash in content links, canonical-only sitemap) |
+| Markdown and build plugins | `src/plugins/` (reading time, trailing slash in content links, timecode links, canonical-only sitemap) |
 | Confidential names check | `scripts/check-confidential-names.mjs` (see "Confidential names") |
 
 ## Content collections
@@ -67,6 +67,7 @@ Fields: `title`, `locale`, optional `updated`.
 - Blog post locale and site UI locale are decoupled — articles stay in original language regardless of UI language, unless the post has a `blogI18n` version for that locale.
 - Talk recordings are not in the repo: `<TalkVideo slug="…" title="…" />` (`src/components/TalkVideo.astro`) plays `{SITE.media}/talks/{slug}.mp4` (H.264 + AAC, `faststart`) with the poster `public/images/blog/{slug}/poster.jpg`. Optional `start` (seconds) and `subtitles`. The player is rendered only for slugs listed in `publishedTalkVideos` (`src/consts.ts`): when a recording is on the media host, add its slug there and its length in seconds to `talkVideoDurations`.
 - The component renders a native `<video>` and replaces it with PlayerJS when it comes close to the viewport. If the script does not load, the native player stays. Recordings with `subtitles` get a CC button in the control bar, left of the gear, with a menu: English, Русский, off. The button and its menu are ours: they work through the PlayerJS JS API and are placed into the `#<player id>cntrlbg` element of the player, so check them after every new build. `public/playerjs/playerjs-{en,ru,pl}.js` are builds of one player from the playerjs.com builder that differ only in the interface language. Never edit them by hand: change the player in the builder and download all three again. The colours there repeat the design tokens (`#fb923c`, `#c2410c`, `#1c1917`).
+- In articles with `<TalkVideo>` write timecodes as plain text (`0:08:00`, `**07:02**`): `src/plugins/rehype-talk-timecodes.mjs` turns them into links like `#t=480`, and the player starts from that second. With several recordings in one article the link gets `&video=slug` of the recording from the same `##` section, or of the closest one above. Ranges such as `18:40–19:10`, headings, code and existing links stay as they are. Two cases need care: a clock time without a range also becomes a link, and a timecode of a recording from another article must be linked by hand: `[1:02:16](/ru/blog/talk-jvm-guild-meetup/#t=3736)`.
 - MDX files use `{/* */}` for comments, not `<!-- -->`.
 - No code comments unless explaining non-obvious intent.
 - The company name is written `Dats.Team` in every locale, in text, alt text, subtitles and metadata. The lower-case form is only for its domain (`https://dats.team`).

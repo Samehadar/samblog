@@ -40,6 +40,7 @@ const options = {
     class="talk-video"
     role="region"
     aria-label={title}
+    data-slug={slug}
     data-player={`/playerjs/playerjs-${playerLocale}.js`}
     data-options={JSON.stringify(options)}
   >
@@ -185,10 +186,26 @@ const options = {
     control.hidden = false;
   }
 
-  async function upgrade(root: HTMLElement, id: string) {
+  const roots = [...document.querySelectorAll<HTMLElement>(".talk-video[data-player]")];
+  const players = new Map<HTMLElement, PlayerjsInstance>();
+  const upgrades = new Map<HTMLElement, Promise<void>>();
+
+  // "#t=480" is a moment in the first recording of the page, "#t=480&video=slug" in the given one.
+  function parseMoment(hash: string) {
+    const params = new URLSearchParams(hash.slice(1));
+    if (!/^\d+$/.test(params.get("t") ?? "")) return;
+    const slug = params.get("video");
+    const root = slug ? roots.find((entry) => entry.dataset.slug === slug) : roots[0];
+    return root && { root, time: Number(params.get("t")) };
+  }
+
+  const linked = parseMoment(location.hash);
+
+  async function mountPlayer(root: HTMLElement) {
     const video = root.querySelector("video");
     if (!video || !root.dataset.player || !root.dataset.options) return;
 
+    const id = `talk-video-${roots.indexOf(root) + 1}`;
     const mount = document.createElement("div");
     mount.id = id;
     mount.className = "talk-video-player";
@@ -199,27 +216,73 @@ const options = {
       // Someone may have started the native player while the script was loading.
       if (!Playerjs || !video.paused) return;
       video.replaceWith(mount);
-      const player = new Playerjs({ id, ...JSON.parse(root.dataset.options) });
+      const options = JSON.parse(root.dataset.options);
+      if (linked?.root === root) options.start = linked.time;
+      const player = new Playerjs({ id, ...options });
       connectSubtitles(root, id, player);
+      players.set(root, player);
     } catch (error) {
       if (mount.isConnected) mount.replaceWith(video);
       console.warn("TalkVideo: the native player is used", error);
     }
   }
 
-  const roots = [...document.querySelectorAll<HTMLElement>(".talk-video[data-player]")];
+  function upgrade(root: HTMLElement) {
+    const started = upgrades.get(root) ?? mountPlayer(root);
+    upgrades.set(root, started);
+    return started;
+  }
+
+  async function playFrom({ root, time }: { root: HTMLElement; time: number }) {
+    root.scrollIntoView({ block: "center" });
+    await upgrade(root);
+    const player = players.get(root);
+    const video = root.querySelector("video");
+    if (!video) return;
+    const seek = () => {
+      if (player) player.api("seek", time);
+      else video.currentTime = time;
+    };
+    if (player) player.api("play");
+    else video.play().catch(() => {});
+    // Safari replays the first seconds once if the time is set before the video is ready to play.
+    if (video.readyState > 2) seek();
+    else video.addEventListener("canplay", seek, { once: true });
+  }
+
+  document.addEventListener("click", (event) => {
+    // A modified click opens the moment in a new tab, as with any link.
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#t="]');
+    const moment = link && parseMoment(link.hash);
+    if (!moment) return;
+    event.preventDefault();
+    history.replaceState(null, "", link.hash);
+    playFrom(moment);
+  });
+
+  window.addEventListener("hashchange", () => {
+    const moment = parseMoment(location.hash);
+    if (moment) playFrom(moment);
+  });
+
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         observer.unobserve(entry.target);
-        const root = entry.target as HTMLElement;
-        upgrade(root, `talk-video-${roots.indexOf(root) + 1}`);
+        upgrade(entry.target as HTMLElement);
       }
     },
     { rootMargin: "600px 0px" }
   );
   roots.forEach((root) => observer.observe(root));
+  if (linked) {
+    const show = () => linked.root.scrollIntoView({ block: "center", behavior: "instant" });
+    show();
+    // Safari runs this before the styles and pictures above the player are in, and the player moves away.
+    if (document.readyState !== "complete") window.addEventListener("load", show, { once: true });
+  }
 </script>
 
 <style>

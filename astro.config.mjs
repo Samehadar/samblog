@@ -8,6 +8,7 @@ import { unified } from "@astrojs/markdown-remark";
 import remarkReadingTime from "./src/plugins/remark-reading-time.mjs";
 import sitemapCanonicalOnly from "./src/plugins/sitemap-canonical-only.mjs";
 import rehypeInternalTrailingSlash from "./src/plugins/rehype-internal-trailing-slash.mjs";
+import rehypeTalkTimecodes from "./src/plugins/rehype-talk-timecodes.mjs";
 
 const locales = ["ru", "en", "pl"];
 
@@ -22,7 +23,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkReadingTime],
-      rehypePlugins: [[rehypeInternalTrailingSlash, { locales }]],
+      rehypePlugins: [[rehypeInternalTrailingSlash, { locales }], rehypeTalkTimecodes],
     }),
     shikiConfig: {
       themes: {
