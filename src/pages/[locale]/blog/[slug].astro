@@ -6,6 +6,27 @@ import { locales, type Locale } from "../../../consts";
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
   const localized = await getCollection("blogI18n");
+  const byId = new Map(posts.map((post) => [post.id, post]));
+  const links = posts.flatMap((post) =>
+    Object.entries(post.data.translations ?? {}).map(([lang, target]) => ({ post, lang, target: target! }))
+  );
+  for (const { post, lang, target } of links) {
+    if (!byId.has(target)) throw new Error(`blog/${post.id}: translations.${lang} points to "${target}", which is not a post id`);
+  }
+  for (const { post, lang, target } of links) {
+    const { locale } = byId.get(target)!.data;
+    if (locale !== lang) throw new Error(`blog/${post.id}: translations.${lang} points to "${target}", whose locale is "${locale}"`);
+  }
+  for (const { post, target } of links) {
+    if (target !== post.id && byId.get(target)!.data.translations?.[post.data.locale] !== post.id) {
+      throw new Error(`blog/${post.id}: translations lists "${target}", but blog/${target} does not link back under "${post.data.locale}"`);
+    }
+  }
+  for (const version of localized) {
+    if (!byId.has(version.data.postId)) {
+      throw new Error(`blog-i18n/${version.id}: postId "${version.data.postId}" matches no post`);
+    }
+  }
   return locales.flatMap((siteLocale) =>
     posts.map((post) => {
       const versions = localized.filter((v) => v.data.postId === post.id);
@@ -40,6 +61,7 @@ const text = version?.data ?? post.data;
   readingTime={remarkPluginFrontmatter.readingTime}
   habr={post.data.habr}
   ogImage={post.data.ogImage}
+  author={post.data.author}
   lead={text.lead}
   takeaways={text.takeaways}
   toc={post.data.toc}

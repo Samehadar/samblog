@@ -16,6 +16,7 @@ interface Props {
   post?: {
     date: Date;
     tags?: string[];
+    author?: { name: string; url?: string };
   };
   localeLinks?: Partial<Record<Locale, string>>;
 }
@@ -26,7 +27,7 @@ const umamiId = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID;
 const umamiDomain = new URL(SITE.domain).hostname;
 ---
 
-<html lang={contentLocale || locale}>
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -39,7 +40,8 @@ const umamiDomain = new URL(SITE.domain).hostname;
     <slot name="head" />
     <script is:inline>
       (function() {
-        var t = localStorage.getItem("theme");
+        var t = null;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
         if (t === "light") return;
         if (t === "dark") { document.documentElement.classList.add("dark"); return; }
         if (window.matchMedia("(prefers-color-scheme: light)").matches) return;

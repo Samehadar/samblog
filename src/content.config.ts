@@ -16,6 +16,7 @@ const blog = defineCollection({
     habr: z.string().optional(),
     video: z.boolean().default(false),
     ogImage: z.string().optional(),
+    author: z.object({ name: z.string(), url: z.string().optional() }).optional(),
     translations: z
       .object({
         ru: z.string().optional(),

@@ -5,9 +5,10 @@ import type { Locale } from "../consts";
 interface Props {
   headings: { depth: number; slug: string; text: string }[];
   locale: Locale;
+  lang?: Locale;
 }
 
-const { headings, locale } = Astro.props;
+const { headings, locale, lang } = Astro.props;
 const t = useTranslations(locale);
 const filtered = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 ---
@@ -15,7 +16,7 @@ const filtered = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 {filtered.length > 0 && (
   <nav class="toc" aria-label={t("post.toc")}>
     <p class="toc-title">{t("post.toc")}</p>
-    <ul>
+    <ul lang={lang}>
       {filtered.map((h) => (
         <li style={h.depth === 3 ? "padding-left: 1rem" : ""}>
           <a href={`#${h.slug}`}>{h.text}</a>
