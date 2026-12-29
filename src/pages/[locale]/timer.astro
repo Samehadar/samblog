@@ -12,7 +12,7 @@ const labels = timer[locale];
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-<Base title={labels.title} locale={locale}>
+<Base title={labels.title} description={labels.description} locale={locale}>
   <div class="timer-page">
 
     <!-- Top bar: title + nav links (like original) -->
@@ -27,13 +27,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     <!-- Mode selector: connected button group, full width -->
     <div class="mode-group">
-      <button class="mode-btn active" data-mode="pomodoro">{labels.pomodoro}</button>
-      <button class="mode-btn" data-mode="short_break">{labels.short_break}</button>
-      <button class="mode-btn" data-mode="long_break">{labels.long_break}</button>
+      <button class="mode-btn active" data-mode="pomodoro" aria-pressed="true">{labels.pomodoro}</button>
+      <button class="mode-btn" data-mode="short_break" aria-pressed="false">{labels.short_break}</button>
+      <button class="mode-btn" data-mode="long_break" aria-pressed="false">{labels.long_break}</button>
     </div>
 
     <!-- Timer display -->
     <div class="timer-display" id="timerDisplay">25:00</div>
+    <div class="sr-only" id="timerStatus" aria-live="assertive"></div>
 
     <!-- Controls -->
     <div class="timer-controls">
@@ -175,26 +176,31 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     </div>
 
   </div>
-</Base>
 
-<script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+<script is:inline src={`${base}/vendor/howler.min.js`}></script>
 
 <script is:inline define:vars={{ base, labels, locale }}>
 (function () {
   var SOUNDS_PATH = base + "/sounds/";
   var PREFIX = "tt_";
 
+  var memory = {};
   function ls(key, val) {
-    if (val === undefined) return localStorage.getItem(PREFIX + key);
-    localStorage.setItem(PREFIX + key, val);
+    var k = PREFIX + key;
+    if (val === undefined) {
+      if (k in memory) return memory[k];
+      try { return localStorage.getItem(k); } catch(e) { return null; }
+    }
+    try { localStorage.setItem(k, val); delete memory[k]; }
+    catch(e) { memory[k] = String(val); }
   }
   function lsBool(key) { return ls(key) === "true"; }
   function lsObj(key, val) {
     if (val === undefined) {
-      try { return JSON.parse(localStorage.getItem(PREFIX + key)) || []; }
+      try { return JSON.parse(ls(key)) || []; }
       catch(e) { return []; }
     }
-    localStorage.setItem(PREFIX + key, JSON.stringify(val));
+    ls(key, JSON.stringify(val));
   }
 
   var defaults = {
@@ -215,15 +221,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   }
 
   var state = {
-    mode: "pomodoro", running: false, intervalId: null,
+    mode: "pomodoro", running: false, intervalId: null, timeoutId: null,
     endTime: null, remaining: 0, startMoment: null, id: null
   };
 
-  var sequence = [
-    "pomodoro","short_break","pomodoro","short_break",
-    "pomodoro","short_break","pomodoro","long_break"
-  ];
-  var seqIndex = 0;
+  var baseTitle = document.title;
 
   var $display = document.getElementById("timerDisplay");
   var $start = document.getElementById("btnStart");
@@ -232,6 +234,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   var $modeBtns = document.querySelectorAll(".mode-btn");
   var $goalCircles = document.getElementById("goalCircles");
   var $timerLog = document.getElementById("timerLog");
+  var $status = document.getElementById("timerStatus");
+  var statusTimer = null;
 
   function getModeSeconds(mode) {
     var map = {
@@ -239,8 +243,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       short_break: parseInt(ls("shortbreak"), 10) * 60,
       long_break: parseInt(ls("longbreak"), 10) * 60
     };
-    var s = map[mode] || 1500;
-    return s >= 3600 ? 3599 : s;
+    return map[mode] || 1500;
   }
 
   function formatTime(totalSec) {
@@ -258,78 +261,109 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
   function updateDisplay() {
     $display.textContent = formatTime(state.remaining);
-    if (lsBool("showTimerInTitle")) {
-      document.title = "(" + formatTime(state.remaining) + ") " + labels.title;
-    }
+    document.title = state.running && lsBool("showTimerInTitle")
+      ? "(" + formatTime(state.remaining) + ") " + baseTitle
+      : baseTitle;
+  }
+
+  function clearTimers() {
+    clearInterval(state.intervalId);
+    clearTimeout(state.timeoutId);
+    state.intervalId = null;
+    state.timeoutId = null;
+  }
+
+  function clearStatus() {
+    clearTimeout(statusTimer);
+    $status.textContent = "";
   }
 
   function setMode(mode, autoStart) {
-    if (state.intervalId) clearInterval(state.intervalId);
+    clearTimers();
+    clearStatus();
     state.mode = mode;
     state.running = false;
     state.remaining = getModeSeconds(mode);
     state.id = uuid();
-    state.startMoment = new Date().toISOString();
+    state.startMoment = null;
     $modeBtns.forEach(function(btn) {
       btn.classList.toggle("active", btn.dataset.mode === mode);
+      btn.setAttribute("aria-pressed", btn.dataset.mode === mode);
     });
     updateDisplay();
-    document.title = labels.title;
     if (autoStart) startTimer();
   }
 
   function startTimer() {
     if (state.running) return;
+    if (state.remaining <= 0) setMode(state.mode);
+    clearStatus();
     state.running = true;
-    state.startMoment = new Date().toISOString();
+    if (!state.startMoment) state.startMoment = new Date().toISOString();
     state.endTime = Date.now() + state.remaining * 1000;
-    state.intervalId = setInterval(function() {
-      var left = Math.round((state.endTime - Date.now()) / 1000);
-      if (left <= 0) {
-        left = 0;
-        clearInterval(state.intervalId);
-        state.intervalId = null;
-        state.running = false;
-        state.remaining = 0;
-        updateDisplay();
-        onTimerComplete();
-        return;
-      }
-      state.remaining = left;
+    state.intervalId = setInterval(tick, 250);
+    deadline.port2.postMessage(state.id);
+  }
+
+  // Chrome runs chained timers in hidden tabs once a minute; a timeout set from a message task is not chained.
+  var deadline = new MessageChannel();
+  deadline.port1.onmessage = function(e) {
+    if (!state.running || e.data !== state.id) return;
+    clearTimeout(state.timeoutId);
+    state.timeoutId = setTimeout(tick, state.endTime - Date.now());
+  };
+
+  function secondsLeft() {
+    return Math.max(0, Math.round((state.endTime - Date.now()) / 1000));
+  }
+
+  function tick() {
+    if (!state.running) return;
+    var left = secondsLeft();
+    if (left <= 0) {
+      clearTimers();
+      state.running = false;
+      state.remaining = 0;
       updateDisplay();
-    }, 250);
+      onTimerComplete();
+      return;
+    }
+    state.remaining = left;
+    updateDisplay();
   }
 
   function stopTimer() {
     if (!state.running) return;
-    if (state.intervalId) clearInterval(state.intervalId);
-    state.intervalId = null;
+    if (secondsLeft() <= 0) { tick(); return; }
+    clearTimers();
     state.running = false;
-    state.remaining = Math.max(0, Math.round((state.endTime - Date.now()) / 1000));
+    state.remaining = secondsLeft();
     updateDisplay();
-    document.title = labels.title;
   }
 
   function resetTimer() {
-    if (state.intervalId) clearInterval(state.intervalId);
-    state.intervalId = null;
+    clearTimers();
+    clearStatus();
     state.running = false;
     state.remaining = getModeSeconds(state.mode);
+    state.id = uuid();
+    state.startMoment = null;
     updateDisplay();
-    document.title = labels.title;
   }
 
   function onTimerComplete() {
     document.title = labels.finished;
-    playSound(false);
-    desktopNotify();
     logTimerEntry();
     if (state.mode === "pomodoro") {
       ls("pomodoros_done_today", pomodorosDoneToday() + 1);
     }
     renderGoal();
     renderLog();
+    try { playSound(false); } catch(e) {}
+    try { desktopNotify(); } catch(e) {}
     autoStartNext();
+    $status.textContent = labels.finished;
+    if (state.running) statusTimer = setTimeout(clearStatus, 10000);
   }
 
   function today() {
@@ -380,22 +414,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   function logTimerEntry() {
     if (!state.startMoment) return;
     var log = lsObj("timerLog");
-    log.push({ id: state.id, mode: state.mode, start: state.startMoment, stop: new Date().toISOString() });
+    log.push({ id: state.id, mode: state.mode, start: state.startMoment, stop: new Date(Math.min(Date.now(), state.endTime)).toISOString() });
     lsObj("timerLog", log);
-  }
-
-  function selectMode(mode) {
-    for (var i = 0; i < sequence.length; i++) {
-      var step = (seqIndex + i) % sequence.length;
-      if (sequence[step] === mode) { seqIndex = step; break; }
-    }
-    setMode(mode);
   }
 
   function autoStartNext() {
     if (!lsBool("autoStartSequence")) return;
-    seqIndex = (seqIndex + 1) % sequence.length;
-    setMode(sequence[seqIndex], true);
+    var next = "pomodoro";
+    if (state.mode === "pomodoro") next = pomodorosDoneToday() % 4 === 0 ? "long_break" : "short_break";
+    setMode(next, true);
   }
 
   function renderGoal() {
@@ -455,10 +482,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   }
 
   function saveSettings() {
-    var pom = parseInt(document.getElementById("inputPomodoro").value, 10);
-    var sb = parseInt(document.getElementById("inputShort").value, 10);
-    var lb = parseInt(document.getElementById("inputLong").value, 10);
-    if (!pom || pom < 1 || !sb || sb < 1 || !lb || lb < 1) { alert(labels.invalid); return; }
+    var pom = Number(document.getElementById("inputPomodoro").value);
+    var sb = Number(document.getElementById("inputShort").value);
+    var lb = Number(document.getElementById("inputLong").value);
+    var valid = [pom, sb, lb].every(function(n) { return n >= 1 && n <= 1440 && n % 1 === 0; });
+    if (!valid) { alert(labels.invalid); return; }
     ls("pomodoro", pom); ls("shortbreak", sb); ls("longbreak", lb);
     ls("alertoption", document.getElementById("selectSound").value);
     ls("volumeoption", document.getElementById("selectVolume").value);
@@ -466,7 +494,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     ls("showTimerInTitle", document.getElementById("chkTitleTimer").checked);
     ls("browserNotifications", document.getElementById("chkNotifications").checked);
     ls("autoStartSequence", document.getElementById("chkAutoStart").checked);
-    resetTimer();
+    if (!state.running && !state.startMoment) state.remaining = getModeSeconds(state.mode);
+    updateDisplay();
+    if (lsBool("browserNotifications") && "Notification" in window && Notification.permission === "default") {
+      Notification.requestPermission();
+    }
     closeModal("settingsModal");
     renderGoal();
   }
@@ -511,8 +543,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
   $start.addEventListener("click", startTimer);
   $stop.addEventListener("click", stopTimer);
-  $reset.addEventListener("click", resetTimer);
-  $modeBtns.forEach(function(btn) { btn.addEventListener("click", function() { selectMode(btn.dataset.mode); }); });
+  // A button clicked with a pointer must not keep the focus, or Space would press it again.
+  function blurAfterPointer(e) { if (e.detail > 0) e.currentTarget.blur(); }
+  $reset.addEventListener("click", function(e) { resetTimer(); blurAfterPointer(e); });
+  $modeBtns.forEach(function(btn) { btn.addEventListener("click", function(e) { setMode(btn.dataset.mode); blurAfterPointer(e); }); });
 
   document.getElementById("linkLog").addEventListener("click", function(e) { e.preventDefault(); renderGoal(); renderLog(); openModal("logModal"); });
   document.getElementById("linkFaq").addEventListener("click", function(e) { e.preventDefault(); openModal("faqModal"); });
@@ -543,11 +577,20 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       return;
     }
     if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
-    if (e.code === "Space") { e.preventDefault(); state.running ? stopTimer() : startTimer(); }
-    if (e.altKey && e.code === "KeyP") { e.preventDefault(); selectMode("pomodoro"); }
-    if (e.altKey && e.code === "KeyS") { e.preventDefault(); selectMode("short_break"); }
-    if (e.altKey && e.code === "KeyL") { e.preventDefault(); selectMode("long_break"); }
+    var control = e.target.closest("a[href], button, summary, [contenteditable], [role=button]");
+    if (e.code === "Space" && (!control || control === $start || control === $stop)) {
+      e.preventDefault();
+      if (!e.repeat) state.running ? stopTimer() : startTimer();
+    }
+    if (e.altKey && e.code === "KeyP") { e.preventDefault(); setMode("pomodoro"); }
+    if (e.altKey && e.code === "KeyS") { e.preventDefault(); setMode("short_break"); }
+    if (e.altKey && e.code === "KeyL") { e.preventDefault(); setMode("long_break"); }
     if (e.altKey && e.code === "KeyR") { e.preventDefault(); resetTimer(); }
+  });
+
+  // Firefox clicks a focused button on keyup even when keydown was prevented.
+  document.addEventListener("keyup", function(e) {
+    if (e.code === "Space" && (e.target === $start || e.target === $stop)) e.preventDefault();
   });
 
   initDefaults();
@@ -556,6 +599,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   renderLog();
 })();
 </script>
+</Base>
 
 <style>
   .timer-page {
@@ -806,7 +850,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     flex-wrap: wrap;
     gap: 0.4rem;
   }
-  .goal-dot {
+  .goal-circles :global(.goal-dot) {
     display: inline-block;
     width: 20px;
     height: 20px;
@@ -814,7 +858,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     border-radius: 50%;
     background: transparent;
   }
-  .goal-dot.filled { background: #43a047; }
+  .goal-circles :global(.goal-dot.filled) { background: #43a047; }
 
   .log-content {
     font-family: var(--font-serif);
@@ -823,20 +867,20 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     margin: 1rem 0;
     overflow-x: auto;
   }
-  .log-table {
+  .log-content :global(.log-table) {
     width: 100%;
     border-collapse: collapse;
     font-family: var(--font-serif);
     font-size: 0.9rem;
   }
-  .log-table th {
+  .log-content :global(.log-table th) {
     text-align: left;
     font-weight: 600;
     color: var(--color-text);
     padding: 0.4rem 0.5rem;
     border-bottom: 2px solid var(--color-border);
   }
-  .log-table td {
+  .log-content :global(.log-table td) {
     padding: 0.4rem 0.5rem;
     color: var(--color-text-muted);
     border-bottom: 1px solid var(--color-border);

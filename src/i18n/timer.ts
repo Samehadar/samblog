@@ -3,6 +3,7 @@ import type { Locale } from "../consts";
 export const timer = {
   en: {
     title: "Pomodoro Timer",
+    description: "Pomodoro timer with custom intervals and sounds, audio and desktop notifications, keyboard shortcuts and a session history log.",
     log: "Log",
     faq: "FAQ",
     settings: "Settings",
@@ -69,6 +70,7 @@ export const timer = {
   },
   ru: {
     title: "Помодоро-таймер",
+    description: "Помодоро-таймер с настраиваемыми интервалами и звуками, уведомлениями на рабочем столе, горячими клавишами и историей сессий.",
     log: "Журнал",
     faq: "Справка",
     settings: "Настройки",
@@ -135,6 +137,7 @@ export const timer = {
   },
   pl: {
     title: "Timer Pomodoro",
+    description: "Timer Pomodoro z własnymi interwałami i dźwiękami, powiadomieniami na pulpicie, skrótami klawiszowymi i historią sesji.",
     log: "Dziennik",
     faq: "Pomoc",
     settings: "Ustawienia",
