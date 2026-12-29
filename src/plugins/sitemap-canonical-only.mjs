@@ -2,6 +2,21 @@ import { readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+const HEAD_TAG = /<(link|meta)\b(?:[^<>"']|"[^"]*"|'[^']*')*>/gi;
+
+function attributes(tag) {
+  return Object.fromEntries(
+    [...tag.matchAll(/\s([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g)].map(
+      ([, name, double, single, bare]) => [name.toLowerCase(), double ?? single ?? bare]
+    )
+  );
+}
+
+function headTags(html) {
+  const head = html.replace(/<script\b[\s\S]*?<\/script>/gi, "").split(/<\/head>/i)[0];
+  return (head.match(HEAD_TAG) ?? []).map(attributes);
+}
+
 // Runs after @astrojs/sitemap and keeps only pages that are their own canonical and are not marked noindex.
 export default function sitemapCanonicalOnly() {
   return {
@@ -18,9 +33,13 @@ export default function sitemapCanonicalOnly() {
             const loc = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
             if (!loc) continue;
             const page = join(root, decodeURIComponent(new URL(loc).pathname), "index.html");
-            const html = await readFile(page, "utf8").catch(() => "");
-            const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
-            const noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
+            const html = await readFile(page, "utf8").catch((error) => {
+              logger.warn(`cannot read ${page} (${error.code}), its URL stays in the sitemap`);
+              return "";
+            });
+            const tags = headTags(html);
+            const canonical = tags.find((tag) => tag.rel === "canonical")?.href;
+            const noindex = tags.some((tag) => tag.name === "robots" && tag.content?.includes("noindex"));
             if (noindex || (canonical && canonical !== loc)) {
               kept = kept.replace(entry, "");
               removed += 1;

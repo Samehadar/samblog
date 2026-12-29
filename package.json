@@ -11,6 +11,7 @@
     "postbuild": "node scripts/check-confidential-names.mjs",
     "check": "astro check",
     "check:names": "node scripts/check-confidential-names.mjs",
+    "test": "node --test scripts/*.test.mjs src/plugins/*.test.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
