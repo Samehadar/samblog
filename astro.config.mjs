@@ -9,6 +9,7 @@ import remarkReadingTime from "./src/plugins/remark-reading-time.mjs";
 import sitemapCanonicalOnly from "./src/plugins/sitemap-canonical-only.mjs";
 import rehypeInternalTrailingSlash from "./src/plugins/rehype-internal-trailing-slash.mjs";
 import rehypeTalkTimecodes from "./src/plugins/rehype-talk-timecodes.mjs";
+import { publishedTalkVideos } from "./src/consts.ts";
 
 const locales = ["ru", "en", "pl"];
 
@@ -23,7 +24,10 @@ export default defineConfig({
   markdown: {
     processor: unified({
       remarkPlugins: [remarkReadingTime],
-      rehypePlugins: [[rehypeInternalTrailingSlash, { locales }], rehypeTalkTimecodes],
+      rehypePlugins: [
+        [rehypeInternalTrailingSlash, { locales }],
+        [rehypeTalkTimecodes, { published: publishedTalkVideos }],
+      ],
     }),
     shikiConfig: {
       themes: {

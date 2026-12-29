@@ -118,10 +118,21 @@ const options = {
       for (const item of items) item.setAttribute("aria-checked", String(Number(item.dataset.index) === current));
     };
 
+    // The player hides its bar, and this control with it, a few seconds after the last mouse move.
+    const wake = () => bar.parentElement?.dispatchEvent(new MouseEvent("mousemove", { bubbles: true }));
+    let awake: number | undefined;
+    const keepAwake = () => {
+      clearInterval(awake);
+      if (menu.hidden && !control.contains(document.activeElement)) return;
+      wake();
+      awake = window.setInterval(wake, 1000);
+    };
+
     const toggle = (open: boolean) => {
       if (open) sync();
       menu.hidden = !open;
       button.setAttribute("aria-expanded", String(open));
+      keepAwake();
     };
 
     const choose = (item: HTMLButtonElement) => {
@@ -159,9 +170,16 @@ const options = {
       event.preventDefault();
     });
 
+    control.addEventListener("focusin", keepAwake);
+    control.addEventListener("focusout", () => setTimeout(keepAwake));
+
     // A mouse click must not take the focus: Space would then press the button instead of pausing.
-    control.addEventListener("mousedown", (event) => event.preventDefault());
-    // Keep the player's shortcuts and its double click for full screen away from the menu.
+    // The keys of the player need the focus somewhere on it, though.
+    control.addEventListener("mousedown", (event) => {
+      event.preventDefault();
+      if (!root.contains(document.activeElement)) bar.parentElement?.parentElement?.focus({ preventScroll: true });
+    });
+    // Keep the keys of the player and its double click for full screen away from the menu.
     // Clicks do reach the bar: that is how the player closes its own settings menu.
     for (const type of ["dblclick", "keydown", "keyup"]) {
       control.addEventListener(type, (event) => event.stopPropagation());
@@ -186,6 +204,66 @@ const options = {
     control.hidden = false;
   }
 
+  // The player has no focusable controls, and its own shortcuts take keys pressed anywhere on the page once it
+  // was clicked. They are switched off with the `hotkey` option, and these keys on the tab stop replace them.
+  function connectKeyboard(root: HTMLElement, mount: HTMLElement, player: PlayerjsInstance, start = 0) {
+    const frame = mount.firstElementChild as HTMLElement | null;
+    const wake = () => frame?.dispatchEvent(new MouseEvent("mousemove", { bubbles: true }));
+    // Before the first play the player reports zero, whatever its start is.
+    let pending = start;
+    const seek = (step: number) => {
+      const time = Number(player.api("time"));
+      // A position past the end sends the player back to the beginning.
+      const end = Number(player.api("duration")) - 1;
+      const target = Math.max(0, (time || player.api("started") ? time : pending) + step);
+      pending = end > 0 ? Math.min(target, end) : target;
+      player.api("seek", pending);
+    };
+    const volume = (step: number) => player.api("volume", Math.min(1, Math.max(0, Number(player.api("volume")) + step)));
+    const keys: Record<string, () => unknown> = {
+      Space: () => player.api("toggle"),
+      Enter: () => player.api("toggle"),
+      KeyK: () => player.api("toggle"),
+      ArrowLeft: () => seek(-5),
+      ArrowRight: () => seek(5),
+      ArrowUp: () => volume(0.2),
+      ArrowDown: () => volume(-0.2),
+      KeyM: () => player.api(player.api("muted") ? "unmute" : "mute"),
+      KeyF: () => player.api(player.api("isfullscreen") ? "exitfullscreen" : "fullscreen"),
+    };
+
+    mount.tabIndex = 0;
+    mount.setAttribute("role", "application");
+    mount.setAttribute("aria-label", root.getAttribute("aria-label") ?? "");
+    for (const helper of mount.querySelectorAll("iframe")) {
+      helper.tabIndex = -1;
+      helper.setAttribute("aria-hidden", "true");
+    }
+
+    mount.addEventListener("keydown", (event) => {
+      const { code, target, metaKey, ctrlKey, altKey, repeat } = event;
+      if (target !== mount && target !== frame) return;
+      // Any key brings the bar back, so that Tab finds the subtitles button in it.
+      wake();
+      if (metaKey || ctrlKey || altKey || !keys[code]) return;
+      event.preventDefault();
+      // A held key repeats: only the arrows may act again.
+      if (code.startsWith("Arrow") || !repeat) keys[code]();
+    });
+    mount.addEventListener("focus", wake);
+
+    // Full screen takes the inner frame of the player, and the browser drops the focus of the tab stop around it.
+    let full = false;
+    document.addEventListener("fullscreenchange", () => {
+      const now = Boolean(frame && document.fullscreenElement && mount.contains(document.fullscreenElement));
+      if (now && frame) {
+        frame.tabIndex = -1;
+        frame.focus();
+      } else if (full) mount.focus({ preventScroll: true });
+      full = now;
+    });
+  }
+
   const roots = [...document.querySelectorAll<HTMLElement>(".talk-video[data-player]")];
   const players = new Map<HTMLElement, PlayerjsInstance>();
   const upgrades = new Map<HTMLElement, Promise<void>>();
@@ -201,6 +279,9 @@ const options = {
 
   const linked = parseMoment(location.hash);
 
+  // Back and Forward return to an entry that already had its moment: only a new address starts the video.
+  const markMoment = (hash?: string) => history.replaceState({ ...history.state, talkMoment: true }, "", hash);
+
   async function mountPlayer(root: HTMLElement) {
     const video = root.querySelector("video");
     if (!video || !root.dataset.player || !root.dataset.options) return;
@@ -215,11 +296,16 @@ const options = {
       const Playerjs = getPlayerjs();
       // Someone may have started the native player while the script was loading.
       if (!Playerjs || !video.paused) return;
+      const focused = document.activeElement === video;
       video.replaceWith(mount);
       const options = JSON.parse(root.dataset.options);
       if (linked?.root === root) options.start = linked.time;
-      const player = new Playerjs({ id, ...options });
+      // The reader may have watched a part in the native player while the script was loading.
+      if (video.currentTime > 0 && !video.ended) options.start = Math.floor(video.currentTime);
+      const player = new Playerjs({ id, ...options, hotkey: { on: 0 } });
       connectSubtitles(root, id, player);
+      connectKeyboard(root, mount, player, options.start);
+      if (focused) mount.focus({ preventScroll: true });
       players.set(root, player);
     } catch (error) {
       if (mount.isConnected) mount.replaceWith(video);
@@ -233,13 +319,18 @@ const options = {
     return started;
   }
 
+  // Grows with every request and every step through the history: a request that is not the last one is dropped.
+  let request = 0;
+
   async function playFrom({ root, time }: { root: HTMLElement; time: number }) {
+    const current = ++request;
     root.scrollIntoView({ block: "center" });
     await upgrade(root);
     const player = players.get(root);
     const video = root.querySelector("video");
-    if (!video) return;
+    if (!video || current !== request) return;
     const seek = () => {
+      if (current !== request) return;
       if (player) player.api("seek", time);
       else video.currentTime = time;
     };
@@ -257,13 +348,16 @@ const options = {
     const moment = link && parseMoment(link.hash);
     if (!moment) return;
     event.preventDefault();
-    history.replaceState(null, "", link.hash);
+    markMoment(link.hash);
     playFrom(moment);
   });
 
   window.addEventListener("hashchange", () => {
+    request += 1;
     const moment = parseMoment(location.hash);
-    if (moment) playFrom(moment);
+    if (!moment || history.state?.talkMoment) return;
+    markMoment();
+    playFrom(moment);
   });
 
   const observer = new IntersectionObserver(
@@ -278,6 +372,13 @@ const options = {
   );
   roots.forEach((root) => observer.observe(root));
   if (linked) {
+    markMoment();
+    // The native player must start from the moment too, if the other one never arrives. Not for a video the reader
+    // has already started, and not by loading it again with another address: that can hold back the load event.
+    const video = linked.root.querySelector("video");
+    if (video?.paused && video.readyState === 0) {
+      video.addEventListener("canplay", () => (video.currentTime = linked.time), { once: true });
+    }
     const show = () => linked.root.scrollIntoView({ block: "center", behavior: "instant" });
     show();
     // Safari runs this before the styles and pictures above the player are in, and the player moves away.
@@ -299,6 +400,16 @@ const options = {
     display: block;
     width: 100%;
     height: 100%;
+  }
+
+  .talk-video :global(.talk-video-player),
+  .talk-video :global(.talk-video-player > :focus) {
+    outline: none;
+  }
+
+  .talk-video:has(:global(.talk-video-player:focus-visible)) {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 
   /* The player is dark in both themes, so the colours match its icons, not the page tokens. */

@@ -6,6 +6,12 @@
 # No published ports. On the server this file is /opt/blog-media/docker-compose.yml and the
 # recordings are /opt/blog-media/talks/<slug>.mp4 — they are not in git.
 #
+# Every file in talks/ is public at https://media.lyutarevich.com/talks/<name> the moment it is there,
+# whatever `publishedTalkVideos` in src/consts.ts says: that list only decides where the blog shows a
+# player. Keep drafts and versions that are not cleared outside this directory. Never upload into talks/
+# or over a live file: upload to a directory that is not served, on the same filesystem
+# (/opt/blog-media/incoming/), and move the complete file into talks/ (mv).
+#
 # Start or update:  cd /opt/blog-media && docker compose up -d
 # A new recording must be MP4 with H.264 + AAC and the index at the front:
 #   ffmpeg -i in.mkv -map 0:v:0 -map 0:a:0 -c:v copy -c:a aac -b:a 128k -movflags +faststart <slug>.mp4
