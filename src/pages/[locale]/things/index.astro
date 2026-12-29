@@ -24,7 +24,7 @@ const things = slugs
   .sort((a, b) => (a!.data.order ?? 0) - (b!.data.order ?? 0));
 ---
 
-<Base title={t("things.title")} locale={locale}>
+<Base title={t("things.title")} description={t("things.description")} locale={locale}>
   <div class="things-page">
     <h1 class="page-heading">{t("things.title")}</h1>
 
@@ -33,7 +33,7 @@ const things = slugs
         const d = thing!.data;
         const visibleLinks = d.links.filter((l) => !l.ruOnly || locale === "ru");
         return (
-          <a href={getLocalePath(locale, `things/${d.thingId}`)} class="thing-card">
+          <a href={getLocalePath(locale, `things/${d.thingId}`)} class="thing-card" lang={d.locale !== locale ? d.locale : undefined}>
             <h2 class="thing-name">{d.title}</h2>
             <p class="thing-desc">{d.description}</p>
             <div class="thing-tags">

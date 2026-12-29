@@ -15,11 +15,12 @@ const t = useTranslations(locale);
 
 const allPosts = await getCollection("blog");
 const versions = await getCollection("blogI18n");
+const postById = new Map(allPosts.map((post) => [post.id, post]));
 const groups = groupPostsByTranslation(allPosts, locale)
   .sort((a, b) => b.canonical.data.date.getTime() - a.canonical.data.date.getTime())
-  .map((group) => ({ canonical: group.canonical, ...localizeCard(group, versions, locale) }));
+  .map((group) => ({ group, canonical: group.canonical, ...localizeCard(group, versions, locale) }));
 
-const postsForFilter = await Promise.all(groups.map(async ({ canonical, title, description, availableLocales, entry }) => ({
+const postsForFilter = await Promise.all(groups.map(async ({ group, canonical, title, description, availableLocales, entry }) => ({
   slug: canonical.id,
   title,
   date: canonical.data.date.toISOString(),
@@ -31,6 +32,12 @@ const postsForFilter = await Promise.all(groups.map(async ({ canonical, title, d
   habr: canonical.data.habr,
   video: canonical.data.video,
   href: getLocalePath(locale, `blog/${canonical.id}`),
+  // The same address the language switch on the article page leads to.
+  versions: Object.fromEntries(await Promise.all(availableLocales.map(async (l) => {
+    const slug = group.slugByLocale[l] ?? canonical.id;
+    const card = localizeCard({ ...group, canonical: postById.get(slug)! }, versions, l);
+    return [l, { title: card.title, description: card.description, readingTime: await readingTimeOf(card.entry), href: getLocalePath(l, `blog/${slug}`) }];
+  }))),
 })));
 
 const languages = locales.filter((l) =>
@@ -38,7 +45,7 @@ const languages = locales.filter((l) =>
 );
 ---
 
-<Base title={t("blog.title")} locale={locale}>
+<Base title={t("blog.title")} description={t("blog.description")} locale={locale}>
   <div class="blog-page">
     <h1 class="blog-heading">{t("blog.title")}</h1>
 
@@ -50,6 +57,8 @@ const languages = locales.filter((l) =>
       videoLabel={t("blog.video")}
       resultsLabel={t("blog.results")}
       allTagsLabel={t("blog.allTags")}
+      filterLanguageLabel={t("blog.filterLanguage")}
+      filterTagLabel={t("blog.filterTag")}
       noResultsLabel={t("blog.noResults")}
       readingTimeLabel={t("blog.readingTime")}
       pageLocale={locale}

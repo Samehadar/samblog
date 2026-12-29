@@ -19,7 +19,7 @@ const aboutPage = pages.find(
 const Content = aboutPage ? (await render(aboutPage)).Content : null;
 ---
 
-<Base title={t("about.title")} locale={locale}>
+<Base title={t("about.title")} description={t("about.description")} locale={locale}>
   <div class="about-page">
     <div class="about-photo-wrap">
       <img

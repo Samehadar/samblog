@@ -18,7 +18,7 @@ const mentorshipPage = pages.find(
 const Content = mentorshipPage ? (await renderEntry(mentorshipPage)).Content : null;
 ---
 
-<Base title={t("nav.mentorship")} locale={locale}>
+<Base title={t("nav.mentorship")} description={t("mentorship.description")} locale={locale}>
   <div class="mentorship-page">
     <h1 class="page-heading">{t("nav.mentorship")}</h1>
 
@@ -58,11 +58,14 @@ const Content = mentorshipPage ? (await renderEntry(mentorshipPage)).Content : n
         p(cal, ar);
       };
     })(window, "https://app.cal.com/embed/embed.js", "init");
-    Cal("init", {origin: "https://cal.com"});
+    var calBtn = document.querySelector("a[data-cal-link]");
+    var calState = "idle";
+    var calWaiting = 0;
     function updateCalBtnTheme() {
       var t = document.documentElement.classList.contains("dark") ? "dark" : "light";
-      var btn = document.querySelector("[data-cal-link]");
-      if (btn) btn.setAttribute("data-cal-config", JSON.stringify({layout: "month_view", theme: t}));
+      if (calBtn) calBtn.setAttribute("data-cal-config", JSON.stringify({layout: "month_view", theme: t}));
+      // Any Cal() call loads the embed script, so there must be none before the reader reaches for the button.
+      if (calState === "idle") return;
       Cal("ui", {
         styles: {branding: {brandColor: "#e8590c"}},
         hideEventTypeDetails: false,
@@ -72,6 +75,51 @@ const Content = mentorshipPage ? (await renderEntry(mentorshipPage)).Content : n
     }
     updateCalBtnTheme();
     new MutationObserver(updateCalBtnTheme).observe(document.documentElement, {attributes: true, attributeFilter: ["class"]});
+
+    function dropPending() {
+      clearTimeout(calWaiting);
+      calWaiting = 0;
+    }
+    function openBookingPage() {
+      if (!calWaiting) return;
+      dropPending();
+      var w = window.open(calBtn.href, "_blank");
+      if (w) w.opener = null;
+      else location.assign(calBtn.href);
+    }
+    function loadCal() {
+      if (calState !== "idle") return;
+      calState = "loading";
+      Cal("init", {origin: "https://cal.com"});
+      var script = document.querySelector('script[src="https://app.cal.com/embed/embed.js"]');
+      script.onload = function () {
+        calState = "ready";
+        if (!calWaiting) return;
+        dropPending();
+        Cal("modal", {calLink: calBtn.dataset.calLink, config: JSON.parse(calBtn.dataset.calConfig)});
+      };
+      script.onerror = function () {
+        calState = "failed";
+        openBookingPage();
+      };
+      updateCalBtnTheme();
+    }
+    if (calBtn) {
+      calBtn.addEventListener("pointerenter", loadCal);
+      calBtn.addEventListener("focus", loadCal);
+      calBtn.addEventListener("click", function (e) {
+        // Keeps the embed's own document listener from opening the popup on top of the new tab.
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return e.stopPropagation();
+        loadCal();
+        if (calState === "ready") return e.preventDefault();
+        if (calState === "failed" || calWaiting) {
+          dropPending();
+          return e.stopPropagation();
+        }
+        e.preventDefault();
+        calWaiting = setTimeout(openBookingPage, 4000);
+      });
+    }
   </script>
 </Base>
 
@@ -104,10 +152,21 @@ const Content = mentorshipPage ? (await renderEntry(mentorshipPage)).Content : n
     border-radius: 8px;
     cursor: pointer;
     text-align: center;
+    line-height: normal;
+    text-decoration: none;
     transition: background 0.2s ease;
   }
 
   .mentorship-page :global(.cal-book-btn:hover) {
+    color: var(--color-on-accent);
     background: var(--color-accent-hover);
+  }
+
+  .mentorship-page :global(.cal-book-btn:focus-visible) {
+    outline-offset: 0;
+  }
+
+  @media print {
+    .mentorship-page :global(.cal-book-btn)::after { content: none; }
   }
 </style>

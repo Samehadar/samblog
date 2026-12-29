@@ -21,7 +21,7 @@ const t = useTranslations(locale);
       (function () {
         var from = new URLSearchParams(location.search).get("from");
         if (!from || from.charAt(0) !== "/" || from.charAt(1) === "/") return;
-        try { history.replaceState(null, "", from); } catch (e) {}
+        try { history.replaceState(null, "", from + location.hash); } catch (e) {}
       })();
     </script>
   </Fragment>

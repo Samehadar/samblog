@@ -19,7 +19,7 @@ const Content = nowPage ? (await renderEntry(nowPage)).Content : null;
 const updated = nowPage?.data.updated;
 ---
 
-<Base title={t("now.title")} locale={locale}>
+<Base title={t("now.title")} description={t("now.description")} locale={locale}>
   <div class="now-page">
     <h1 class="page-heading">{t("now.title")}</h1>
 

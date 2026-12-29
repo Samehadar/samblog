@@ -15,22 +15,31 @@ export async function getStaticPaths() {
       const thing = localeMatch || fallback || allThings.find((t) => t.data.thingId === slug);
       return {
         params: { locale, slug },
-        props: { thing: thing!, siteLocale: locale },
+        props: {
+          thing: thing!,
+          siteLocale: locale,
+          ownLocales: locales.filter((l) => allThings.some((t) => t.data.thingId === slug && t.data.locale === l)),
+        },
       };
     })
   );
 }
 
-const { thing, siteLocale } = Astro.props;
+const { thing, siteLocale, ownLocales } = Astro.props;
 const locale = siteLocale as Locale;
 const t = useTranslations(locale);
 const { Content } = await render(thing);
 const d = thing.data;
+const isFallback = d.locale !== locale;
+// A fallback copy must not be advertised in hreflang as a translation.
+const localeLinks = isFallback
+  ? Object.fromEntries(ownLocales.map((l: Locale) => [l, getLocalePath(l, `things/${d.thingId}`)]))
+  : undefined;
 const visibleLinks = d.links.filter((l: { ruOnly?: boolean }) => !l.ruOnly || locale === "ru");
 ---
 
-<Base title={d.title} description={d.description} locale={locale}>
-  <article class="thing-detail">
+<Base title={d.title} description={d.description} locale={locale} contentLocale={isFallback ? d.locale : undefined} canonicalPath={isFallback ? getLocalePath(d.locale, `things/${d.thingId}`) : undefined} localeLinks={localeLinks}>
+  <article class="thing-detail" lang={isFallback ? d.locale : undefined}>
     <header class="thing-header">
       <h1 class="thing-title">{d.title}</h1>
       {d.tags.length > 0 && (

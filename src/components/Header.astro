@@ -93,6 +93,16 @@ function localeHref(l: Locale) {
       ))}
     </div>
   </nav>
+
+  <noscript>
+    <style is:inline>
+      @media (max-width: 979px) {
+        header.site-header { position: static; }
+        header.site-header .mobile-nav { display: flex; }
+        header.site-header .mobile-menu-btn { display: none; }
+      }
+    </style>
+  </noscript>
 </header>
 
 <style>
@@ -303,14 +313,14 @@ function localeHref(l: Locale) {
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
       const isDark = document.documentElement.classList.toggle("dark");
-      localStorage.setItem("theme", isDark ? "dark" : "light");
+      try { localStorage.setItem("theme", isDark ? "dark" : "light"); } catch {}
     });
   }
 
   document.querySelectorAll(".locale-link").forEach((link) => {
     link.addEventListener("click", () => {
       const locale = link.textContent?.trim().toLowerCase();
-      if (locale) localStorage.setItem("locale", locale);
+      try { if (locale) localStorage.setItem("locale", locale); } catch {}
     });
   });
 </script>

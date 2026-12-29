@@ -1,6 +1,8 @@
 ---
 import { SITE } from "../consts";
 
+const feed = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/rss.xml`;
+
 const ogImage = new URL("/images/og-default.png", SITE.domain).href;
 const description = `${SITE.author.en} — CTO, engineer and mentor writing about engineering leadership, scaling teams, architecture decisions and lessons learned along the way.`;
 ---
@@ -20,11 +22,13 @@ const description = `${SITE.author.en} — CTO, engineer and mentor writing abou
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <link rel="canonical" href={`${SITE.domain}/en/`} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.author.en} — Blog`} href={feed} />
     <script is:inline define:vars={{ base: import.meta.env.BASE_URL }}>
       (function() {
         var b = base.endsWith("/") ? base : base + "/";
         var supported = ["ru", "en", "pl"];
-        var saved = localStorage.getItem("locale");
+        var saved = null;
+        try { saved = localStorage.getItem("locale"); } catch (e) {}
         if (saved && supported.indexOf(saved) !== -1) {
           window.location.replace(b + saved + "/");
           return;
@@ -40,7 +44,14 @@ const description = `${SITE.author.en} — CTO, engineer and mentor writing abou
         window.location.replace(b + "en/");
       })();
     </script>
-    <meta http-equiv="refresh" content="0;url=en/" />
+    {/* Takes over only when the script above is blocked: the script redirects at once. */}
+    <meta http-equiv="refresh" content="2;url=en/" />
+    <style is:inline>
+      .fallback { visibility: hidden; animation: reveal 0s 1s forwards; }
+      @keyframes reveal { to { visibility: visible; } }
+    </style>
   </head>
-  <body></body>
+  <body>
+    <a class="fallback" href="en/">English</a>
+  </body>
 </html>

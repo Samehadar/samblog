@@ -30,7 +30,7 @@ const supported = [...locales];
         }
         if (supported.indexOf(target) === -1 || target === defaultLocale) return;
         if (path === "/" + target + "/404" || path === "/" + target + "/404/") return;
-        location.replace("/" + target + "/404/?from=" + encodeURIComponent(path + location.search + location.hash));
+        location.replace("/" + target + "/404/?from=" + encodeURIComponent(path + location.search) + location.hash);
       })();
     </script>
   </Fragment>

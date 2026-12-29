@@ -1,25 +1,25 @@
 <template>
   <div class="filter-bar">
-    <select v-model="selectedLang" :aria-label="allLanguagesLabel" class="filter-select">
+    <select v-model="selectedLang" :aria-label="filterLanguageLabel" class="filter-select" @pointerdown="markPointer" @keydown="unmarkPointer" @blur="unmarkPointer">
       <option value="">{{ allLanguagesLabel }}</option>
       <option v-for="l in languages" :key="l" :value="l">{{ l.toUpperCase() }}</option>
     </select>
 
-    <select v-model="selectedTag" :aria-label="allTagsLabel" class="filter-select">
+    <select v-model="selectedTag" :aria-label="filterTagLabel" class="filter-select" @pointerdown="markPointer" @keydown="unmarkPointer" @blur="unmarkPointer">
       <option value="">{{ allTagsLabel }}</option>
       <option v-for="tag in allTags" :key="tag" :value="tag">#{{ tag }}</option>
     </select>
 
-    <span v-if="selectedLang || selectedTag" class="filter-count">
-      {{ resultsLabel }} · {{ filtered.length }}
-    </span>
+    <span class="filter-count" aria-live="polite" aria-atomic="true">{{ selectedLang || selectedTag ? `${resultsLabel} · ${filtered.length}` : "" }}</span>
   </div>
 
-  <div v-if="filtered.length === 0" class="no-results">
-    {{ noResultsLabel }}
+  <div aria-live="polite">
+    <div v-if="filtered.length === 0" class="no-results">
+      {{ noResultsLabel }}
+    </div>
   </div>
 
-  <div v-else class="post-list">
+  <div v-if="filtered.length > 0" class="post-list">
     <article v-for="post in filtered" :key="post.slug" class="post-item">
       <div class="post-item-link">
         <div class="post-item-meta">
@@ -38,10 +38,10 @@
             <span v-if="post.readingTime">&middot; {{ post.readingTime }} {{ readingTimeLabel }}</span>
           </span>
         </div>
-        <h2 class="post-item-title">
+        <h2 class="post-item-title" :lang="cardLang">
           <a :href="post.href" class="post-item-title-link">{{ post.title }}</a>
         </h2>
-        <p class="post-item-desc">{{ post.description }}</p>
+        <p class="post-item-desc" :lang="cardLang">{{ post.description }}</p>
         <div v-if="post.tags.length" class="post-item-tags">
           <span v-for="tag in post.tags" :key="tag" class="post-tag">#{{ tag }}</span>
         </div>
@@ -65,6 +65,7 @@ interface Post {
   habr?: string;
   video?: boolean;
   href: string;
+  versions: Record<string, { title: string; description: string; readingTime?: number; href: string }>;
 }
 
 const props = defineProps<{
@@ -74,6 +75,8 @@ const props = defineProps<{
   videoLabel: string;
   resultsLabel: string;
   allTagsLabel: string;
+  filterLanguageLabel: string;
+  filterTagLabel: string;
   noResultsLabel: string;
   readingTimeLabel: string;
   pageLocale: string;
@@ -96,13 +99,27 @@ function localesOf(post: Post): string[] {
     : [post.locale];
 }
 
+const cardLang = computed(() =>
+  selectedLang.value && selectedLang.value !== props.pageLocale ? selectedLang.value : undefined,
+);
+
 const filtered = computed(() => {
-  return props.posts.filter((p) => {
+  const matches = props.posts.filter((p) => {
     if (selectedLang.value && !localesOf(p).includes(selectedLang.value)) return false;
     if (selectedTag.value && !p.tags.includes(selectedTag.value)) return false;
     return true;
   });
+  return matches.map((p) => ({ ...p, ...p.versions[selectedLang.value] }));
 });
+
+// Chrome matches :focus-visible on a clicked <select> too, so CSS alone cannot tell a click from the keyboard.
+function markPointer(e: Event) {
+  (e.currentTarget as HTMLElement).dataset.pointer = "";
+}
+
+function unmarkPointer(e: Event) {
+  delete (e.currentTarget as HTMLElement).dataset.pointer;
+}
 
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString(props.pageLocale, {
@@ -132,16 +149,19 @@ function formatDate(iso: string) {
   background-color: var(--color-bg-card);
   color: var(--color-text);
   cursor: pointer;
-  outline: none;
   transition: border-color 0.15s ease;
 }
 .filter-select:focus { border-color: var(--color-accent); }
+.filter-select:focus:not(:focus-visible), .filter-select[data-pointer] { outline: none; }
+.filter-select:focus-visible:not([data-pointer]) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 
 .filter-count {
   font-family: var(--font-serif);
   font-size: 1rem;
   color: var(--color-text-muted);
 }
+/* A live region has to exist before its text changes; out of the flow, the empty one takes no flex gap. */
+.filter-count:empty { position: absolute; }
 
 .no-results {
   text-align: center;
