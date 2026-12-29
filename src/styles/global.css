@@ -206,21 +206,24 @@ html {
   scroll-behavior: smooth;
 }
 
-html.dark {
-  color-scheme: dark;
+/* Screen only: paper always gets the light palette. */
+@media screen {
+  html.dark {
+    color-scheme: dark;
 
-  --color-bg: #1c1917;
-  --color-bg-alt: #292524;
-  --color-bg-card: #292524;
-  --color-text: #fafaf9;
-  --color-text-muted: #a8a29e;
-  --color-text-faint: #78716c;
-  --color-border: #44403c;
-  --color-border-hover: #57534e;
-  --color-accent: #fb923c;
-  --color-accent-hover: #fdba74;
-  --color-accent-light: #431407;
-  --color-on-accent: #1c1917;
+    --color-bg: #1c1917;
+    --color-bg-alt: #292524;
+    --color-bg-card: #292524;
+    --color-text: #fafaf9;
+    --color-text-muted: #a8a29e;
+    --color-text-faint: #78716c;
+    --color-border: #44403c;
+    --color-border-hover: #57534e;
+    --color-accent: #fb923c;
+    --color-accent-hover: #fdba74;
+    --color-accent-light: #431407;
+    --color-on-accent: #1c1917;
+  }
 }
 
 *,
@@ -400,16 +403,17 @@ a.external:hover {
   padding: 0;
 }
 
-html:not(.dark) .astro-code,
-html:not(.dark) .astro-code span {
-  color: var(--shiki-light) !important;
-  background-color: var(--shiki-light-bg) !important;
+.astro-code {
+  color: inherit !important;
+  background-color: transparent !important;
 }
 
-html.dark .astro-code,
-html.dark .astro-code span {
-  color: var(--shiki-dark) !important;
-  background-color: var(--shiki-dark-bg) !important;
+@media screen {
+  html.dark .astro-code,
+  html.dark .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
 }
 
 .prose img {
@@ -559,13 +563,44 @@ html.dark .astro-code span {
     background: #fff;
   }
 
+  /* !important: the scoped styles of the layouts are more specific. */
   .main-content {
-    padding: 0;
-    max-width: 100%;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
   }
 
+  .toc-sidebar {
+    display: none !important;
+  }
+
+  .post-layout {
+    display: block !important;
+  }
+
+  .post-layout,
+  .post-article,
   .prose {
-    max-width: 100%;
+    max-width: 100% !important;
+  }
+
+  .prose > table {
+    display: table;
+  }
+
+  .prose > table,
+  .prose .ks-tbl {
+    overflow: visible !important;
+  }
+
+  .prose pre {
+    overflow: visible !important;
+    overflow-wrap: anywhere;
+  }
+
+  .prose pre,
+  .prose pre code {
+    white-space: pre-wrap;
   }
 
   a {

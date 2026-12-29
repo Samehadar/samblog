@@ -20,11 +20,13 @@
     --crit: #b91c1c; --crit-bg: rgba(185, 28, 28, 0.09);
     --prac: #6d28d9; --prac-bg: rgba(109, 40, 217, 0.10);
   }
-  html.dark .prose {
-    --good: #4ade80; --good-bg: rgba(74, 222, 128, 0.12);
-    --warn: #fbbf24; --warn-bg: rgba(251, 191, 36, 0.12);
-    --crit: #f87171; --crit-bg: rgba(248, 113, 113, 0.10);
-    --prac: #c4b5fd; --prac-bg: rgba(196, 181, 253, 0.12);
+  @media screen {
+    html.dark .prose {
+      --good: #4ade80; --good-bg: rgba(74, 222, 128, 0.12);
+      --warn: #fbbf24; --warn-bg: rgba(251, 191, 36, 0.12);
+      --crit: #f87171; --crit-bg: rgba(248, 113, 113, 0.10);
+      --prac: #c4b5fd; --prac-bg: rgba(196, 181, 253, 0.12);
+    }
   }
 
   .prose .ks-intro { font-size: 1.2rem; line-height: 1.45; }
