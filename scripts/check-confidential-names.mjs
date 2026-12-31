@@ -25,6 +25,8 @@ const MARKUP = new RegExp(
     .join("|"),
   "gu"
 );
+// The base64 of an embedded file is not text, and a short pattern matches it by chance.
+const EMBEDDED = /(;base64,)[A-Za-z0-9+/]{64,}={0,2}/g;
 const INLINE_TAGS = new Set(
   "a abbr b bdi bdo cite code data del dfn em font i ins kbd mark q s samp small span strong sub sup time tspan u var wbr".split(" ")
 );
@@ -191,7 +193,7 @@ for (const file of new Set(targets.flatMap(filesOf))) {
   if (bytes.subarray(0, 8192).includes(0)) continue;
   scanned += 1;
   const label = quiet && named.length ? "a file whose name matched" : shown;
-  for (const { rule, lines } of matchedLines(bytes.toString("utf8"))) {
+  for (const { rule, lines } of matchedLines(bytes.toString("utf8").replace(EMBEDDED, "$1"))) {
     for (const line of lines) hits.push({ where: `${label}:${line}`, rule });
   }
 }

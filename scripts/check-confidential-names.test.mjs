@@ -79,6 +79,30 @@ test("no match inside a longer word", () => {
   assert.match(out, /clean, 1 text files/);
 });
 
+test("the base64 of an embedded file is not searched", () => {
+  const payload = `${"Qk1G".repeat(20)}/zzgammaAb+zzdelta/${"Zm9v".repeat(20)}`;
+  const file = put("embedded.html", `<img src="data:image/png;base64,${payload}==">\n{"cover":"data:image\\/png;base64,${payload}"}\n`);
+  const { code, out } = run([file]);
+  assert.equal(code, 0, out);
+  assert.match(out, /clean, 1 text files/);
+});
+
+test("a name next to an embedded file, or in a short base64 value, is still found", () => {
+  const payload = "Qk1G".repeat(20);
+  const file = put(
+    "embedded-name.html",
+    `<img alt="zzdelta" src="data:image/png;base64,${payload}"> zzgammaray\ndata:text/plain;base64,zzdelta\n${payload}/zzdelta/${payload}\n`
+  );
+  const { code, out } = run([file]);
+  assert.equal(code, 1, out);
+  assert.deepEqual(hits(out), [
+    "embedded-name.html:1 #3",
+    "embedded-name.html:1 #4",
+    "embedded-name.html:2 #4",
+    "embedded-name.html:3 #4",
+  ]);
+});
+
 test("a file-name match, normal and quiet", () => {
   const file = put("zzdelta-dir/inner-secretpart.txt", "zzdelta\n");
   const normal = run([file]);
